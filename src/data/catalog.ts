@@ -1,0 +1,124 @@
+// Mock catalog used until the backend is connected.
+// All copy here is placeholder text written for GSHAK Farms.
+import type { Category, Product, Review, Variant } from '../types';
+
+export const categories: Category[] = [
+  { id: 'vegetables', name: 'Vegetables', blurb: 'ugwu, waterleaf, okra, carrots…', emoji: '🥬', tint: 'green' },
+  { id: 'fruits', name: 'Fruits', blurb: 'pineapple, pawpaw, oranges…', emoji: '🍍', tint: 'yellow' },
+  { id: 'grains-tubers', name: 'Grains & Tubers', blurb: 'rice, maize, yam, cassava…', emoji: '🌾', tint: 'sand' },
+  { id: 'poultry-eggs', name: 'Poultry & Eggs', blurb: 'crates of eggs, broilers…', emoji: '🥚', tint: 'cream' },
+  { id: 'meat-livestock', name: 'Meat & Livestock', blurb: 'goat, beef, live animals…', emoji: '🐐', tint: 'rose' },
+  { id: 'fish', name: 'Fish & Aquaculture', blurb: 'catfish, tilapia, fingerlings…', emoji: '🐟', tint: 'blue' },
+  { id: 'seeds', name: 'Seeds & Seedlings', blurb: 'maize seed, pepper seedlings…', emoji: '🌱', tint: 'green' },
+  { id: 'fertilizers', name: 'Fertilizers & Agrochem', blurb: 'NPK, urea, organic manure…', emoji: '🧪', tint: 'lilac' },
+  { id: 'feeds', name: 'Animal Feed', blurb: 'layer mash, fish feed…', emoji: '🌽', tint: 'yellow' },
+  { id: 'tools', name: 'Farm Tools & Equipment', blurb: 'cutlasses, sprayers, hoes…', emoji: '🛠️', tint: 'slate' },
+];
+
+const names = ['Adaeze O.', 'Tunde A.', 'Halima B.', 'Chinedu E.', 'Folake M.', 'Ibrahim S.'];
+const comments = [
+  'Arrived fresh and well packed. Will order again.',
+  'Good quality for the price.',
+  'Delivery was on time and the rider was polite.',
+  'Exactly what I needed for the farm.',
+  'Very fresh!',
+];
+
+function reviewsFor(seed: number, count: number): Review[] {
+  return Array.from({ length: count }, (_, i) => ({
+    id: `r${seed}-${i}`,
+    author: names[(seed + i) % names.length],
+    rating: 4 + ((seed + i) % 2),
+    date: new Date(Date.UTC(2026, 10, 28 - ((seed * 3 + i * 5) % 27))).toISOString(),
+    comment: comments[(seed + i) % comments.length],
+  }));
+}
+
+type Seed = [
+  name: string,
+  categoryId: string,
+  emoji: string,
+  variants: [string, number][],
+  tags: string[],
+  badge?: Product['badge'],
+  inStock?: boolean,
+];
+
+const seeds: Seed[] = [
+  ['Ugwu (Fluted Pumpkin Leaves)', 'vegetables', '🥬', [['Small bunch', 600], ['Large bunch', 1100], ['Bag', 9500]], ['fresh'], 'In Season'],
+  ['Fresh Tomatoes', 'vegetables', '🍅', [['1 kg', 1800], ['Small basket', 9500], ['Big basket', 42000]], ['fresh'], 'Off Season'],
+  ['Scotch Bonnet Pepper', 'vegetables', '🌶️', [['500 g', 1400], ['1 kg', 2600], ['Paint bucket', 14000]], ['fresh'], 'In Season'],
+  ['Red Onions', 'vegetables', '🧅', [['1 kg', 1500], ['5 kg', 7000], ['Half bag', 52000]], ['fresh', 'bulk']],
+  ['Okra', 'vegetables', '🫛', [['500 g', 900], ['1 kg', 1700]], ['fresh'], 'In Season'],
+  ['Carrots', 'vegetables', '🥕', [['1 kg', 1600], ['5 kg', 7500]], ['fresh']],
+  ['Pineapple', 'fruits', '🍍', [['1 piece', 1200], ['5 pieces', 5500]], ['fresh'], 'In Season'],
+  ['Pawpaw', 'fruits', '🥭', [['1 piece', 1500], ['3 pieces', 4200]], ['fresh']],
+  ['Sweet Oranges', 'fruits', '🍊', [['10 pieces', 1500], ['Basket', 12000]], ['fresh', 'restock'], 'In Season'],
+  ['Watermelon', 'fruits', '🍉', [['Medium', 2500], ['Large', 3800]], ['fresh'], 'Off Season'],
+  ['Local Rice (Parboiled)', 'grains-tubers', '🍚', [['5 kg', 9500], ['25 kg', 44000], ['50 kg', 86000]], ['bulk', 'bestseller'], 'Bestseller'],
+  ['Yellow Maize', 'grains-tubers', '🌽', [['5 kg', 4500], ['50 kg', 42000]], ['bulk']],
+  ['Yam Tubers', 'grains-tubers', '🍠', [['1 tuber', 3500], ['5 tubers', 16500], ['10 tubers', 31000]], ['bulk', 'restock']],
+  ['Cassava (Fresh)', 'grains-tubers', '🥔', [['10 kg', 4000], ['50 kg', 18000]], ['bulk']],
+  ['Brown Beans', 'grains-tubers', '🫘', [['1 kg', 2200], ['10 kg', 21000], ['50 kg', 100000]], ['bulk']],
+  ['Farm Eggs', 'poultry-eggs', '🥚', [['Half crate', 3000], ['1 crate', 5800], ['5 crates', 28000]], ['fresh', 'bestseller'], 'Bestseller'],
+  ['Broiler Chicken (Dressed)', 'poultry-eggs', '🍗', [['1 bird (~1.8 kg)', 9500], ['3 birds', 27500]], ['fresh']],
+  ['Day-old Chicks', 'poultry-eggs', '🐣', [['10 chicks', 9000], ['50 chicks', 43000], ['100 chicks', 84000]], ['restock'], 'New'],
+  ['Goat Meat', 'meat-livestock', '🥩', [['1 kg', 8500], ['3 kg', 25000]], ['fresh']],
+  ['Live Goat', 'meat-livestock', '🐐', [['Medium', 65000], ['Large', 95000]], ['restock'], undefined, false],
+  ['Beef (Boneless)', 'meat-livestock', '🥩', [['1 kg', 7800], ['5 kg', 38000]], ['fresh']],
+  ['Smoked Catfish', 'fish', '🐟', [['2 pieces', 4500], ['10 pieces', 21000]], ['restock'], 'New'],
+  ['Fresh Tilapia', 'fish', '🐠', [['1 kg', 4200], ['5 kg', 20000]], ['fresh']],
+  ['Catfish Fingerlings', 'fish', '🐟', [['100 pcs', 6000], ['500 pcs', 28000], ['1,000 pcs', 54000]], ['bulk']],
+  ['Hybrid Maize Seed', 'seeds', '🌱', [['2 kg', 6500], ['10 kg', 30000]], ['restock']],
+  ['Pepper Seedlings (Tray)', 'seeds', '🪴', [['1 tray (72)', 3500], ['5 trays', 16500]], [], 'New'],
+  ['Tomato Seed (Hybrid)', 'seeds', '🌱', [['10 g', 4200], ['50 g', 19500]], []],
+  ['NPK 15-15-15 Fertilizer', 'fertilizers', '🧪', [['5 kg', 6000], ['25 kg', 27500], ['50 kg', 53000]], ['bulk', 'bestseller'], 'Bestseller'],
+  ['Urea Fertilizer', 'fertilizers', '🧪', [['25 kg', 25000], ['50 kg', 48000]], ['bulk']],
+  ['Organic Poultry Manure', 'fertilizers', '♻️', [['25 kg', 4000], ['50 kg', 7500]], ['bulk']],
+  ['Layer Mash Feed', 'feeds', '🌽', [['25 kg', 13500], ['50 kg', 26000]], ['bulk', 'restock']],
+  ['Floating Fish Feed (4 mm)', 'feeds', '🐟', [['15 kg', 19000], ['50 kg', 61000]], ['bulk']],
+  ['Broiler Starter Feed', 'feeds', '🐥', [['25 kg', 15500]], ['bulk'], undefined, false],
+  ['Knapsack Sprayer (16 L)', 'tools', '🧴', [['Manual', 18000], ['Battery powered', 42000]], [], 'New'],
+  ['Cutlass', 'tools', '🔪', [['1 piece', 3500], ['Pack of 6', 19500]], []],
+  ['Garden Hoe', 'tools', '⛏️', [['1 piece', 4500]], []],
+  ['Drip Irrigation Kit (Small)', 'tools', '💧', [['Up to 100 m²', 55000], ['Up to 500 m²', 180000]], ['restock']],
+];
+
+function slugify(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+export const products: Product[] = seeds.map(([name, categoryId, emoji, vs, tags, badge, inStock = true], i) => {
+  const slug = slugify(name);
+  const variants: Variant[] = vs.map(([label, price], j) => ({ id: `${slug}-v${j}`, label, price }));
+  const reviews = reviewsFor(i, (i % 4) + 1);
+  const rating = reviews.length
+    ? Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10
+    : undefined;
+  const catName = categories.find((c) => c.id === categoryId)?.name ?? '';
+  return {
+    id: `p${i + 1}`,
+    slug,
+    name,
+    categoryId,
+    emoji,
+    badge,
+    tags,
+    inStock,
+    variants,
+    reviews,
+    rating,
+    description:
+      `${name} from GSHAK Farms and our partner growers. Sorted, cleaned and packed to order so it reaches you in good condition. ` +
+      `Pick the size that fits your kitchen, shop or farm. Part of our ${catName} range.\n\n` +
+      `Placeholder description: replace with real product details, storage tips and sourcing notes once the catalogue is finalised.`,
+  };
+});
+
+/** Home-page collections. `tag` filters products by their tags. */
+export const collections = [
+  { id: 'bulk', title: 'Buy in Bulk, Save More 🛒', subtitle: 'Grains, feed and fertilizer in bigger bags at a better price per kilo.', tag: 'bulk' },
+  { id: 'fresh', title: 'Fresh From the Farm 🥬', subtitle: 'Harvested this week: vegetables, fruit, eggs and meat.', tag: 'fresh' },
+  { id: 'restock', title: 'Just Restocked 🔄', subtitle: 'Popular items that are back on the shelf.', tag: 'restock' },
+  { id: 'inputs', title: 'Farm Inputs & Supplies 🌱', subtitle: 'Seeds, feed, fertilizer and tools for growers.', categories: ['seeds', 'fertilizers', 'feeds', 'tools'] },
+] as const;
