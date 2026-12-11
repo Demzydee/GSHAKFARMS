@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { getProducts } from '../api/catalog';
-import { categories } from '../data/catalog';
+import { categories, collections } from '../data/catalog';
 import { useAsync } from '../hooks';
 import { ProductCard } from '../components/ProductCard';
 
@@ -24,7 +24,7 @@ export function Shop() {
     return list;
   }, [data, sort]);
 
-  const heading = q ? `Results for “${q}”` : tag === 'bulk' ? 'Bulk deals' : categories.find((c) => c.id === category)?.name;
+  const heading = q ? `Results for “${q}”` : tag ? collections.find((c) => c.tag === tag)?.title : categories.find((c) => c.id === category)?.name;
 
   return (
     <>

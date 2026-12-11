@@ -50,7 +50,7 @@ export function ProductDetail() {
         <div>
           <div className="pd-media">
             {product.badge && <span className={`badge ${badgeClass(product.badge)}`}>{product.badge}</span>}
-            <Placeholder emoji={product.emoji} />
+            <Placeholder emoji={product.emoji} categoryId={product.categoryId} />
           </div>
           <div className="pd-section pd-desc">
             <h2 style={{ color: 'var(--color-text)' }}>Description</h2>

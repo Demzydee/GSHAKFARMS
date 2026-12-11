@@ -36,7 +36,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="pc-media">
         {product.badge && <span className={`badge ${badgeClass(product.badge)}`}>{product.badge}</span>}
         <Link to={`/products/${product.slug}`}>
-          <Placeholder emoji={product.emoji} />
+          <Placeholder emoji={product.emoji} categoryId={product.categoryId} />
         </Link>
         {product.inStock ? (
           <button

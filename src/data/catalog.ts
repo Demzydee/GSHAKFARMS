@@ -13,6 +13,7 @@ export const categories: Category[] = [
   { id: 'fertilizers', name: 'Fertilizers & Agrochem', blurb: 'NPK, urea, organic manure…', emoji: '🧪', tint: 'lilac' },
   { id: 'feeds', name: 'Animal Feed', blurb: 'layer mash, fish feed…', emoji: '🌽', tint: 'yellow' },
   { id: 'tools', name: 'Farm Tools & Equipment', blurb: 'cutlasses, sprayers, hoes…', emoji: '🛠️', tint: 'slate' },
+  { id: 'kits', name: 'Starter Kits', blurb: 'poultry, garden, fish pond…', emoji: '🧺', tint: 'sand' },
 ];
 
 const names = ['Adaeze O.', 'Tunde A.', 'Halima B.', 'Chinedu E.', 'Folake M.', 'Ibrahim S.'];
@@ -73,7 +74,7 @@ const seeds: Seed[] = [
   ['Pepper Seedlings (Tray)', 'seeds', '🪴', [['1 tray (72)', 3500], ['5 trays', 16500]], [], 'New'],
   ['Tomato Seed (Hybrid)', 'seeds', '🌱', [['10 g', 4200], ['50 g', 19500]], []],
   ['NPK 15-15-15 Fertilizer', 'fertilizers', '🧪', [['5 kg', 6000], ['25 kg', 27500], ['50 kg', 53000]], ['bulk', 'bestseller'], 'Bestseller'],
-  ['Urea Fertilizer', 'fertilizers', '🧪', [['25 kg', 25000], ['50 kg', 48000]], ['bulk']],
+  ['Urea Fertilizer', 'fertilizers', '🪣', [['25 kg', 25000], ['50 kg', 48000]], ['bulk']],
   ['Organic Poultry Manure', 'fertilizers', '♻️', [['25 kg', 4000], ['50 kg', 7500]], ['bulk']],
   ['Layer Mash Feed', 'feeds', '🌽', [['25 kg', 13500], ['50 kg', 26000]], ['bulk', 'restock']],
   ['Floating Fish Feed (4 mm)', 'feeds', '🐟', [['15 kg', 19000], ['50 kg', 61000]], ['bulk']],
@@ -81,6 +82,10 @@ const seeds: Seed[] = [
   ['Knapsack Sprayer (16 L)', 'tools', '🧴', [['Manual', 18000], ['Battery powered', 42000]], [], 'New'],
   ['Cutlass', 'tools', '🔪', [['1 piece', 3500], ['Pack of 6', 19500]], []],
   ['Garden Hoe', 'tools', '⛏️', [['1 piece', 4500]], []],
+  ['Backyard Poultry Starter Kit', 'kits', '🐔', [['25 birds', 68000], ['50 birds', 125000]], ['kit'], 'New'],
+  ['Vegetable Garden Starter Kit', 'kits', '🥬', [['Balcony', 18500], ['Backyard', 39000]], ['kit'], 'New'],
+  ['Catfish Pond Starter Kit', 'kits', '🐟', [['500 fingerlings', 95000], ['1,000 fingerlings', 178000]], ['kit']],
+  ['Family Food Box', 'kits', '🧺', [['Small (2–3 people)', 24500], ['Large (5–6 people)', 46000]], ['kit', 'fresh'], 'Bestseller'],
   ['Drip Irrigation Kit (Small)', 'tools', '💧', [['Up to 100 m²', 55000], ['Up to 500 m²', 180000]], ['restock']],
 ];
 
@@ -115,10 +120,22 @@ export const products: Product[] = seeds.map(([name, categoryId, emoji, vs, tags
   };
 });
 
-/** Home-page collections. `tag` filters products by their tags. */
-export const collections = [
-  { id: 'bulk', title: 'Buy in Bulk, Save More 🛒', subtitle: 'Grains, feed and fertilizer in bigger bags at a better price per kilo.', tag: 'bulk' },
-  { id: 'fresh', title: 'Fresh From the Farm 🥬', subtitle: 'Harvested this week: vegetables, fruit, eggs and meat.', tag: 'fresh' },
-  { id: 'restock', title: 'Just Restocked 🔄', subtitle: 'Popular items that are back on the shelf.', tag: 'restock' },
-  { id: 'inputs', title: 'Farm Inputs & Supplies 🌱', subtitle: 'Seeds, feed, fertilizer and tools for growers.', categories: ['seeds', 'fertilizers', 'feeds', 'tools'] },
-] as const;
+/** Home-page collections. A collection filters by `tag` or by a list of `categories`. */
+export interface Collection {
+  id: string;
+  title: string;
+  subtitle: string;
+  tag?: string;
+  categories?: string[];
+  isNew?: boolean;
+  /** Show the weekly-deal promo card at the start of the row. */
+  promo?: boolean;
+}
+
+export const collections: Collection[] = [
+  { id: 'kit', title: 'Starter Kits & Food Boxes', subtitle: 'Everything you need in one box, for your kitchen or your new farm project.', tag: 'kit', isNew: true },
+  { id: 'fresh', title: 'Fresh From the Farm', subtitle: 'Harvested this week: vegetables, fruit, eggs and meat.', tag: 'fresh', promo: true },
+  { id: 'bulk', title: 'Buy in Bulk, Save More', subtitle: 'Grains, feed and fertilizer in bigger bags at a better price per kilo.', tag: 'bulk' },
+  { id: 'restock', title: 'Just Restocked', subtitle: 'Popular items that are back on the shelf.', tag: 'restock' },
+  { id: 'inputs', title: 'Farm Inputs & Supplies', subtitle: 'Seeds, feed, fertilizer and tools for growers.', categories: ['seeds', 'fertilizers', 'feeds', 'tools'] },
+];

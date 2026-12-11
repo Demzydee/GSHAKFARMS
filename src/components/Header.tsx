@@ -19,6 +19,12 @@ export function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
   const isInputs = location.pathname === '/shop' && ['seeds', 'fertilizers', 'feeds', 'tools'].includes(params.get('category') ?? '');
   const megaRef = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     setMegaOpen(false);
@@ -36,7 +42,7 @@ export function Header() {
   };
 
   return (
-    <header className="header">
+    <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="container header-main">
         <Logo />
         <form className="searchbar" onSubmit={submit} role="search">

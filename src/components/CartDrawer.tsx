@@ -12,7 +12,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
     <>
       {resolved.map((l) => (
         <div className="cart-line" key={l.variantId}>
-          <Placeholder emoji={l.product.emoji} className="thumb" />
+          <Placeholder emoji={l.product.emoji} categoryId={l.product.categoryId} className="thumb" />
           <div>
             <h4><Link to={`/products/${l.product.slug}`} onClick={onNavigate}>{l.product.name}</Link></h4>
             <div className="variant">{l.variant.label} · {money(l.variant.price)}</div>
