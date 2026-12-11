@@ -124,11 +124,21 @@ export const products: Product[] = seeds.map(([name, categoryId, icon, vs, tags,
   };
 });
 
-// Real farm photos, keyed by product slug.
-const photos: Record<string, string> = {
+// Product photos. Goldenshak's own farm photos come first; every other product uses a licensed Pexels photo
+// (see docs/PHOTO_CREDITS.md). Replace entries with farm photos as they become available.
+const farmPhotos: Record<string, string> = {
   'bell-peppers-mixed-colours': 'farm/peppers-square',
 };
-for (const p of products) if (photos[p.slug]) p.image = photos[p.slug];
+for (const p of products) p.image = farmPhotos[p.slug] ?? `products/${p.slug}`;
+
+// Category card photos (reuse product photos so each category shows real produce).
+const categoryPhotos: Record<string, string> = {
+  vegetables: 'farm/peppers-square', fruits: 'products/pineapple', 'grains-tubers': 'products/local-rice-parboiled',
+  'poultry-eggs': 'products/farm-eggs', 'meat-livestock': 'products/beef-boneless', fish: 'products/fresh-tilapia',
+  seeds: 'products/pepper-seedlings-tray', fertilizers: 'products/npk-15-15-15-fertilizer', feeds: 'products/layer-mash-feed',
+  tools: 'products/garden-hoe', kits: 'products/family-food-box',
+};
+for (const c of categories) c.image = categoryPhotos[c.id];
 
 /** Home-page collections. A collection filters by `tag` or by a list of `categories`. */
 export interface Collection {

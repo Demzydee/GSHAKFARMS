@@ -124,7 +124,7 @@ function CategoryStrip() {
         {cats.map((c) => (
           <Link key={c.id} to={`/shop?category=${c.id}`} className="cat-card"
             style={{ background: `var(--tint-${c.tint})`, borderColor: `var(--tint-${c.tint}-border)`, ['--tint-line' as string]: `var(--tint-${c.tint}-border)` }}>
-            <div className="cat-emoji"><CatalogIcon name={c.icon} size={34} strokeWidth={1.6} /></div>
+            <div className="cat-emoji">{c.image ? <img {...srcSet(c.image, [400, 800])} sizes="88px" alt="" loading="lazy" decoding="async" /> : <CatalogIcon name={c.icon} size={34} strokeWidth={1.6} />}</div>
             <h3>{c.name}</h3>
             <p>{c.blurb}</p>
           </Link>

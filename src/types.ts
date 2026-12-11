@@ -9,6 +9,8 @@ export interface Category {
   name: string;
   blurb: string;
   icon: IconName;
+  /** Optional photo stem (400w/800w webp under public/images) */
+  image?: string;
   /** Token name for the card tint, see theme/tokens.css (--tint-*) */
   tint: string;
 }

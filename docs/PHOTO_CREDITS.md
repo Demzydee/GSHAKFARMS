@@ -1,0 +1,49 @@
+# Photo credits
+
+The farm photos (`public/images/farm/`) and the bell pepper product photo belong to Goldenshak Farms.
+
+All other product photos (`public/images/products/`) come from [Pexels](https://www.pexels.com) and are used under the [Pexels License](https://www.pexels.com/license/). That license allows free commercial use without attribution, but we credit the photographers anyway. Swap any of them for your own farm photos whenever you can.
+
+| Product | Photographer | Source |
+| --- | --- | --- |
+| ugwu-fluted-pumpkin-leaves | David Correa Franco | https://www.pexels.com/photo/31685936/ |
+| fresh-tomatoes | Aleyna Hazal Uanta | https://www.pexels.com/photo/37085352/ |
+| scotch-bonnet-pepper | Terrance Barksdale | https://www.pexels.com/photo/19029815/ |
+| red-onions | Michael Burrows | https://www.pexels.com/photo/7129153/ |
+| okra | Shaddam Hossain | https://www.pexels.com/photo/38272573/ |
+| carrots | Enrike Torres | https://www.pexels.com/photo/4193418/ |
+| pineapple | Matheus Bertelli | https://www.pexels.com/photo/30893237/ |
+| pawpaw | Nishant Aneja | https://www.pexels.com/photo/28613331/ |
+| sweet-oranges | Andrei Danilson | https://www.pexels.com/photo/8639570/ |
+| watermelon | Atlantic Ambience | https://www.pexels.com/photo/12932797/ |
+| local-rice-parboiled | Jonathan Borba | https://www.pexels.com/photo/36346840/ |
+| yellow-maize | Ligin Lee | https://www.pexels.com/photo/13391133/ |
+| yam-tubers | Kings Studio | https://www.pexels.com/photo/34143558/ |
+| cassava-fresh | Marcio Skull | https://www.pexels.com/photo/9568902/ |
+| brown-beans | Denys Gromov | https://www.pexels.com/photo/30688215/ |
+| farm-eggs | Joolsmagools | https://www.pexels.com/photo/38912506/ |
+| broiler-chicken-dressed | Karyna Panchenko | https://www.pexels.com/photo/10842249/ |
+| day-old-chicks | Ellie Burgin | https://www.pexels.com/photo/10895597/ |
+| goat-meat | Domenico Scaglione | https://www.pexels.com/photo/28881694/ |
+| live-goat | Ins Pavo | https://www.pexels.com/photo/40314968/ |
+| beef-boneless | King Ho | https://www.pexels.com/photo/31916996/ |
+| smoked-catfish | Vladimir Srajber | https://www.pexels.com/photo/34206378/ |
+| fresh-tilapia | MD. SAIFUL ISLAM | https://www.pexels.com/photo/15553656/ |
+| catfish-fingerlings | Mahmudul Hasan | https://www.pexels.com/photo/32229958/ |
+| hybrid-maize-seed | Markus Winkler | https://www.pexels.com/photo/4426580/ |
+| pepper-seedlings-tray | Greta Hoffman | https://www.pexels.com/photo/7728025/ |
+| tomato-seed-hybrid | Judith Knight | https://www.pexels.com/photo/14057978/ |
+| npk-15-15-15-fertilizer | Kashif Shah | https://www.pexels.com/photo/31673795/ |
+| urea-fertilizer | Denniz Futalan | https://www.pexels.com/photo/4956961/ |
+| organic-poultry-manure | Anna Tarazevich | https://www.pexels.com/photo/7299923/ |
+| layer-mash-feed | Magda Ehlers | https://www.pexels.com/photo/1300375/ |
+| floating-fish-feed-4-mm | German Suarez | https://www.pexels.com/photo/36186523/ |
+| broiler-starter-feed | RDNE Stock project | https://www.pexels.com/photo/7781982/ |
+| knapsack-sprayer-16-l | RoyalArk Pictures | https://www.pexels.com/photo/36667248/ |
+| cutlass | Bruchin Noeka | https://www.pexels.com/photo/6011489/ |
+| garden-hoe | Greta Hoffman | https://www.pexels.com/photo/7728016/ |
+| backyard-poultry-starter-kit | MuffinLand | https://www.pexels.com/photo/37466235/ |
+| vegetable-garden-starter-kit | Helena Lopes | https://www.pexels.com/photo/27176054/ |
+| catfish-pond-starter-kit | Mark Stebnicki | https://www.pexels.com/photo/7509417/ |
+| family-food-box | Cup of Couple | https://www.pexels.com/photo/7657072/ |
+| drip-irrigation-kit-small | Anil Sharma | https://www.pexels.com/photo/10606633/ |

@@ -1,3 +1,4 @@
+import { photoCredits } from '../data/photoCredits';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CalendarClock, Check, SearchX, ShieldCheck, Star, Truck, Wallet } from 'lucide-react';
@@ -55,6 +56,9 @@ export function ProductDetail() {
             {product.badge && <span className={`badge ${badgeClass(product.badge)}`}>{product.badge}</span>}
             <Placeholder icon={product.icon} categoryId={product.categoryId} image={product.image} alt={product.name} sizes="(max-width: 1024px) 100vw, 640px" eager />
           </div>
+          {photoCredits[product.slug] && (
+            <p className="photo-credit">Photo: <a href={photoCredits[product.slug].url} target="_blank" rel="noopener noreferrer">{photoCredits[product.slug].photographer} on Pexels</a></p>
+          )}
         </div>
         <div className="pd-buy">
           <p className="eyebrow">{cat?.name}</p>
