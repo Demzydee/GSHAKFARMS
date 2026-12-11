@@ -144,7 +144,7 @@ function DealCard() {
 }
 
 const props = [
-  { icon: Leaf, title: 'Straight from the farm', body: 'Grown by GSHAK Farms and partner farmers we know by name.' },
+  { icon: Leaf, title: 'Straight from the farm', body: 'Grown by Goldenshak Farms and partner farmers we know by name.' },
   { icon: Wallet, title: 'Instant refunds', body: 'If an item is unavailable, we refund it to your wallet right away.' },
   { icon: CalendarClock, title: 'Scheduled delivery', body: 'Pick the day and time window that suits you.' },
   { icon: Truck, title: 'Bulk & farm orders', body: 'Bigger orders for restaurants, shops and growers.' },
@@ -189,7 +189,7 @@ export function Home() {
       </Reveal>
       <Reveal>
       <section className="section how">
-        <h2>How GSHAK Farms works</h2>
+        <h2>How Goldenshak Farms works</h2>
         <div className="how-steps">
           {steps.map((s, n) => (
             <div className="how-step" key={s.title}>

@@ -1,6 +1,6 @@
-# GSHAK Farms storefront
+# Goldenshak Farms storefront
 
-React + TypeScript + Vite storefront for GSHAK Farms: fresh farm produce and farm supplies.
+React + TypeScript + Vite storefront for Goldenshak Farms: fresh farm produce and farm supplies.
 
 ## Run it
 
@@ -55,6 +55,6 @@ sticky mobile add-to-cart, free-delivery progress meter, breadcrumbs, autocomple
 
 ## Branding
 
-The palette in `src/theme/tokens.css` is a neutral placeholder. Product images are emoji placeholders
+The palette in `src/theme/tokens.css` is derived from the Goldenshak logo (red #9B1C1F, harvest gold #D9A21B). Logo files live in `public/brand/`. Product images are emoji placeholders
 (`components/Placeholder.tsx`); swap them for real photos by adding an `imageUrl` to `Product`.
-The logo is a placeholder in `components/Logo.tsx`.
+The site logo is the vector mark in `components/Logo.tsx`.

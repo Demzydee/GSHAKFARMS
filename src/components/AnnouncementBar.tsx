@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Copy, X } from 'lucide-react';
 import { toast } from 'sonner';
 
-export const WELCOME_CODE = 'GSHAKFIRST';
+export const WELCOME_CODE = 'GOLDEN5';
 
 export function AnnouncementBar() {
   const [hidden, setHidden] = useState(() => sessionStorage.getItem('gshak.announce') === 'off');

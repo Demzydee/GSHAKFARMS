@@ -1,5 +1,5 @@
 // Mock catalog used until the backend is connected.
-// All copy here is placeholder text written for GSHAK Farms.
+// All copy here is placeholder text written for Goldenshak Farms.
 import type { Category, Product, Review, Variant } from '../types';
 
 export const categories: Category[] = [
@@ -114,7 +114,7 @@ export const products: Product[] = seeds.map(([name, categoryId, emoji, vs, tags
     reviews,
     rating,
     description:
-      `${name} from GSHAK Farms and our partner growers. Sorted, cleaned and packed to order so it reaches you in good condition. ` +
+      `${name} from Goldenshak Farms and our partner growers. Sorted, cleaned and packed to order so it reaches you in good condition. ` +
       `Pick the size that fits your kitchen, shop or farm. Part of our ${catName} range.\n\n` +
       `Placeholder description: replace with real product details, storage tips and sourcing notes once the catalogue is finalised.`,
   };

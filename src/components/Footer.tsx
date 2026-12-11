@@ -49,7 +49,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} GSHAK Farms. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Goldenshak Farms. All rights reserved.</span>
           <span>Made in Nigeria 🇳🇬</span>
         </div>
       </div>

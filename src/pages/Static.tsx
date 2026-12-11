@@ -1,11 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
 
-// Placeholder copy for GSHAK Farms. Replace with final wording.
+// Placeholder copy for Goldenshak Farms. Replace with final wording.
 export function About() {
   return (
     <div className="prose">
-      <h1 className="page-title">About GSHAK Farms</h1>
-      <p>GSHAK Farms grows and sources fresh produce, poultry and fish, and supplies the seeds, feed, fertilizer and tools other farmers need.</p>
+      <h1 className="page-title">About Goldenshak Farms</h1>
+      <p>Goldenshak Farms grows and sources fresh produce, poultry and fish, and supplies the seeds, feed, fertilizer and tools other farmers need.</p>
       <p>Our online store brings both sides together: households and businesses can order fresh food, and growers can stock up on inputs, all with scheduled delivery.</p>
       <h2>What we stand for</h2>
       <p>Fair prices for buyers and farmers, honest grading of produce, and dependable delivery.</p>
@@ -18,7 +18,7 @@ export function Contact() {
     <div className="prose">
       <h1 className="page-title">Contact us</h1>
       <p>Phone / WhatsApp: +234 000 000 0000 (placeholder)</p>
-      <p>Email: hello@gshakfarms.example (placeholder)</p>
+      <p>Email: hello@goldenshakfarms.example (placeholder)</p>
       <p>Farm office: address to be added.</p>
     </div>
   );

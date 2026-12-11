@@ -8,7 +8,7 @@ import { delay, http, useMock } from './client';
 export async function placeOrder(payload: CheckoutPayload, clientTotal: number): Promise<Order> {
   if (!useMock) return http('/orders', { method: 'POST', body: JSON.stringify(payload) });
   const order: Order = {
-    id: `GSK-${Date.now().toString(36).toUpperCase()}`,
+    id: `GLD-${Date.now().toString(36).toUpperCase()}`,
     createdAt: new Date().toISOString(),
     total: clientTotal,
     status: 'pending',

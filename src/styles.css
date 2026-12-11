@@ -585,3 +585,19 @@ main:focus { outline: none; }
   .shop-head .page-title { font-size: 24px; }
   [data-sonner-toaster] { --offset: 12px; }
 }
+
+/* ============ v4: Goldenshak brand ============ */
+.logo { gap: 8px; color: var(--color-primary); }
+.logo .logo-mark { width: 38px; height: 38px; background: none; border-radius: 0; color: var(--color-primary); flex-shrink: 0; }
+.logo-word { font-family: var(--font-display); font-weight: 800; font-size: 25px; letter-spacing: -0.02em; color: var(--color-primary); white-space: nowrap; }
+.logo-word span { font-weight: 700; }
+.footer .logo, .footer .logo-word, .footer .logo .logo-mark { color: #fff; }
+.footer .logo-mark { background: none !important; }
+.wholesale { border-color: color-mix(in srgb, var(--color-primary) 18%, transparent); }
+.announce { border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent); }
+.coupon { border-color: var(--color-accent); }
+.coupon button { background: var(--color-accent); color: var(--color-deep); font-weight: 600; }
+.pill-new { background: var(--color-accent); color: var(--color-deep); font-weight: 600; }
+.deal-tag { background: var(--color-accent); }
+.hero-slide:first-child .hero-disc { background: rgb(255 255 255 / .12); }
+@media (max-width: 720px) { .logo-word { font-size: 21px; } .logo .logo-mark { width: 32px; height: 32px; } }

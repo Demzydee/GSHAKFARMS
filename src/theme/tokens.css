@@ -1,34 +1,34 @@
 /*
- * GSHAK Farms design tokens.
- * PLACEHOLDER PALETTE: these colours are neutral stand-ins until the logo arrives.
- * To rebrand, change only the values in this file; components read these variables.
+ * Goldenshak Farms design tokens.
+ * Palette derived from the brand logo: Goldenshak red (#9B1C1F) as primary, a harvest gold accent
+ * (from the "Golden" name), and warm neutrals. Change brand colours here only.
  */
 :root {
   /* Brand */
-  --color-primary: #3f6b4f;        /* main buttons, active nav, prices */
-  --color-primary-hover: #345a42;
+  --color-primary: #9b1c1f;        /* Goldenshak red: buttons, links, active states */
+  --color-primary-hover: #7e1518;
   --color-primary-contrast: #ffffff;
-  --color-primary-soft: #e7efe9;   /* soft backgrounds, outline-button fills */
-  --color-accent: #c08a3e;         /* badges, highlights */
-  --color-accent-soft: #f7efe2;    /* announcement bar */
+  --color-primary-soft: #fbeeee;   /* soft red wash for chips, selected states */
+  --color-accent: #d9a21b;         /* harvest gold: badges, highlights */
+  --color-accent-soft: #fdf5e1;    /* announcement bar, value strip */
 
   /* Status */
-  --color-success: #2e7d4f;
+  --color-success: #2f7a45;
   --color-warning: #d9822b;
   --color-danger: #c0392b;
-  --badge-in-season: #2e7d4f;
+  --badge-in-season: #2f7a45;
   --badge-off-season: #d9822b;
-  --badge-new: #3a6ea5;
-  --badge-bestseller: #8a5a2b;
+  --badge-new: #c2860f;
+  --badge-bestseller: #9b1c1f;
 
   /* Neutrals */
-  --color-bg: #fafaf8;
+  --color-bg: #fcfaf7;
   --color-surface: #ffffff;
-  --color-surface-muted: #f2f2ef;
-  --color-border: #e4e4df;
-  --color-text: #1f2421;
-  --color-text-muted: #6b716d;
-  --color-star: #e0a526;
+  --color-surface-muted: #f4f1ec;
+  --color-border: #ebe5dd;
+  --color-text: #231a18;
+  --color-text-muted: #6f6460;
+  --color-star: #e0a21b;
 
   /* Category card tints */
   --tint-green: #eef5ec;   --tint-green-border: #b9d3b1;
@@ -59,8 +59,8 @@
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
   --shadow-md: 0 6px 20px rgb(0 0 0 / 0.08);
   --container: 1360px;
-  --color-hero-1: #2f5a40;  /* hero slide fields (placeholder) */
-  --color-hero-2: #e9b949;
-  --color-hero-3: #7a4b2a;
-  --color-deep: #1f3a2b;
+  --color-hero-1: #9b1c1f;  /* hero slide fields */
+  --color-hero-2: #e8b33a;
+  --color-hero-3: #2f5a3c;  /* farm green, for the bulk/supplies slide */
+  --color-deep: #3d0c0e;   /* deep maroon: footer, deal card */
 }
