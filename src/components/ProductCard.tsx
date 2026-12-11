@@ -57,7 +57,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="pc-media">
         {product.badge && <span className={`badge ${badgeClass(product.badge)}`}>{product.badge}</span>}
         <Link to={`/products/${product.slug}`} tabIndex={-1} aria-hidden>
-          <Placeholder emoji={product.emoji} categoryId={product.categoryId} image={product.image} alt={product.name} />
+          <Placeholder icon={product.icon} categoryId={product.categoryId} image={product.image} alt={product.name} />
         </Link>
         {product.inStock ? (
           <Popover.Root open={openFab && !single} onOpenChange={setOpenFab}>

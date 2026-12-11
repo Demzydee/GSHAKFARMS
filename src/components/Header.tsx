@@ -1,3 +1,4 @@
+import { CatalogIcon } from '../ui/icons';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ChevronDown, LayoutGrid, LogOut, MapPin, Package, Search, ShoppingBasket, Sprout, User } from 'lucide-react';
@@ -97,7 +98,7 @@ export function Header() {
           <div className="mega">
             {categories.map((c) => (
               <Link key={c.id} to={`/shop?category=${c.id}`}>
-                <span>{c.emoji}</span> {c.name}
+                <CatalogIcon name={c.icon} size={18} className="menu-icon" /> {c.name}
               </Link>
             ))}
           </div>

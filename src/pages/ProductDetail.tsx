@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CalendarClock, ShieldCheck, Star, Truck, Wallet } from 'lucide-react';
+import { CalendarClock, Check, SearchX, ShieldCheck, Star, Truck, Wallet } from 'lucide-react';
 import { useProduct, useProducts } from '../api/queries';
 import { categories } from '../data/catalog';
 import { useCart, useQtyInCart } from '../context/CartContext';
@@ -32,7 +32,7 @@ export function ProductDetail() {
   if (!product) {
     return (
       <div className="empty">
-        <div className="empty-icon">🥲</div>
+        <div className="empty-icon"><SearchX size={34} strokeWidth={1.6} /></div>
         <h3>We couldn’t find that product</h3>
         <Link to="/shop" className="btn btn-outline mt-4">Back to shop</Link>
       </div>
@@ -53,7 +53,7 @@ export function ProductDetail() {
         <div>
           <div className="pd-media">
             {product.badge && <span className={`badge ${badgeClass(product.badge)}`}>{product.badge}</span>}
-            <Placeholder emoji={product.emoji} categoryId={product.categoryId} image={product.image} alt={product.name} sizes="(max-width: 1024px) 100vw, 640px" eager />
+            <Placeholder icon={product.icon} categoryId={product.categoryId} image={product.image} alt={product.name} sizes="(max-width: 1024px) 100vw, 640px" eager />
           </div>
         </div>
         <div className="pd-buy">
@@ -82,7 +82,7 @@ export function ProductDetail() {
                 <button className="btn btn-primary btn-lg" onClick={add}>Add to cart · {variant ? money(variant.price * qty) : ''}</button>
               </div>
               {inCart > 0 && (
-                <p className="in-cart">✓ {inCart} in your cart · <button className="link" onClick={() => setDrawerOpen(true)}>View cart</button></p>
+                <p className="in-cart"><Check size={16} /> {inCart} in your cart · <button className="link" onClick={() => setDrawerOpen(true)}>View cart</button></p>
               )}
             </>
           ) : (

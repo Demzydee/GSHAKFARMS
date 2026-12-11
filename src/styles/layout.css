@@ -42,7 +42,7 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
 .navbar a, .navbar button.nav-item { display: inline-flex; align-items: center; gap: 6px; padding: var(--space-1) 0; background: none; border: none; }
 .navbar a:hover, .navbar button.nav-item:hover, .navbar a.active { color: var(--color-primary); }
 .mega { position: absolute; top: 100%; left: 0; z-index: 40; display: grid; grid-template-columns: repeat(2, 240px); gap: 2px; }
-.mega a { display: flex; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm); font-size: var(--fs-sm); }
+.mega a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm); font-size: var(--fs-sm); }
 .mega a:hover { background: var(--color-primary-soft); }
 
 /* Footer */

@@ -23,7 +23,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
             exit={{ opacity: 0, height: 0, x: 40 }}
             transition={{ duration: 0.25 }}
           >
-            <Placeholder emoji={l.product.emoji} categoryId={l.product.categoryId} image={l.product.image} sizes="64px" className="thumb" />
+            <Placeholder icon={l.product.icon} categoryId={l.product.categoryId} image={l.product.image} sizes="64px" className="thumb" />
             <div>
               <h4><Link to={`/products/${l.product.slug}`} onClick={onNavigate}>{l.product.name}</Link></h4>
               <div className="variant">{l.variant.label} · {money(l.variant.price)}</div>

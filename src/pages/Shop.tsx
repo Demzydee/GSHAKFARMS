@@ -1,7 +1,8 @@
+import { CatalogIcon } from '../ui/icons';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
-import { SlidersHorizontal, X } from 'lucide-react';
+import { SearchX, SlidersHorizontal, Star, X } from 'lucide-react';
 import { useProducts } from '../api/queries';
 import { categories, collections } from '../data/catalog';
 import type { Product } from '../types';
@@ -54,7 +55,7 @@ export function Shop() {
   const chips = [
     band && { k: 'price', label: PRICE_BANDS.find((b) => b.id === band)?.label },
     inStockOnly && { k: 'stock', label: 'In stock' },
-    minRating > 0 && { k: 'rating', label: `${minRating}★ & up` },
+    minRating > 0 && { k: 'rating', label: `${minRating} stars & up` },
   ].filter(Boolean) as { k: string; label: string }[];
 
   const filters = (
@@ -64,7 +65,7 @@ export function Shop() {
         <Link to="/shop" className={!category ? 'on' : ''}>All categories</Link>
         {categories.map((c) => (
           <Link key={c.id} to={`/shop?category=${c.id}`} className={category === c.id ? 'on' : ''}>
-            <span aria-hidden>{c.emoji}</span> {c.name}
+            <CatalogIcon name={c.icon} size={16} className="menu-icon" /> {c.name}
           </Link>
         ))}
       </fieldset>
@@ -81,7 +82,7 @@ export function Shop() {
         <legend>Rating</legend>
         {[4.5, 4].map((r) => (
           <label key={r} className="check">
-            <input type="radio" name="rating" checked={minRating === r} onChange={() => setParam('rating', String(r))} /> {r}★ & up
+            <input type="radio" name="rating" checked={minRating === r} onChange={() => setParam('rating', String(r))} /> <span className="rating-opt"><Star size={14} className="star-fill" /> {r} & up</span>
           </label>
         ))}
       </fieldset>
@@ -143,7 +144,7 @@ export function Shop() {
             <GridSkeleton n={12} />
           ) : !list.length ? (
             <div className="empty">
-              <div className="empty-icon">🔍</div>
+              <div className="empty-icon"><SearchX size={34} strokeWidth={1.6} /></div>
               <h3>No products match</h3>
               <p>Try removing a filter or searching for something else.</p>
               <Link to="/shop" className="btn btn-outline mt-4">See all products</Link>

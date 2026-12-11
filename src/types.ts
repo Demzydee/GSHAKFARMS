@@ -1,3 +1,4 @@
+import type { IconName } from './ui/icons';
 // Domain types shared by the UI and the API layer.
 // Keep these in sync with the backend's response shapes.
 
@@ -7,7 +8,7 @@ export interface Category {
   id: string;
   name: string;
   blurb: string;
-  emoji: string;
+  icon: IconName;
   /** Token name for the card tint, see theme/tokens.css (--tint-*) */
   tint: string;
 }
@@ -32,7 +33,7 @@ export interface Product {
   name: string;
   categoryId: string;
   description: string;
-  emoji: string;
+  icon: IconName;
   /** Optional photo: stem under public/images exported at 400w and 800w (see utils/img.ts). */
   image?: string;
   badge?: Badge;

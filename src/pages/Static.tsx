@@ -1,7 +1,7 @@
 import { srcSet } from '../utils/img';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, NavLink, useParams, useSearchParams } from 'react-router-dom';
-import { CircleCheck, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { CircleCheck, Clock, Mail, MapPin, Phone, Wheat } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Field } from '../ui';
 import { faqs } from '../data/faq';
@@ -185,7 +185,7 @@ export function Policy() {
 export function NotFound() {
   return (
     <div className="empty">
-      <div className="big">🌾</div>
+      <div className="empty-icon"><Wheat size={34} strokeWidth={1.6} /></div>
       <p>That page doesn’t exist.</p>
       <Link to="/" className="btn btn-primary mt-4">Go home</Link>
     </div>

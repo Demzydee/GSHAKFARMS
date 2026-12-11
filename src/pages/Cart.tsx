@@ -1,3 +1,4 @@
+import { ShoppingBasket } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { money } from '../utils/format';
@@ -10,7 +11,7 @@ export function Cart() {
   if (!resolved.length) {
     return (
       <div className="empty">
-        <div className="empty-icon">🧺</div>
+        <div className="empty-icon"><ShoppingBasket size={34} strokeWidth={1.6} /></div>
         <h3>Your cart is empty</h3>
         <p>Fresh produce and farm supplies are a click away.</p>
         <Link to="/shop" className="btn btn-primary mt-4">Start shopping</Link>

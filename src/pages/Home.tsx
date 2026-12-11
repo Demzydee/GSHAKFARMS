@@ -1,7 +1,8 @@
+import { CatalogIcon, type IconName } from '../ui/icons';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarClock, ChevronLeft, ChevronRight, CircleCheck, Leaf, Mail, PackageCheck, ShoppingBasket, Truck, Wallet } from 'lucide-react';
+import { ArrowRight, CalendarClock, Check, Cherry, Egg, LeafyGreen, Tractor, ChevronLeft, ChevronRight, CircleCheck, Leaf, Mail, PackageCheck, ShoppingBasket, Truck, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
 import { faqs } from '../data/faq';
 import { isEmail, subscribe } from '../api/forms';
@@ -19,7 +20,7 @@ interface Slide {
   kicker: string;
   cta: string;
   to: string;
-  art?: string[]; // emoji cluster, largest first (illustrated slides)
+  art?: IconName[]; // icon cluster, largest first (illustrated slides)
   photo?: string; // farm photo stem (photo slides)
   photoAlt?: string;
   field: string; // CSS colour token for the flat background
@@ -34,9 +35,9 @@ const slides: Slide[] = [
   { title: 'Grown with care in\nour greenhouses.', kicker: 'Clean, protected growing for produce you can trust.', cta: 'Meet our farm', to: '/about',
     photo: 'farm/tunnel-wide', photoAlt: 'Rows of pepper plants inside a Goldenshak Farms greenhouse', field: 'var(--color-deep)', ink: '#fff', ctaBg: 'var(--color-accent)', ctaInk: 'var(--color-deep)' },
   { title: 'Everything your\nfarm needs.', kicker: 'Seeds, feed, fertilizer and tools at fair prices.', cta: 'Shop farm inputs', to: '/shop?category=seeds',
-    art: ['🌱', '🌽', '🧪', '⛏️', '🐣', '💧'], field: 'var(--color-hero-2)', ink: 'var(--color-deep)', ctaBg: 'var(--color-deep)', ctaInk: '#fff' },
+    art: ['sprout', 'corn', 'flask', 'shovel', 'bird', 'droplets'], field: 'var(--color-hero-2)', ink: 'var(--color-deep)', ctaBg: 'var(--color-deep)', ctaInk: '#fff' },
   { title: 'Buy in bulk.\nPay less per kilo.', kicker: 'Rice, beans, maize and feed for homes, shops and farms.', cta: 'See bulk deals', to: '/shop?tag=bulk',
-    art: ['🌾', '🍚', '🫘', '🌽', '🥔', '🛒'], field: 'var(--color-hero-1)', ink: '#fff', ctaBg: '#fff', ctaInk: 'var(--color-hero-1)' },
+    art: ['wheat', 'package', 'bean', 'corn', 'nut', 'basket'], field: 'var(--color-hero-1)', ink: '#fff', ctaBg: '#fff', ctaInk: 'var(--color-hero-1)' },
 ];
 
 function Hero() {
@@ -89,7 +90,7 @@ function Hero() {
               {s.art && (
                 <div className="hero-art" aria-hidden>
                   <div className="hero-disc" />
-                  {s.art.map((e, k) => <span key={k} className={`a${k}`}>{e}</span>)}
+                  {s.art.map((e, k) => <span key={k} className={`a${k}`}><CatalogIcon name={e} size={k === 0 ? 96 : 56} strokeWidth={1.5} /></span>)}
                 </div>
               )}
             </div>
@@ -122,8 +123,8 @@ function CategoryStrip() {
       <div className="scroller" ref={ref}>
         {cats.map((c) => (
           <Link key={c.id} to={`/shop?category=${c.id}`} className="cat-card"
-            style={{ background: `var(--tint-${c.tint})`, borderColor: `var(--tint-${c.tint}-border)` }}>
-            <div className="cat-emoji">{c.emoji}</div>
+            style={{ background: `var(--tint-${c.tint})`, borderColor: `var(--tint-${c.tint}-border)`, ['--tint-line' as string]: `var(--tint-${c.tint}-border)` }}>
+            <div className="cat-emoji"><CatalogIcon name={c.icon} size={34} strokeWidth={1.6} /></div>
             <h3>{c.name}</h3>
             <p>{c.blurb}</p>
           </Link>
@@ -144,9 +145,9 @@ function OurFarm() {
           trellised, drip-fed and picked by hand, then packed into crates the same day.
         </p>
         <ul>
-          <li>Protected growing under greenhouse and shade net</li>
-          <li>Hand-picked at the right ripeness</li>
-          <li>Packed and delivered fresh from the farm</li>
+          <li><span className="check-dot"><Check size={13} strokeWidth={3} /></span>Protected growing under greenhouse and shade net</li>
+          <li><span className="check-dot"><Check size={13} strokeWidth={3} /></span>Hand-picked at the right ripeness</li>
+          <li><span className="check-dot"><Check size={13} strokeWidth={3} /></span>Packed and delivered fresh from the farm</li>
         </ul>
         <Link to="/about" className="btn btn-primary">Learn about our farm <ArrowRight size={16} /></Link>
       </div>
@@ -161,7 +162,7 @@ function OurFarm() {
 function WholesaleStrip() {
   return (
     <section className="section wholesale">
-      <div className="wholesale-icon">🚜</div>
+      <div className="wholesale-icon"><Tractor size={32} strokeWidth={1.75} /></div>
       <div>
         <h3>Buying for a farm, restaurant or shop?</h3>
         <p>Get wholesale prices, monthly supply plans and delivery to your farm gate.</p>
@@ -175,7 +176,7 @@ function DealCard() {
   return (
     <Link to="/shop?tag=fresh" className="deal-card">
       <span className="deal-tag">Deal of the week</span>
-      <div className="deal-art">🥚🍅🥬</div>
+      <div className="deal-art" aria-hidden><span><Egg size={22} /></span><span><Cherry size={22} /></span><span><LeafyGreen size={22} /></span></div>
       <h3>Up to 15% off fresh produce</h3>
       <p>Ends Sunday night</p>
       <Countdown to={endOfWeek()} />

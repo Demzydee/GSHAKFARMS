@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Field } from '../ui';
 import { Link, useNavigate } from 'react-router-dom';
+import { ShoppingBasket } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { placeOrder } from '../api/orders';
@@ -47,7 +48,7 @@ export function Checkout() {
   if (!resolved.length) {
     return (
       <div className="empty">
-        <div className="big">🧺</div>
+        <div className="empty-icon"><ShoppingBasket size={34} strokeWidth={1.6} /></div>
         <p>Your cart is empty, so there’s nothing to check out yet.</p>
         <Link to="/shop" className="btn btn-primary mt-4">Go to shop</Link>
       </div>
