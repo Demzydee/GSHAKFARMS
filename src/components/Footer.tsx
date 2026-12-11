@@ -39,12 +39,12 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Follow us</h4>
+            <h4>Help</h4>
             <ul>
-              <li><a href="#" onClick={(e) => e.preventDefault()}>Facebook</a></li>
-              <li><a href="#" onClick={(e) => e.preventDefault()}>Instagram</a></li>
-              <li><a href="#" onClick={(e) => e.preventDefault()}>X (Twitter)</a></li>
-              <li><a href="#" onClick={(e) => e.preventDefault()}>WhatsApp</a></li>
+              <li><Link to="/contact?topic=order">Order help</Link></li>
+              <li><Link to="/contact?topic=wholesale">Wholesale & bulk</Link></li>
+              <li><Link to="/contact?topic=farm-inputs">Farm inputs advice</Link></li>
+              <li><Link to="/register">Create an account</Link></li>
             </ul>
           </div>
         </div>

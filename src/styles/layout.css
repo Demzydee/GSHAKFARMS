@@ -46,7 +46,7 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
 .mega a:hover { background: var(--color-primary-soft); }
 
 /* Footer */
-.footer { margin-top: var(--space-16); padding: var(--space-12) 0 var(--space-6); background: var(--color-deep); color: rgb(255 255 255 / .85); }
+.footer { margin-top: var(--space-12); padding: var(--space-12) 0 var(--space-6); background: var(--color-deep); color: rgb(255 255 255 / .85); }
 .footer .logo, .footer .logo-word, .footer .logo .logo-mark { color: #fff; }
 .footer .muted { color: rgb(255 255 255 / .65); }
 .footer-blurb { margin-top: var(--space-3); font-size: var(--fs-sm); max-width: 280px; }

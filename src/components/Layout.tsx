@@ -1,5 +1,5 @@
 import { Suspense, useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import * as m from 'motion/react-m';
 import { MessageCircle } from 'lucide-react';
 import { Toaster } from 'sonner';
@@ -30,9 +30,9 @@ export function Layout() {
       <Footer />
       <CartDrawer />
       <BottomNav />
-      <button className="support-fab" aria-label="Chat with support" title="Support chat (coming soon)">
+      <Link to="/contact" className="support-fab" aria-label="Contact support" title="Contact support">
         <MessageCircle size={24} />
-      </button>
+      </Link>
       <Toaster position="top-center" richColors closeButton toastOptions={{ duration: 2600 }} />
     </>
   );

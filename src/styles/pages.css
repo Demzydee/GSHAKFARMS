@@ -233,3 +233,79 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
 .ds-badge .badge { position: static; display: inline-block; border-radius: var(--radius-xs); }
 .ds-product { max-width: 240px; }
 @media (max-width: 900px) { .ds-two { grid-template-columns: 1fr; } .ds-type { grid-template-columns: 1fr; gap: var(--space-1); } }
+
+/* ---------- Home: closing sections ---------- */
+.vp { color: inherit; border-radius: var(--radius-md); transition: background var(--dur-fast); }
+.vp:hover { background: rgb(255 255 255 / .55); }
+.vp:hover h3 { color: var(--color-primary); }
+.vp-link { display: inline-flex; align-items: center; gap: var(--space-1); margin-top: var(--space-2); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-primary); }
+.how-sub { color: var(--color-text-muted); margin: calc(-1 * var(--space-4)) 0 var(--space-6); }
+ol.how-steps { list-style: none; padding: 0; margin: 0; }
+.how-steps li { display: flex; }
+.how-step { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); width: 100%; color: inherit; }
+.how-step .link { margin-top: auto; padding-top: var(--space-3); }
+.how-step:hover { border-color: var(--color-primary-line); }
+.how-step:hover h3 { color: var(--color-primary); }
+.how-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+
+.faq-preview { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-12); align-items: start; }
+.faq-intro h2 { font-size: var(--fs-3xl); margin: var(--space-1) 0 var(--space-3); }
+.faq-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+.faq-list { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.faq-list details.faq:last-child { border-bottom: none; }
+details.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary::after { content: '+'; flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; border: var(--border-strong);
+  border-radius: 50%; color: var(--color-primary); font-weight: var(--fw-bold); transition: transform var(--dur-base); }
+details.faq[open] summary::after { transform: rotate(45deg); border-color: var(--color-primary); }
+
+.cta-band { position: relative; overflow: hidden; border-radius: var(--radius-xl); border: var(--border-width) solid var(--color-deep); background: var(--color-deep); color: #fff; }
+.cta-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; }
+.cta-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-deep) 15%, rgb(61 12 14 / .6) 60%, rgb(61 12 14 / .2)); }
+.cta-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-10); align-items: center; padding: var(--space-12) var(--space-12); }
+.cta-kicker { color: var(--color-accent); font-weight: var(--fw-semibold); font-size: var(--fs-sm); margin-bottom: var(--space-2); }
+.cta-copy h2 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); margin-bottom: var(--space-3); }
+.cta-copy p { color: rgb(255 255 255 / .82); max-width: 50ch; }
+.cta-copy strong { color: var(--color-accent); }
+.cta-field { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); background: var(--color-surface);
+  border: var(--border-width) solid rgb(255 255 255 / .6); border-radius: var(--radius-pill); color: var(--color-text-muted); }
+.cta-field:focus-within { box-shadow: 0 0 0 3px rgb(217 162 27 / .45); }
+.cta-field input { flex: 1; min-width: 0; height: var(--control-md); border: none; outline: none; background: none; color: var(--color-text); }
+.cta-note, .cta-error { margin-top: var(--space-2); font-size: var(--fs-xs); color: rgb(255 255 255 / .7); }
+.cta-note a { text-decoration: underline; }
+.cta-error { color: #ffd2cc; font-weight: var(--fw-semibold); }
+.cta-done { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-4) var(--space-5);
+  background: rgb(255 255 255 / .1); border: var(--border-width) solid rgb(255 255 255 / .25); border-radius: var(--radius-lg); }
+.cta-done svg { color: var(--color-accent); }
+.cta-done div { display: grid; flex: 1; }
+.cta-done span { font-size: var(--fs-sm); color: rgb(255 255 255 / .8); }
+
+/* ---------- Contact & policies ---------- */
+.contact .card h2 { margin-bottom: var(--space-2); }
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+.contact-list li { display: flex; gap: var(--space-3); align-items: flex-start; }
+.contact-list svg { color: var(--color-primary); flex-shrink: 0; margin-top: 2px; }
+.contact-list div { display: grid; font-size: var(--fs-sm); }
+.contact-side { position: sticky; top: var(--header-offset); }
+.policy { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+.policy-nav { display: grid; gap: 2px; padding: var(--space-3); position: sticky; top: var(--header-offset); }
+.policy-nav a { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.policy-nav a:hover { background: var(--color-surface-muted); color: var(--color-text); }
+.policy-nav a.active { background: var(--color-primary-soft); color: var(--color-primary); font-weight: var(--fw-semibold); }
+.policy .prose h1 { margin-bottom: var(--space-2); }
+
+@media (max-width: 1024px) {
+  .faq-preview, .cta-inner { grid-template-columns: 1fr; gap: var(--space-6); }
+  .contact-side, .policy-nav { position: static; }
+}
+@media (max-width: 720px) {
+  .cta-inner { padding: var(--space-8) var(--space-5); }
+  .cta-field { flex-wrap: wrap; border-radius: var(--radius-lg); padding: var(--space-2); }
+  .cta-field svg { display: none; }
+  .cta-field input { flex-basis: 100%; padding: 0 var(--space-2); }
+  .cta-field .btn { width: 100%; }
+  .policy { grid-template-columns: 1fr; gap: var(--space-4); }
+  .policy-nav { display: flex; overflow-x: auto; }
+  .policy-nav a { white-space: nowrap; }
+  .faq-intro h2 { font-size: var(--fs-2xl); }
+}

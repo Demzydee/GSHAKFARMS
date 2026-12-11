@@ -1,7 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarClock, ChevronLeft, ChevronRight, Leaf, Truck, Wallet } from 'lucide-react';
+import { ArrowRight, CalendarClock, ChevronLeft, ChevronRight, CircleCheck, Leaf, Mail, PackageCheck, ShoppingBasket, Truck, Wallet } from 'lucide-react';
+import { toast } from 'sonner';
+import { faqs } from '../data/faq';
+import { isEmail, subscribe } from '../api/forms';
+import { WELCOME_CODE } from '../components/AnnouncementBar';
 import { useCategories, useProducts } from '../api/queries';
 import { collections } from '../data/catalog';
 import { ProductRow, ScrollControls } from '../components/ProductRow';
@@ -162,7 +166,7 @@ function WholesaleStrip() {
         <h3>Buying for a farm, restaurant or shop?</h3>
         <p>Get wholesale prices, monthly supply plans and delivery to your farm gate.</p>
       </div>
-      <Link to="/contact" className="btn btn-primary">Talk to our sales team</Link>
+      <Link to="/contact?topic=wholesale" className="btn btn-primary">Talk to our sales team</Link>
     </section>
   );
 }
@@ -180,17 +184,130 @@ function DealCard() {
 }
 
 const props = [
-  { icon: Leaf, title: 'Straight from the farm', body: 'Grown by Goldenshak Farms and partner farmers we know by name.' },
-  { icon: Wallet, title: 'Instant refunds', body: 'If an item is unavailable, we refund it to your wallet right away.' },
-  { icon: CalendarClock, title: 'Scheduled delivery', body: 'Pick the day and time window that suits you.' },
-  { icon: Truck, title: 'Bulk & farm orders', body: 'Bigger orders for restaurants, shops and growers.' },
+  { icon: Leaf, title: 'Straight from the farm', body: 'Grown by Goldenshak Farms and partner farmers we know by name.', to: '/about', cta: 'Our story' },
+  { icon: Wallet, title: 'Instant refunds', body: 'If an item is unavailable, we refund it to your wallet right away.', to: '/policies/returns', cta: 'Refund policy' },
+  { icon: CalendarClock, title: 'Scheduled delivery', body: 'Pick the day and time window that suits you.', to: '/policies/delivery', cta: 'Delivery times and fees' },
+  { icon: Truck, title: 'Bulk & farm orders', body: 'Bigger orders for restaurants, shops and growers.', to: '/contact?topic=wholesale', cta: 'Get a wholesale quote' },
 ];
 
 const steps = [
-  { title: 'Fill your basket', body: 'Browse without an account. Add what you need and sign up only when you pay.' },
-  { title: 'Choose a delivery slot', body: 'Morning, midday or evening. Morning deliveries cost less.' },
-  { title: 'Receive it fresh', body: 'We pack to order and deliver to your door, home or farm gate.' },
+  { icon: ShoppingBasket, title: 'Fill your basket', body: 'Browse without an account. Add what you need and sign up only when you pay.', to: '/shop', cta: 'Browse the shop' },
+  { icon: CalendarClock, title: 'Choose a delivery slot', body: 'Early, midday or evening. Early deliveries cost less, and orders over ₦50,000 ship free.', to: '/policies/delivery', cta: 'See delivery fees' },
+  { icon: PackageCheck, title: 'Receive it fresh', body: 'We pack to order and deliver to your door, home or farm gate. Pay online or on delivery.', to: '/faq', cta: 'Read the FAQ' },
 ];
+
+function ValueProps() {
+  return (
+    <section className="section value-props" aria-label="Why shop with us">
+      {props.map(({ icon: Icon, title, body, to, cta }) => (
+        <Link to={to} className="vp" key={title}>
+          <div className="vp-icon"><Icon size={20} /></div>
+          <div>
+            <h3>{title}</h3>
+            <p>{body}</p>
+            <span className="vp-link">{cta} <ArrowRight size={14} /></span>
+          </div>
+        </Link>
+      ))}
+    </section>
+  );
+}
+
+function HowItWorks() {
+  return (
+    <section className="section how" aria-labelledby="how-title">
+      <h2 id="how-title">How Goldenshak Farms works</h2>
+      <p className="how-sub">From our farm to your door in three steps.</p>
+      <ol className="how-steps">
+        {steps.map((s, n) => (
+          <li key={s.title}>
+            <Link to={s.to} className="how-step">
+              <div className="how-num">{n + 1}</div>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              <span className="link">{s.cta} <ArrowRight size={14} /></span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <div className="how-cta">
+        <Link to="/shop" className="btn btn-primary btn-lg">Start shopping <ArrowRight size={18} /></Link>
+        <Link to="/register" className="btn btn-outline btn-lg">Create a free account</Link>
+      </div>
+    </section>
+  );
+}
+
+function FaqPreview() {
+  return (
+    <section className="section faq-preview" aria-labelledby="faq-title">
+      <div className="faq-intro">
+        <p className="eyebrow">Questions</p>
+        <h2 id="faq-title">Good to know before you order</h2>
+        <p className="muted">Delivery, payment and refunds in short. Still unsure? Our team replies within one working day.</p>
+        <div className="faq-actions">
+          <Link to="/faq" className="btn btn-outline">All questions</Link>
+          <Link to="/contact" className="btn btn-ghost">Contact us <ArrowRight size={16} /></Link>
+        </div>
+      </div>
+      <div className="faq-list card">
+        {faqs.slice(0, 4).map(([q, a], n) => (
+          <details className="faq" key={q} open={n === 0}><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Newsletter() {
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle');
+  const [error, setError] = useState('');
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (!isEmail(email)) { setError('Enter a valid email address.'); return; }
+    setState('busy');
+    try {
+      await subscribe(email);
+      setState('done');
+      toast.success('You’re on the list', { description: `Harvest alerts will go to ${email.trim()}.` });
+    } catch (err) {
+      setError((err as Error).message);
+      setState('idle');
+    }
+  };
+  return (
+    <section className="section cta-band" aria-labelledby="news-title">
+      <img className="cta-photo" {...srcSet('farm/peppers-wide', [800, 1600])} sizes="(max-width: 1400px) 100vw, 1360px" alt="" loading="lazy" decoding="async" />
+      <div className="cta-inner">
+        <div className="cta-copy">
+          <p className="cta-kicker">Harvest alerts</p>
+          <h2 id="news-title">Get first pick of every harvest.</h2>
+          <p>Join our list for fresh-harvest alerts, weekly deals and planting-season offers on farm inputs. New subscribers get <strong>5% off</strong> their first order.</p>
+        </div>
+        {state === 'done' ? (
+          <div className="cta-done" role="status">
+            <CircleCheck size={28} />
+            <div><strong>You’re subscribed.</strong><span>Use code <b>{WELCOME_CODE}</b> at checkout for 5% off.</span></div>
+            <Link to="/shop" className="btn btn-accent">Shop now <ArrowRight size={16} /></Link>
+          </div>
+        ) : (
+          <form className="cta-form" onSubmit={submit} noValidate>
+            <label htmlFor="news-email" className="sr-only">Email address</label>
+            <div className="cta-field">
+              <Mail size={18} aria-hidden />
+              <input id="news-email" type="email" inputMode="email" autoComplete="email" placeholder="Your email address" value={email}
+                onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error} aria-describedby={error ? 'news-error' : undefined} />
+              <button className="btn btn-accent" disabled={state === 'busy'}>{state === 'busy' ? 'Joining…' : 'Subscribe'}</button>
+            </div>
+            {error ? <p className="cta-error" id="news-error">{error}</p> : <p className="cta-note">No spam. Unsubscribe any time. See our <Link to="/policies/privacy">privacy policy</Link>.</p>}
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}
 
 export function Home() {
   const { data: all = [], isPending } = useProducts();
@@ -214,30 +331,10 @@ export function Home() {
           </Reveal>
         );
       })}
-      <Reveal>
-      <section className="section value-props">
-        {props.map(({ icon: Icon, title, body }) => (
-          <div className="vp" key={title}>
-            <div className="vp-icon"><Icon size={20} /></div>
-            <div><h3>{title}</h3><p>{body}</p></div>
-          </div>
-        ))}
-      </section>
-      </Reveal>
-      <Reveal>
-      <section className="section how">
-        <h2>How Goldenshak Farms works</h2>
-        <div className="how-steps">
-          {steps.map((s, n) => (
-            <div className="how-step" key={s.title}>
-              <div className="how-num">{n + 1}</div>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      </Reveal>
+      <Reveal><ValueProps /></Reveal>
+      <Reveal><HowItWorks /></Reveal>
+      <Reveal><FaqPreview /></Reveal>
+      <Reveal><Newsletter /></Reveal>
     </>
   );
 }

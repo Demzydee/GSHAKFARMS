@@ -116,7 +116,7 @@ export function DesignSystem() {
         <Card>
           <div className="form-grid">
             <Field label="Full name"><input placeholder="Ada Obi" /></Field>
-            <Field label="State" hint="We deliver within Lagos and Ogun for now."><select><option>Lagos</option><option>Ogun</option></select></Field>
+            <Field label="State" hint="Choose where we should deliver."><select><option>Lagos</option><option>Ogun</option></select></Field>
             <Field label="Delivery notes" className="full"><textarea placeholder="Landmark, gate code…" /></Field>
           </div>
           <div className="ds-sub">Option cards</div>
