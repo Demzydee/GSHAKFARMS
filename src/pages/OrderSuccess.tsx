@@ -8,9 +8,9 @@ export function OrderSuccess() {
   const { data: order, isPending } = useOrder(id);
   if (isPending) return <p className="muted">Loading…</p>;
   return (
-    <div className="card" style={{ maxWidth: 560, margin: '40px auto', textAlign: 'center', display: 'grid', gap: 12, justifyItems: 'center' }}>
+    <div className="card status-card">
       <CircleCheck size={56} className="success" />
-      <h1 style={{ fontSize: 'var(--fs-2xl)' }}>Thank you, your order is in!</h1>
+      <h1>Thank you, your order is in!</h1>
       <p className="muted">Order <strong>{id}</strong></p>
       {order && (
         <p className="muted">

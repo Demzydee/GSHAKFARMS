@@ -27,7 +27,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
             <div>
               <h4><Link to={`/products/${l.product.slug}`} onClick={onNavigate}>{l.product.name}</Link></h4>
               <div className="variant">{l.variant.label} · {money(l.variant.price)}</div>
-              <div style={{ marginTop: 8 }}>
+              <div className="mt-2">
                 <Stepper small value={l.quantity} min={1} onChange={(n) => setQty(l.productId, l.variantId, n)} />
               </div>
             </div>
@@ -69,7 +69,7 @@ export function CartDrawer() {
                   <Dialog.Title>Your cart <span className="muted">({count})</span></Dialog.Title>
                   <Dialog.Close className="icon-btn" aria-label="Close cart"><X size={18} /></Dialog.Close>
                 </div>
-                {resolved.length > 0 && <div style={{ padding: '12px 20px 0' }}><FreeDelivery subtotal={subtotal} /></div>}
+                {resolved.length > 0 && <div className="drawer-pad"><FreeDelivery subtotal={subtotal} /></div>}
                 <div className="drawer-body">
                   {resolved.length ? (
                     <CartLines onNavigate={() => setDrawerOpen(false)} />
@@ -78,7 +78,7 @@ export function CartDrawer() {
                       <div className="empty-icon"><ShoppingBasket size={36} /></div>
                       <h3>Your cart is empty</h3>
                       <p>Fresh produce and farm supplies are a click away.</p>
-                      <button className="btn btn-primary" style={{ marginTop: 16 }} onClick={() => go('/shop')}>Start shopping</button>
+                      <button className="btn btn-primary mt-4" onClick={() => go('/shop')}>Start shopping</button>
                     </div>
                   )}
                 </div>

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Field } from '../ui';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -48,7 +49,7 @@ export function Checkout() {
       <div className="empty">
         <div className="big">🧺</div>
         <p>Your cart is empty, so there’s nothing to check out yet.</p>
-        <Link to="/shop" className="btn btn-primary" style={{ marginTop: 16 }}>Go to shop</Link>
+        <Link to="/shop" className="btn btn-primary mt-4">Go to shop</Link>
       </div>
     );
   }
@@ -98,26 +99,25 @@ export function Checkout() {
           <div className="card">
             <h2>Contact details</h2>
             <div className="form-grid">
-              <div className="field full"><label>Full name</label><input required value={form.fullName} onChange={set('fullName')} autoComplete="name" /></div>
-              <div className="field"><label>Email</label><input required type="email" value={form.email} onChange={set('email')} autoComplete="email" /></div>
-              <div className="field"><label>Phone</label><input required type="tel" placeholder="080…" value={form.phone} onChange={set('phone')} autoComplete="tel" /></div>
+              <Field label="Full name" className="full"><input required value={form.fullName} onChange={set('fullName')} autoComplete="name" /></Field>
+              <Field label="Email"><input required type="email" value={form.email} onChange={set('email')} autoComplete="email" /></Field>
+              <Field label="Phone"><input required type="tel" placeholder="080…" value={form.phone} onChange={set('phone')} autoComplete="tel" /></Field>
             </div>
           </div>
           <div className="card">
             <h2>Delivery address</h2>
             <div className="form-grid">
-              <div className="field full"><label>Street address</label><input required value={form.street} onChange={set('street')} autoComplete="street-address" /></div>
-              <div className="field"><label>City</label><input required value={form.city} onChange={set('city')} autoComplete="address-level2" /></div>
-              <div className="field"><label>State</label><input required value={form.state} onChange={set('state')} autoComplete="address-level1" /></div>
-              <div className="field full"><label>Delivery notes (optional)</label><textarea rows={2} value={form.notes} onChange={set('notes')} placeholder="Landmark, gate code, farm entrance…" /></div>
+              <Field label="Street address" className="full"><input required value={form.street} onChange={set('street')} autoComplete="street-address" /></Field>
+              <Field label="City"><input required value={form.city} onChange={set('city')} autoComplete="address-level2" /></Field>
+              <Field label="State"><input required value={form.state} onChange={set('state')} autoComplete="address-level1" /></Field>
+              <Field label="Delivery notes (optional)" className="full"><textarea rows={2} value={form.notes} onChange={set('notes')} placeholder="Landmark, gate code, farm entrance…" /></Field>
             </div>
           </div>
           <div className="card">
             <h2>Delivery slot</h2>
-            <div className="field" style={{ maxWidth: 240, marginBottom: 16 }}>
-              <label>Delivery date</label>
+            <Field label="Delivery date" className="field-narrow">
               <input type="date" required min={tomorrow()} value={deliveryDate} onChange={(e) => setDeliveryDate(e.target.value)} />
-            </div>
+            </Field>
             <div className="choice-grid">
               {WINDOWS.map((w) => (
                 <label key={w.id} className={`choice ${deliveryWindow === w.id ? 'on' : ''}`}>
@@ -143,7 +143,7 @@ export function Checkout() {
           </div>
         </div>
         <div className="card summary">
-          <h2 style={{ margin: 0 }}>Order summary</h2>
+          <h2>Order summary</h2>
           <FreeDelivery subtotal={subtotal} />
           {resolved.map((l) => (
             <div className="sum-row" key={l.variantId}>
@@ -151,13 +151,13 @@ export function Checkout() {
               <span>{money(l.lineTotal)}</span>
             </div>
           ))}
-          <hr style={{ border: 0, borderTop: '1px solid var(--color-border)', width: '100%' }} />
+          <hr className="divider m-0" />
           <div className="coupon-row">
             <input placeholder="Coupon code" value={couponInput} onChange={(e) => setCouponInput(e.target.value)} />
             <button type="button" className="btn btn-outline" onClick={applyCoupon}>Apply</button>
           </div>
           {couponError && <span className="error">{couponError}</span>}
-          {coupon && <span className="success" style={{ fontSize: 'var(--fs-sm)' }}>{coupon} applied: 5% off</span>}
+          {coupon && <span className="success text-sm">{coupon} applied: 5% off</span>}
           <div className="sum-row"><span>Subtotal</span><span>{money(subtotal)}</span></div>
           {discount > 0 && <div className="sum-row success"><span>Discount</span><span>−{money(discount)}</span></div>}
           <div className="sum-row"><span>Delivery</span><span>{freeDelivery ? <span className="success">Free</span> : money(fee)}</span></div>

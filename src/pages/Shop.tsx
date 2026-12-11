@@ -99,7 +99,7 @@ export function Shop() {
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Shop', to: category || q || tag ? '/shop' : undefined }, ...(category || q || tag ? [{ label: heading ?? '' }] : [])]} />
       <div className="shop-head">
         <div>
-          <h1 className="page-title" style={{ margin: 0 }}>{heading}</h1>
+          <h1 className="page-title">{heading}</h1>
           <p className="muted" aria-live="polite">{isPending ? 'Loading…' : `${list.length} products`}</p>
         </div>
         <div className="shop-actions">
@@ -146,7 +146,7 @@ export function Shop() {
               <div className="empty-icon">🔍</div>
               <h3>No products match</h3>
               <p>Try removing a filter or searching for something else.</p>
-              <Link to="/shop" className="btn btn-outline" style={{ marginTop: 16 }}>See all products</Link>
+              <Link to="/shop" className="btn btn-outline mt-4">See all products</Link>
             </div>
           ) : (
             <div className="product-grid">

@@ -1,3 +1,4 @@
+import { SectionHeader } from '../ui';
 import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -29,16 +30,11 @@ export function ProductRow({ title, subtitle, products, viewAll, isNew, lead }: 
   if (!products.length) return null;
   return (
     <section className="section">
-      <div className="section-head">
-        <div>
-          <h2>{title} {isNew && <span className="pill-new">New</span>}</h2>
-          {subtitle && <p>{subtitle}</p>}
-        </div>
-        <div className="row-controls">
-          <Link to={viewAll} className="link">View all <ChevronRight size={16} /></Link>
-          <ScrollControls target={ref} />
-        </div>
-      </div>
+      <SectionHeader
+        title={<>{title} {isNew && <span className="pill-new">New</span>}</>}
+        subtitle={subtitle}
+        actions={<><Link to={viewAll} className="link">View all <ChevronRight size={16} /></Link><ScrollControls target={ref} /></>}
+      />
       <div className="scroller product-row" ref={ref}>
         {lead}
         {products.map((p) => <ProductCard key={p.id} product={p} />)}

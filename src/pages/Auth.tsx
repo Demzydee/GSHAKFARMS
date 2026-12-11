@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Field } from '../ui';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -31,13 +32,13 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
       <h2>{isLogin ? 'Welcome back' : 'Create your account'}</h2>
       <form onSubmit={submit}>
         {!isLogin && (
-          <div className="field"><label>Full name</label><input required value={name} onChange={(e) => setName(e.target.value)} /></div>
+          <Field label="Full name"><input required value={name} onChange={(e) => setName(e.target.value)} /></Field>
         )}
-        <div className="field"><label>Email</label><input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
-        <div className="field"><label>Password</label><input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+        <Field label="Email"><input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+        <Field label="Password"><input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
         {error && <p className="error">{error}</p>}
         <button className="btn btn-primary btn-lg btn-block" disabled={busy}>{isLogin ? 'Log in' : 'Register'}</button>
-        <p className="muted" style={{ fontSize: 'var(--fs-sm)', textAlign: 'center' }}>
+        <p className="muted text-sm text-center">
           {isLogin ? <>New here? <Link className="link" to="/register">Create an account</Link></> : <>Already have an account? <Link className="link" to="/login">Log in</Link></>}
         </p>
       </form>

@@ -78,7 +78,7 @@ export function NotFound() {
     <div className="empty">
       <div className="big">🌾</div>
       <p>That page doesn’t exist.</p>
-      <Link to="/" className="btn btn-primary" style={{ marginTop: 16 }}>Go home</Link>
+      <Link to="/" className="btn btn-primary mt-4">Go home</Link>
     </div>
   );
 }

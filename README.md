@@ -53,6 +53,10 @@ Practices applied: route-level code splitting, skeleton loaders, URL-driven shop
 visible focus rings and a skip link, fluid type with `clamp()`, 44px tap targets, mobile bottom tab bar,
 sticky mobile add-to-cart, free-delivery progress meter, breadcrumbs, autocomplete on checkout fields.
 
+## Design system
+
+Tokens live in `src/theme/tokens.css`, styles are split into `src/styles/` (base, components, layout, pages), and shared React primitives are in `src/ui/`. Read [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), or open `/design-system` in the running app for a live reference.
+
 ## Branding
 
 The palette in `src/theme/tokens.css` is derived from the Goldenshak logo (red #9B1C1F, harvest gold #D9A21B). Logo files live in `public/brand/`. Product images are emoji placeholders

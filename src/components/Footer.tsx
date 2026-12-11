@@ -9,7 +9,7 @@ export function Footer() {
         <div className="footer-grid">
           <div>
             <Logo />
-            <p className="muted" style={{ marginTop: 12, fontSize: 'var(--fs-sm)', maxWidth: 280 }}>
+            <p className="muted footer-blurb">
               Fresh farm produce for your home and reliable inputs for your farm, delivered to your door.
             </p>
           </div>

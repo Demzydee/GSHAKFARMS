@@ -23,6 +23,7 @@ const About = lazy(() => import('./pages/Static').then((m) => ({ default: m.Abou
 const Contact = lazy(() => import('./pages/Static').then((m) => ({ default: m.Contact })));
 const FAQ = lazy(() => import('./pages/Static').then((m) => ({ default: m.FAQ })));
 const Policy = lazy(() => import('./pages/Static').then((m) => ({ default: m.Policy })));
+const DesignSystem = lazy(() => import('./pages/DesignSystem').then((m) => ({ default: m.DesignSystem })));
 const NotFound = lazy(() => import('./pages/Static').then((m) => ({ default: m.NotFound })));
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } } });
@@ -49,6 +50,7 @@ export default function App() {
                   <Route path="contact" element={<Contact />} />
                   <Route path="faq" element={<FAQ />} />
                   <Route path="policies/:slug" element={<Policy />} />
+                  <Route path="design-system" element={<DesignSystem />} />
                   <Route path="*" element={<NotFound />} />
                 </Route>
               </Routes>

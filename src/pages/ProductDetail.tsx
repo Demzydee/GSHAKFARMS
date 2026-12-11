@@ -28,13 +28,13 @@ export function ProductDetail() {
   const variant = product?.variants.find((v) => v.id === variantId);
   const inCart = useQtyInCart(product?.id ?? '', variantId || '__none__');
 
-  if (isPending) return <div className="pd"><div className="skel pd-media" /><div className="skel" style={{ height: 320, borderRadius: 20 }} /></div>;
+  if (isPending) return <div className="pd"><div className="skel pd-media" /><div className="skel block" /></div>;
   if (!product) {
     return (
       <div className="empty">
         <div className="empty-icon">🥲</div>
         <h3>We couldn’t find that product</h3>
-        <Link to="/shop" className="btn btn-outline" style={{ marginTop: 16 }}>Back to shop</Link>
+        <Link to="/shop" className="btn btn-outline mt-4">Back to shop</Link>
       </div>
     );
   }
@@ -110,7 +110,7 @@ export function ProductDetail() {
                 <div>
                   <div className="rating-big">{product.rating?.toFixed(1)}</div>
                   <div className="stars" aria-label={`${product.rating} out of 5`}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={16} />)}</div>
-                  <div className="muted" style={{ fontSize: 'var(--fs-sm)' }}>{product.reviews.length} reviews</div>
+                  <div className="muted text-sm">{product.reviews.length} reviews</div>
                 </div>
                 <div className="bars">
                   {dist.map(({ s, pct }) => (

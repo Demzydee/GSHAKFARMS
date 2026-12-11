@@ -2,8 +2,8 @@ export function CardSkeleton() {
   return (
     <div className="product-card" aria-hidden>
       <div className="skel pc-media" />
-      <div className="skel line" style={{ width: '80%' }} />
-      <div className="skel line" style={{ width: '50%' }} />
+      <div className="skel line w-80" />
+      <div className="skel line w-50" />
     </div>
   );
 }
