@@ -5,6 +5,7 @@ import { categories } from '../data/catalog';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { Logo } from './Logo';
+import * as m from 'motion/react-m';
 
 const CITIES = ['Lagos', 'Abuja', 'Ibadan', 'Port Harcourt'];
 
@@ -66,7 +67,11 @@ export function Header() {
           <button className="cart-btn" onClick={() => setDrawerOpen(true)} aria-label={`Cart, ${count} items`}>
             <ShoppingBasket size={24} />
             Cart
-            {count > 0 && <span className="cart-count">{count}</span>}
+            {count > 0 && (
+              <m.span key={count} className="cart-count" initial={{ scale: 1.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 15 }}>
+                {count}
+              </m.span>
+            )}
           </button>
           {user ? (
             <div className="user-chip">

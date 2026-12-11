@@ -38,6 +38,21 @@ src/
 3. The backend must recompute prices, delivery fees and coupon discounts. Client totals are display-only.
 4. `CartContext` currently resolves products from the mock catalogue; switch it to API data (or a server cart) once products come from the backend.
 
+## UI stack
+
+| Concern | Library | Why |
+|---|---|---|
+| Data fetching & caching | TanStack Query | Cached, deduplicated requests; loading states; ready for the real API |
+| Accessible overlays | Radix UI (Dialog, Popover) | Focus trapping, Esc to close, screen-reader labels for the cart drawer, filter sheet and size menus |
+| Animation | Motion (lazy-loaded) | Drawer, quantity badges, page and scroll-reveal transitions; honours "reduce motion" |
+| Carousel | Embla | Touch/swipe hero slider with keyboard arrows |
+| Toasts | Sonner | Add-to-cart confirmations with a "View cart" action |
+| Icons | Lucide | Consistent stroke icons |
+
+Practices applied: route-level code splitting, skeleton loaders, URL-driven shop filters (shareable),
+visible focus rings and a skip link, fluid type with `clamp()`, 44px tap targets, mobile bottom tab bar,
+sticky mobile add-to-cart, free-delivery progress meter, breadcrumbs, autocomplete on checkout fields.
+
 ## Branding
 
 The palette in `src/theme/tokens.css` is a neutral placeholder. Product images are emoji placeholders

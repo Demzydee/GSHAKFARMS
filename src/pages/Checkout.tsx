@@ -6,6 +6,7 @@ import { placeOrder } from '../api/orders';
 import { money } from '../utils/format';
 import type { CheckoutPayload, DeliveryWindow } from '../types';
 import { WELCOME_CODE } from '../components/AnnouncementBar';
+import { FREE_DELIVERY_THRESHOLD, FreeDelivery } from '../components/FreeDelivery';
 
 // Display-only pricing rules. The backend must be the source of truth for fees and discounts.
 const WINDOWS: { id: DeliveryWindow; label: string; time: string; fee: number }[] = [
@@ -52,7 +53,8 @@ export function Checkout() {
     );
   }
 
-  const fee = WINDOWS.find((w) => w.id === deliveryWindow)!.fee;
+  const freeDelivery = subtotal >= FREE_DELIVERY_THRESHOLD;
+  const fee = freeDelivery ? 0 : WINDOWS.find((w) => w.id === deliveryWindow)!.fee;
   const discount = coupon ? Math.round(subtotal * 0.05) : 0;
   const total = subtotal - discount + fee;
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
@@ -96,17 +98,17 @@ export function Checkout() {
           <div className="card">
             <h2>Contact details</h2>
             <div className="form-grid">
-              <div className="field full"><label>Full name</label><input required value={form.fullName} onChange={set('fullName')} /></div>
-              <div className="field"><label>Email</label><input required type="email" value={form.email} onChange={set('email')} /></div>
-              <div className="field"><label>Phone</label><input required type="tel" placeholder="080…" value={form.phone} onChange={set('phone')} /></div>
+              <div className="field full"><label>Full name</label><input required value={form.fullName} onChange={set('fullName')} autoComplete="name" /></div>
+              <div className="field"><label>Email</label><input required type="email" value={form.email} onChange={set('email')} autoComplete="email" /></div>
+              <div className="field"><label>Phone</label><input required type="tel" placeholder="080…" value={form.phone} onChange={set('phone')} autoComplete="tel" /></div>
             </div>
           </div>
           <div className="card">
             <h2>Delivery address</h2>
             <div className="form-grid">
-              <div className="field full"><label>Street address</label><input required value={form.street} onChange={set('street')} /></div>
-              <div className="field"><label>City</label><input required value={form.city} onChange={set('city')} /></div>
-              <div className="field"><label>State</label><input required value={form.state} onChange={set('state')} /></div>
+              <div className="field full"><label>Street address</label><input required value={form.street} onChange={set('street')} autoComplete="street-address" /></div>
+              <div className="field"><label>City</label><input required value={form.city} onChange={set('city')} autoComplete="address-level2" /></div>
+              <div className="field"><label>State</label><input required value={form.state} onChange={set('state')} autoComplete="address-level1" /></div>
               <div className="field full"><label>Delivery notes (optional)</label><textarea rows={2} value={form.notes} onChange={set('notes')} placeholder="Landmark, gate code, farm entrance…" /></div>
             </div>
           </div>
@@ -142,6 +144,7 @@ export function Checkout() {
         </div>
         <div className="card summary">
           <h2 style={{ margin: 0 }}>Order summary</h2>
+          <FreeDelivery subtotal={subtotal} />
           {resolved.map((l) => (
             <div className="sum-row" key={l.variantId}>
               <span>{l.quantity} × {l.product.name} <span className="muted">({l.variant.label})</span></span>
@@ -157,7 +160,7 @@ export function Checkout() {
           {coupon && <span className="success" style={{ fontSize: 'var(--fs-sm)' }}>{coupon} applied: 5% off</span>}
           <div className="sum-row"><span>Subtotal</span><span>{money(subtotal)}</span></div>
           {discount > 0 && <div className="sum-row success"><span>Discount</span><span>−{money(discount)}</span></div>}
-          <div className="sum-row"><span>Delivery</span><span>{money(fee)}</span></div>
+          <div className="sum-row"><span>Delivery</span><span>{freeDelivery ? <span className="success">Free</span> : money(fee)}</span></div>
           <div className="sum-row total"><span>Total</span><span>{money(total)}</span></div>
           {error && <p className="error">{error}</p>}
           <button className="btn btn-primary btn-lg btn-block" disabled={submitting}>

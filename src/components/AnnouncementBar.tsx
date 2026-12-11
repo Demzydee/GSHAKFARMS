@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Copy, X } from 'lucide-react';
-import { useToast } from './Toast';
+import { toast } from 'sonner';
 
 export const WELCOME_CODE = 'GSHAKFIRST';
 
 export function AnnouncementBar() {
   const [hidden, setHidden] = useState(() => sessionStorage.getItem('gshak.announce') === 'off');
-  const toast = useToast();
   if (hidden) return null;
   return (
     <div className="announce">
@@ -14,7 +13,7 @@ export function AnnouncementBar() {
         <p>First order? Get 5% off with code</p>
         <div className="coupon">
           <span>{WELCOME_CODE}</span>
-          <button onClick={() => navigator.clipboard?.writeText(WELCOME_CODE).then(() => toast('Code copied'))}>
+          <button onClick={() => navigator.clipboard?.writeText(WELCOME_CODE).then(() => toast.success('Code copied', { description: 'Paste it at checkout.' }))}>
             <Copy size={14} /> Copy
           </button>
         </div>

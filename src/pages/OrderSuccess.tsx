@@ -1,13 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
 import { CircleCheck } from 'lucide-react';
-import { getOrder } from '../api/orders';
-import { useAsync } from '../hooks';
+import { useOrder } from '../api/queries';
 import { money } from '../utils/format';
 
 export function OrderSuccess() {
   const { id = '' } = useParams();
-  const { data: order, loading } = useAsync(() => getOrder(id), [id]);
-  if (loading) return <p className="muted">Loading…</p>;
+  const { data: order, isPending } = useOrder(id);
+  if (isPending) return <p className="muted">Loading…</p>;
   return (
     <div className="card" style={{ maxWidth: 560, margin: '40px auto', textAlign: 'center', display: 'grid', gap: 12, justifyItems: 'center' }}>
       <CircleCheck size={56} className="success" />

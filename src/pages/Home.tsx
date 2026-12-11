@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import useEmblaCarousel from 'embla-carousel-react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarClock, ChevronLeft, ChevronRight, Leaf, Truck, Wallet } from 'lucide-react';
-import { getCategories, getProducts } from '../api/catalog';
+import { useCategories, useProducts } from '../api/queries';
 import { collections } from '../data/catalog';
-import { useAsync } from '../hooks';
 import { ProductRow, ScrollControls } from '../components/ProductRow';
+import { CardSkeleton } from '../components/Skeleton';
+import { Reveal } from '../components/Reveal';
 import { Countdown, endOfWeek } from '../components/Countdown';
 
 interface Slide {
@@ -29,46 +31,69 @@ const slides: Slide[] = [
 ];
 
 function Hero() {
+  // Embla: touch/swipe-friendly, accessible carousel engine.
+  const [ref, api] = useEmblaCarousel({ loop: true, duration: 30 });
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+
   useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setI((n) => (n + 1) % slides.length), 6000);
+    if (!api) return;
+    const onSelect = () => setI(api.selectedScrollSnap());
+    api.on('select', onSelect);
+    return () => { api.off('select', onSelect); };
+  }, [api]);
+
+  useEffect(() => {
+    if (!api || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => api.scrollNext(), 6000);
     return () => clearInterval(t);
-  }, [paused]);
-  const go = (n: number) => setI((n + slides.length) % slides.length);
+  }, [api, paused]);
+
+  const prev = useCallback(() => api?.scrollPrev(), [api]);
+  const next = useCallback(() => api?.scrollNext(), [api]);
+
   return (
-    <div className="hero" aria-roledescription="carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="hero-track" style={{ transform: `translateX(-${i * 100}%)` }}>
-        {slides.map((s, n) => (
-          <div key={n} className="hero-slide" style={{ background: s.field, color: s.ink }} aria-hidden={n !== i}>
-            <div className="hero-copy">
-              <h1>{s.title.split('\n').map((l, k) => <span key={k}>{l}<br /></span>)}</h1>
-              <p>{s.kicker}</p>
-              <Link to={s.to} className="btn btn-lg hero-cta" style={{ background: s.ctaBg, color: s.ctaInk }} tabIndex={n === i ? 0 : -1}>
-                {s.cta} <ArrowRight size={18} />
-              </Link>
+    <section
+      className="hero"
+      aria-roledescription="carousel"
+      aria-label="Featured"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onKeyDown={(e) => { if (e.key === 'ArrowLeft') prev(); if (e.key === 'ArrowRight') next(); }}
+    >
+      <div className="hero-viewport" ref={ref}>
+        <div className="hero-track">
+          {slides.map((s, n) => (
+            <div key={n} className="hero-slide" style={{ background: s.field, color: s.ink }} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${slides.length}`} aria-hidden={n !== i}>
+              <div className="hero-copy">
+                <h1>{s.title.split('\n').map((l, k) => <span key={k}>{l}<br /></span>)}</h1>
+                <p>{s.kicker}</p>
+                <Link to={s.to} className="btn btn-lg hero-cta" style={{ background: s.ctaBg, color: s.ctaInk }} tabIndex={n === i ? 0 : -1}>
+                  {s.cta} <ArrowRight size={18} />
+                </Link>
+              </div>
+              <div className="hero-art" aria-hidden>
+                <div className="hero-disc" />
+                {s.art.map((e, k) => <span key={k} className={`a${k}`}>{e}</span>)}
+              </div>
             </div>
-            <div className="hero-art" aria-hidden>
-              <div className="hero-disc" />
-              {s.art.map((e, k) => <span key={k} className={`a${k}`}>{e}</span>)}
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-      <button className="hero-nav prev" aria-label="Previous slide" onClick={() => go(i - 1)}><ChevronLeft size={20} /></button>
-      <button className="hero-nav next" aria-label="Next slide" onClick={() => go(i + 1)}><ChevronRight size={20} /></button>
+      <button className="hero-nav prev" aria-label="Previous slide" onClick={prev}><ChevronLeft size={20} /></button>
+      <button className="hero-nav next" aria-label="Next slide" onClick={next}><ChevronRight size={20} /></button>
       <div className="hero-dots">
         {slides.map((_, n) => (
-          <button key={n} className={n === i ? 'on' : ''} onClick={() => setI(n)} aria-label={`Go to slide ${n + 1}`} />
+          <button key={n} className={n === i ? 'on' : ''} onClick={() => api?.scrollTo(n)} aria-label={`Go to slide ${n + 1}`} aria-current={n === i} />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
 function CategoryStrip() {
-  const { data: cats = [] } = useAsync(getCategories, []);
+  const { data: cats = [] } = useCategories();
   const ref = useRef<HTMLDivElement>(null);
   return (
     <section className="section">
@@ -132,21 +157,27 @@ const steps = [
 ];
 
 export function Home() {
-  const { data: all = [] } = useAsync(() => getProducts(), []);
+  const { data: all = [], isPending } = useProducts();
   return (
     <>
       <Hero />
       <CategoryStrip />
+      {isPending && (
+        <section className="section">
+          <div className="scroller product-row">{Array.from({ length: 6 }, (_, k) => <CardSkeleton key={k} />)}</div>
+        </section>
+      )}
       {collections.map((c, idx) => {
         const items = c.tag ? all.filter((p) => p.tags.includes(c.tag!)) : all.filter((p) => c.categories?.includes(p.categoryId));
         const viewAll = c.tag ? `/shop?tag=${c.tag}` : `/shop?category=${c.categories?.[0]}`;
         return (
-          <div key={c.id}>
+          <Reveal key={c.id}>
             <ProductRow title={c.title} subtitle={c.subtitle} products={items} viewAll={viewAll} isNew={c.isNew} lead={c.promo ? <DealCard /> : undefined} />
             {idx === 1 && <WholesaleStrip />}
-          </div>
+          </Reveal>
         );
       })}
+      <Reveal>
       <section className="section value-props">
         {props.map(({ icon: Icon, title, body }) => (
           <div className="vp" key={title}>
@@ -155,6 +186,8 @@ export function Home() {
           </div>
         ))}
       </section>
+      </Reveal>
+      <Reveal>
       <section className="section how">
         <h2>How GSHAK Farms works</h2>
         <div className="how-steps">
@@ -167,6 +200,7 @@ export function Home() {
           ))}
         </div>
       </section>
+      </Reveal>
     </>
   );
 }

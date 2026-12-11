@@ -1,65 +1,160 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { getProducts } from '../api/catalog';
+import * as Dialog from '@radix-ui/react-dialog';
+import { SlidersHorizontal, X } from 'lucide-react';
+import { useProducts } from '../api/queries';
 import { categories, collections } from '../data/catalog';
-import { useAsync } from '../hooks';
+import type { Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
+import { GridSkeleton } from '../components/Skeleton';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { money } from '../utils/format';
 
 type Sort = 'featured' | 'price-asc' | 'price-desc' | 'rating';
+const PRICE_BANDS = [
+  { id: 'u5', label: `Under ${money(5000)}`, min: 0, max: 5000 },
+  { id: '5-20', label: `${money(5000)} – ${money(20000)}`, min: 5000, max: 20000 },
+  { id: '20-50', label: `${money(20000)} – ${money(50000)}`, min: 20000, max: 50000 },
+  { id: 'o50', label: `Over ${money(50000)}`, min: 50000, max: Infinity },
+];
+const minPrice = (p: Product) => Math.min(...p.variants.map((v) => v.price));
 
 export function Shop() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const category = params.get('category') ?? undefined;
   const q = params.get('q') ?? undefined;
   const tag = params.get('tag') ?? undefined;
-  const [sort, setSort] = useState<Sort>('featured');
-  const { data = [], loading } = useAsync(() => getProducts({ category, q, tag }), [category, q, tag]);
+  const band = params.get('price') ?? '';
+  const inStockOnly = params.get('stock') === '1';
+  const minRating = Number(params.get('rating') ?? 0);
+  const sort = (params.get('sort') as Sort) ?? 'featured';
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const { data = [], isPending } = useProducts({ category, q, tag });
 
-  const sorted = useMemo(() => {
-    const min = (p: (typeof data)[number]) => Math.min(...p.variants.map((v) => v.price));
-    const list = [...data];
-    if (sort === 'price-asc') list.sort((a, b) => min(a) - min(b));
-    if (sort === 'price-desc') list.sort((a, b) => min(b) - min(a));
-    if (sort === 'rating') list.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
-    return list;
-  }, [data, sort]);
+  // Filters live in the URL so results are shareable and survive refresh.
+  const setParam = (k: string, v?: string) => {
+    const next = new URLSearchParams(params);
+    if (v) next.set(k, v); else next.delete(k);
+    setParams(next, { replace: true });
+  };
 
-  const heading = q ? `Results for “${q}”` : tag ? collections.find((c) => c.tag === tag)?.title : categories.find((c) => c.id === category)?.name;
+  const list = useMemo(() => {
+    const b = PRICE_BANDS.find((x) => x.id === band);
+    const out = data.filter(
+      (p) => (!b || (minPrice(p) >= b.min && minPrice(p) < b.max)) && (!inStockOnly || p.inStock) && (p.rating ?? 0) >= minRating,
+    );
+    if (sort === 'price-asc') out.sort((a, c) => minPrice(a) - minPrice(c));
+    if (sort === 'price-desc') out.sort((a, c) => minPrice(c) - minPrice(a));
+    if (sort === 'rating') out.sort((a, c) => (c.rating ?? 0) - (a.rating ?? 0));
+    return out;
+  }, [data, band, inStockOnly, minRating, sort]);
+
+  const catName = categories.find((c) => c.id === category)?.name;
+  const heading = q ? `Results for “${q}”` : tag ? collections.find((c) => c.tag === tag)?.title : catName ?? 'All products';
+  const chips = [
+    band && { k: 'price', label: PRICE_BANDS.find((b) => b.id === band)?.label },
+    inStockOnly && { k: 'stock', label: 'In stock' },
+    minRating > 0 && { k: 'rating', label: `${minRating}★ & up` },
+  ].filter(Boolean) as { k: string; label: string }[];
+
+  const filters = (
+    <div className="filters">
+      <fieldset>
+        <legend>Category</legend>
+        <Link to="/shop" className={!category ? 'on' : ''}>All categories</Link>
+        {categories.map((c) => (
+          <Link key={c.id} to={`/shop?category=${c.id}`} className={category === c.id ? 'on' : ''}>
+            <span aria-hidden>{c.emoji}</span> {c.name}
+          </Link>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend>Price</legend>
+        {PRICE_BANDS.map((b) => (
+          <label key={b.id} className="check">
+            <input type="radio" name="price" checked={band === b.id} onChange={() => setParam('price', b.id)} /> {b.label}
+          </label>
+        ))}
+        {band && <button className="link" onClick={() => setParam('price')}>Clear price</button>}
+      </fieldset>
+      <fieldset>
+        <legend>Rating</legend>
+        {[4.5, 4].map((r) => (
+          <label key={r} className="check">
+            <input type="radio" name="rating" checked={minRating === r} onChange={() => setParam('rating', String(r))} /> {r}★ & up
+          </label>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend>Availability</legend>
+        <label className="check">
+          <input type="checkbox" checked={inStockOnly} onChange={(e) => setParam('stock', e.target.checked ? '1' : undefined)} /> In stock only
+        </label>
+      </fieldset>
+    </div>
+  );
 
   return (
     <>
-      <div className="cat-tabs">
-        <Link to="/shop" className={!category ? 'active' : ''}>All Categories</Link>
-        {categories.map((c) => (
-          <Link key={c.id} to={`/shop?category=${c.id}`} className={category === c.id ? 'active' : ''}>{c.name}</Link>
-        ))}
-      </div>
-      <div className="shop-toolbar">
-        <span>
-          {heading && <strong>{heading} · </strong>}
-          <span className="muted">{loading ? 'Loading…' : `${sorted.length} products`}</span>
-        </span>
-        <label>
-          <span className="muted">Sort by </span>
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-            <option value="rating">Top rated</option>
-          </select>
-        </label>
-      </div>
-      {!loading && !sorted.length ? (
-        <div className="empty">
-          <div className="big">🔍</div>
-          <p>No products match that search.</p>
-          <Link to="/shop" className="btn btn-outline" style={{ marginTop: 16 }}>See all products</Link>
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Shop', to: category || q || tag ? '/shop' : undefined }, ...(category || q || tag ? [{ label: heading ?? '' }] : [])]} />
+      <div className="shop-head">
+        <div>
+          <h1 className="page-title" style={{ margin: 0 }}>{heading}</h1>
+          <p className="muted" aria-live="polite">{isPending ? 'Loading…' : `${list.length} products`}</p>
         </div>
-      ) : (
-        <div className="product-grid">
-          {sorted.map((p) => <ProductCard key={p.id} product={p} />)}
+        <div className="shop-actions">
+          <Dialog.Root open={filtersOpen} onOpenChange={setFiltersOpen}>
+            <Dialog.Trigger className="btn btn-outline filter-btn"><SlidersHorizontal size={16} /> Filters{chips.length ? ` (${chips.length})` : ''}</Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="overlay" />
+              <Dialog.Content className="sheet" aria-describedby={undefined}>
+                <div className="drawer-head">
+                  <Dialog.Title>Filters</Dialog.Title>
+                  <Dialog.Close className="icon-btn" aria-label="Close filters"><X size={18} /></Dialog.Close>
+                </div>
+                <div className="drawer-body">{filters}</div>
+                <div className="drawer-foot"><Dialog.Close className="btn btn-primary btn-lg btn-block">Show {list.length} products</Dialog.Close></div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+          <label className="sort">
+            <span className="muted">Sort</span>
+            <select value={sort} onChange={(e) => setParam('sort', e.target.value === 'featured' ? undefined : e.target.value)}>
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      {chips.length > 0 && (
+        <div className="chips">
+          {chips.map((c) => (
+            <button key={c.k} className="chip" onClick={() => setParam(c.k)}>{c.label} <X size={14} aria-label="Remove filter" /></button>
+          ))}
+          <button className="link" onClick={() => setParams(new URLSearchParams(Object.entries({ category, q, tag }).filter(([, v]) => v) as [string, string][]))}>Clear all</button>
         </div>
       )}
+      <div className="shop-layout">
+        <aside className="shop-side" aria-label="Filters">{filters}</aside>
+        <div>
+          {isPending ? (
+            <GridSkeleton n={12} />
+          ) : !list.length ? (
+            <div className="empty">
+              <div className="empty-icon">🔍</div>
+              <h3>No products match</h3>
+              <p>Try removing a filter or searching for something else.</p>
+              <Link to="/shop" className="btn btn-outline" style={{ marginTop: 16 }}>See all products</Link>
+            </div>
+          ) : (
+            <div className="product-grid">
+              {list.map((p) => <ProductCard key={p.id} product={p} />)}
+            </div>
+          )}
+        </div>
+      </div>
     </>
   );
 }
