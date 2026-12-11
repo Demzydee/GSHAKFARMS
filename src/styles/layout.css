@@ -50,7 +50,7 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
 .footer .logo, .footer .logo-word, .footer .logo .logo-mark { color: #fff; }
 .footer .muted { color: rgb(255 255 255 / .65); }
 .footer-blurb { margin-top: var(--space-3); font-size: var(--fs-sm); max-width: 280px; }
-.footer-grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: var(--space-8); }
+.footer-grid { display: grid; grid-template-columns: 1.6fr repeat(var(--footer-cols, 4), 1fr); gap: var(--space-8); }
 .footer h4 { color: #fff; font-family: var(--font-display); font-size: 0.9375rem; margin-bottom: var(--space-3); }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); font-size: var(--fs-sm); color: rgb(255 255 255 / .7); }
 .footer ul a:hover { color: #fff; }
@@ -92,3 +92,8 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
   .sticky-buy strong { font-size: var(--fs-lg); }
   [data-sonner-toaster] { --offset: 12px; }
 }
+
+/* First-load bar while the site content arrives */
+.page-loading { position: fixed; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  background-size: 50% 100%; background-repeat: no-repeat; animation: page-loading 1s var(--ease-out) infinite; }
+@keyframes page-loading { from { background-position: -50% 0; } to { background-position: 150% 0; } }

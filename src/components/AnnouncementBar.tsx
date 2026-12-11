@@ -1,22 +1,23 @@
 import { useState } from 'react';
 import { Copy, X } from 'lucide-react';
 import { toast } from 'sonner';
-
-export const WELCOME_CODE = 'GOLDEN5';
+import { useContent } from '../api/queries';
 
 export function AnnouncementBar() {
+  const { announcement } = useContent('settings');
+  const code = announcement.code;
   const [hidden, setHidden] = useState(() => sessionStorage.getItem('gshak.announce') === 'off');
-  if (hidden) return null;
+  if (hidden || !announcement.enabled || !(announcement.text || code)) return null;
   return (
     <div className="announce">
       <div className="container">
-        <p>First order? Get 5% off with code</p>
-        <div className="coupon">
-          <span>{WELCOME_CODE}</span>
-          <button onClick={() => navigator.clipboard?.writeText(WELCOME_CODE).then(() => toast.success('Code copied', { description: 'Paste it at checkout.' }))}>
+        <p>{announcement.text}</p>
+        {code && <div className="coupon">
+          <span>{code}</span>
+          <button onClick={() => navigator.clipboard?.writeText(code).then(() => toast.success('Code copied', { description: 'Paste it at checkout.' }))}>
             <Copy size={14} /> Copy
           </button>
-        </div>
+        </div>}
         <button
           className="announce-close"
           aria-label="Dismiss"

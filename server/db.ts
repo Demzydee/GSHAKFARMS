@@ -1,0 +1,130 @@
+// SQLite database (Node's built-in driver). One file in DATA_DIR holds everything; back it up by copying the folder.
+import { mkdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { categories as seedCategories, products as seedProducts } from '../src/data/catalog.ts';
+import { defaultContent, defaultCoupons } from '../src/content/defaults.ts';
+import type { ContentKey, Coupon, SiteContent } from '../src/content/types.ts';
+import type { Category, Product } from '../src/types.ts';
+
+export const DATA_DIR = resolve(process.env.DATA_DIR ?? join(import.meta.dirname, 'data'));
+export const MEDIA_DIR = join(DATA_DIR, 'media');
+mkdirSync(MEDIA_DIR, { recursive: true });
+
+export const db = new DatabaseSync(process.env.DB_FILE ?? join(DATA_DIR, 'goldenshak.db'));
+db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+
+db.exec(`
+CREATE TABLE IF NOT EXISTS content (key TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL, updated_by TEXT);
+CREATE TABLE IF NOT EXISTS categories (id TEXT PRIMARY KEY, sort INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS products (
+  id TEXT PRIMARY KEY, slug TEXT NOT NULL UNIQUE, category_id TEXT NOT NULL, published INTEGER NOT NULL DEFAULT 1,
+  sort INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS coupons (code TEXT PRIMARY KEY, uses INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS media (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, alt TEXT NOT NULL DEFAULT '', width INTEGER, height INTEGER, bytes INTEGER, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS admins (
+  id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE COLLATE NOCASE, name TEXT NOT NULL, role TEXT NOT NULL,
+  password_hash TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  token_hash TEXT PRIMARY KEY, admin_id INTEGER NOT NULL REFERENCES admins(id) ON DELETE CASCADE, expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS customers (
+  id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE COLLATE NOCASE, name TEXT NOT NULL, password_hash TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS customer_sessions (
+  token_hash TEXT PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE, expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, status TEXT NOT NULL, total INTEGER NOT NULL, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, handled INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY COLLATE NOCASE, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY, at TEXT NOT NULL, who TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL);
+`);
+
+export const now = () => new Date().toISOString();
+const parse = <T>(row: unknown) => JSON.parse((row as { data: string }).data) as T;
+
+/* ---------- Content ---------- */
+
+export function getContent<K extends ContentKey>(key: K): SiteContent[K] {
+  const row = db.prepare('SELECT data FROM content WHERE key = ?').get(key);
+  return row ? parse<SiteContent[K]>(row) : defaultContent[key];
+}
+export function getAllContent(): SiteContent {
+  const out = { ...defaultContent };
+  for (const row of db.prepare('SELECT key, data FROM content').all() as { key: ContentKey; data: string }[]) {
+    (out as Record<string, unknown>)[row.key] = JSON.parse(row.data);
+  }
+  return out;
+}
+export function setContent(key: ContentKey, value: unknown, who: string) {
+  db.prepare('INSERT INTO content (key, data, updated_at, updated_by) VALUES (?, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at, updated_by = excluded.updated_by')
+    .run(key, JSON.stringify(value), now(), who);
+}
+export function contentMeta() {
+  return db.prepare('SELECT key, updated_at, updated_by FROM content').all() as { key: string; updated_at: string; updated_by: string }[];
+}
+
+/* ---------- Catalogue ---------- */
+
+export type StoredCategory = Category & { visible: boolean };
+export type StoredProduct = Product & { published: boolean };
+
+export function listCategories(includeHidden = false): StoredCategory[] {
+  const rows = db.prepare('SELECT data FROM categories ORDER BY sort, rowid').all().map((r) => parse<StoredCategory>(r));
+  return includeHidden ? rows : rows.filter((c) => c.visible !== false);
+}
+export function saveCategory(c: StoredCategory, sort?: number) {
+  const s = sort ?? ((db.prepare('SELECT MAX(sort) m FROM categories').get() as { m: number | null }).m ?? -1) + 1;
+  db.prepare('INSERT INTO categories (id, sort, data) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data').run(c.id, s, JSON.stringify(c));
+}
+
+export function listProducts(includeHidden = false): StoredProduct[] {
+  const sql = `SELECT data FROM products ${includeHidden ? '' : 'WHERE published = 1'} ORDER BY sort, rowid`;
+  return db.prepare(sql).all().map((r) => parse<StoredProduct>(r));
+}
+export function getProductBy(field: 'id' | 'slug', value: string): StoredProduct | undefined {
+  const row = db.prepare(`SELECT data FROM products WHERE ${field === 'id' ? 'id' : 'slug'} = ?`).get(value);
+  return row ? parse<StoredProduct>(row) : undefined;
+}
+export function saveProduct(p: StoredProduct) {
+  const sort = ((db.prepare('SELECT MAX(sort) m FROM products').get() as { m: number | null }).m ?? -1) + 1;
+  db.prepare(`INSERT INTO products (id, slug, category_id, published, sort, data, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET slug = excluded.slug, category_id = excluded.category_id, published = excluded.published,
+    data = excluded.data, updated_at = excluded.updated_at`)
+    .run(p.id, p.slug, p.categoryId, p.published ? 1 : 0, sort, JSON.stringify(p), now());
+}
+
+/* ---------- Coupons ---------- */
+
+export function listCoupons(): Coupon[] {
+  return (db.prepare('SELECT data, uses FROM coupons ORDER BY code').all() as { data: string; uses: number }[])
+    .map((r) => ({ ...JSON.parse(r.data), uses: r.uses }));
+}
+export function getCoupon(code: string): Coupon | undefined {
+  const r = db.prepare('SELECT data, uses FROM coupons WHERE code = ? COLLATE NOCASE').get(code) as { data: string; uses: number } | undefined;
+  return r ? { ...JSON.parse(r.data), uses: r.uses } : undefined;
+}
+export function saveCoupon(c: Coupon) {
+  const { uses: _uses, ...data } = c;
+  db.prepare('INSERT INTO coupons (code, data) VALUES (?, ?) ON CONFLICT(code) DO UPDATE SET data = excluded.data').run(c.code, JSON.stringify(data));
+}
+
+/* ---------- Activity log ---------- */
+
+export function logActivity(who: string, action: string, target: string) {
+  db.prepare('INSERT INTO activity (at, who, action, target) VALUES (?, ?, ?, ?)').run(now(), who, action, target);
+}
+
+/* ---------- First run: copy the starting catalogue and content in ---------- */
+
+export function seedIfEmpty() {
+  const has = (t: string) => (db.prepare(`SELECT COUNT(*) n FROM ${t}`).get() as { n: number }).n > 0;
+  db.exec('BEGIN');
+  try {
+    if (!has('categories')) seedCategories.forEach((c, i) => saveCategory({ ...c, visible: true }, i));
+    if (!has('products')) seedProducts.forEach((p) => saveProduct({ ...p, published: true }));
+    if (!has('coupons')) defaultCoupons.forEach(saveCoupon);
+    db.exec('COMMIT');
+  } catch (e) {
+    db.exec('ROLLBACK');
+    throw e;
+  }
+}

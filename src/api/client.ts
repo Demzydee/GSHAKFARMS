@@ -1,7 +1,7 @@
-// Thin HTTP client. When VITE_API_URL is set, requests go to the real backend;
-// otherwise the API modules fall back to the in-memory mock catalog.
-export const API_URL = import.meta.env.VITE_API_URL as string | undefined;
-export const useMock = !API_URL;
+// Thin HTTP client. Requests go to the Goldenshak server (server/), at /api by default or at VITE_API_URL.
+// Set VITE_MOCK=true to run the storefront on the built-in sample data with no server (static previews).
+export const useMock = import.meta.env.VITE_MOCK === 'true';
+export const API_URL = ((import.meta.env.VITE_API_URL as string | undefined) || '/api').replace(/\/$/, '');
 
 export async function http<T>(path: string, init?: RequestInit): Promise<T> {
   const token = localStorage.getItem('gshak.token');
@@ -13,7 +13,14 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
       ...init?.headers,
     },
   });
-  if (!res.ok) throw new Error(`API ${res.status}: ${await res.text()}`);
+  if (!res.ok) {
+    const text = await res.text();
+    let message = `Something went wrong (${res.status}). Please try again.`;
+    try {
+      message = (JSON.parse(text) as { error?: string }).error ?? message;
+    } catch { /* not JSON */ }
+    throw new Error(message);
+  }
   return res.json() as Promise<T>;
 }
 

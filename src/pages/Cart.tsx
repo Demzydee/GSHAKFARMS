@@ -7,7 +7,8 @@ import { FreeDelivery } from '../components/FreeDelivery';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 
 export function Cart() {
-  const { resolved, subtotal, count, clear } = useCart();
+  const { resolved, subtotal, count, clear, ready } = useCart();
+  if (!ready) return <p className="muted">Loading your cart…</p>;
   if (!resolved.length) {
     return (
       <div className="empty">

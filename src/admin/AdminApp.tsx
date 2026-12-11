@@ -1,0 +1,208 @@
+// Goldenshak admin panel, served at /admin. Loaded only when someone opens /admin, so shoppers never download it.
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { QueryCache, QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
+import {
+  ExternalLink, FileText, Gauge, Home as HomeIcon, Images, Inbox, KeyRound, LayoutGrid, LogOut, Menu, Package, PanelBottom,
+  PanelTop, ReceiptText, Settings, Tag, Users, X,
+} from 'lucide-react';
+import { Toaster, toast } from 'sonner';
+import { useMock } from '../api/client';
+import { Field } from '../ui';
+import { api, SessionExpired, useSession, type Admin } from './api';
+import { Dashboard } from './pages/Dashboard';
+import { ProductEditor, Products } from './pages/Products';
+import { Categories } from './pages/Categories';
+import { Coupons } from './pages/Coupons';
+import { ContentEditor } from './pages/ContentEditor';
+import { Photos } from './pages/Photos';
+import { Orders } from './pages/Orders';
+import { Messages } from './pages/Messages';
+import { Account, StaffPage } from './pages/Staff';
+import '../styles/admin.css';
+
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { refetchOnWindowFocus: false, retry: (n, e) => !(e instanceof SessionExpired) && n < 1 } },
+  queryCache: new QueryCache({
+    onError: (e) => { if (e instanceof SessionExpired) queryClient.invalidateQueries({ queryKey: ['admin', 'session'] }); },
+  }),
+});
+
+export default function AdminApp() {
+  useEffect(() => {
+    document.title = 'Admin · Goldenshak Farms';
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex';
+    document.head.append(meta);
+    return () => meta.remove();
+  }, []);
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Gate />
+      <Toaster position="top-center" richColors closeButton toastOptions={{ duration: 3200 }} />
+    </QueryClientProvider>
+  );
+}
+
+function Gate() {
+  const { data, isPending, error } = useSession();
+  if (useMock) return <Centered><h1>Admin panel</h1><p className="muted">The site is running on sample data (VITE_MOCK=true), so there is no server to save changes to. Start it with <code>npm run dev</code> instead.</p></Centered>;
+  if (isPending) return <div className="page-loading" role="status" aria-label="Loading" />;
+  if (error) return <Centered><h1>Can’t reach the server</h1><p className="muted">{(error as Error).message}. Check that the server is running, then reload this page.</p></Centered>;
+  if (data.needsSetup) return <AuthForm mode="setup" />;
+  if (!data.admin) return <AuthForm mode="login" />;
+  return <Shell admin={data.admin} />;
+}
+
+function Centered({ children }: { children: ReactNode }) {
+  return (
+    <div className="ad-center">
+      <div className="card ad-auth">
+        <img src={`${import.meta.env.BASE_URL}brand/goldenshak-logo.svg`} alt="Goldenshak Farms" className="ad-auth-logo" />
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function AuthForm({ mode }: { mode: 'login' | 'setup' }) {
+  const qc = useQueryClient();
+  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await api(mode === 'setup' ? '/setup' : '/login', { method: 'POST', json: form });
+      await qc.invalidateQueries({ queryKey: ['admin', 'session'] });
+    } catch (err) {
+      setError((err as Error).message);
+      setBusy(false);
+    }
+  };
+  const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
+  return (
+    <Centered>
+      <h1>{mode === 'setup' ? 'Set up the admin panel' : 'Staff sign in'}</h1>
+      <p className="muted">{mode === 'setup' ? 'Create the owner account. You can add the rest of your team afterwards.' : 'Sign in to edit the Goldenshak Farms website.'}</p>
+      <form onSubmit={submit} className="stack">
+        {mode === 'setup' && <Field label="Your name"><input required value={form.name} onChange={set('name')} autoComplete="name" /></Field>}
+        <Field label="Email"><input required type="email" value={form.email} onChange={set('email')} autoComplete="username" /></Field>
+        <Field label="Password" hint={mode === 'setup' ? 'At least 10 characters.' : undefined}>
+          <input required type="password" minLength={mode === 'setup' ? 10 : undefined} value={form.password} onChange={set('password')} autoComplete={mode === 'setup' ? 'new-password' : 'current-password'} />
+        </Field>
+        {error && <p className="error" role="alert">{error}</p>}
+        <button className="btn btn-primary btn-lg btn-block" disabled={busy}>{busy ? 'Please wait…' : mode === 'setup' ? 'Create owner account' : 'Sign in'}</button>
+      </form>
+      {mode === 'login' && <p className="muted text-sm">Forgotten your password? Ask an owner to reset it under Staff.</p>}
+    </Centered>
+  );
+}
+
+const NAV: { group: string; items: { to: string; label: string; icon: typeof Gauge; owner?: boolean }[] }[] = [
+  { group: '', items: [{ to: '/admin', label: 'Overview', icon: Gauge }] },
+  { group: 'Shop', items: [
+    { to: '/admin/products', label: 'Products', icon: Package },
+    { to: '/admin/categories', label: 'Categories', icon: LayoutGrid },
+    { to: '/admin/coupons', label: 'Coupons', icon: Tag },
+    { to: '/admin/orders', label: 'Orders', icon: ReceiptText },
+    { to: '/admin/messages', label: 'Messages', icon: Inbox },
+  ] },
+  { group: 'Website', items: [
+    { to: '/admin/content/home', label: 'Home page', icon: HomeIcon },
+    { to: '/admin/content/header', label: 'Header & menu', icon: PanelTop },
+    { to: '/admin/content/footer', label: 'Footer', icon: PanelBottom },
+    { to: '/admin/pages', label: 'Pages', icon: FileText },
+    { to: '/admin/photos', label: 'Photos', icon: Images },
+  ] },
+  { group: 'Settings', items: [
+    { to: '/admin/content/settings', label: 'Store settings', icon: Settings },
+    { to: '/admin/staff', label: 'Staff', icon: Users, owner: true },
+    { to: '/admin/account', label: 'Your account', icon: KeyRound },
+  ] },
+];
+
+function Shell({ admin }: { admin: Admin }) {
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [menu, setMenu] = useState(false);
+  useEffect(() => setMenu(false), [pathname]);
+  const logout = async () => {
+    await api('/logout', { method: 'POST' }).catch(() => undefined);
+    qc.clear();
+    navigate('/admin');
+    toast.success('Signed out');
+  };
+  return (
+    <div className={`ad ${menu ? 'menu-open' : ''}`}>
+      <aside className="ad-side" aria-label="Admin navigation">
+        <div className="ad-brand">
+          <Link to="/admin"><img src={`${import.meta.env.BASE_URL}brand/goldenshak-logo.svg`} alt="Goldenshak Farms admin" /></Link>
+          <button className="icon-btn ad-menu-close" onClick={() => setMenu(false)} aria-label="Close menu"><X size={18} /></button>
+        </div>
+        <nav>
+          {NAV.map((g) => (
+            <div key={g.group} className="ad-nav-group">
+              {g.group && <p className="ad-nav-title">{g.group}</p>}
+              {g.items.filter((i) => !i.owner || admin.role === 'owner').map(({ to, label, icon: Icon }) => (
+                <NavLink key={to} to={to} end={to === '/admin'}><Icon size={18} /> {label}</NavLink>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="ad-me">
+          <div><strong>{admin.name}</strong><span>{admin.role === 'owner' ? 'Owner' : 'Editor'}</span></div>
+          <button className="icon-btn" onClick={logout} aria-label="Sign out" title="Sign out"><LogOut size={16} /></button>
+        </div>
+      </aside>
+      <div className="ad-main">
+        <header className="ad-top">
+          <button className="icon-btn ad-menu-btn" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={18} /></button>
+          <span className="ad-top-title">Goldenshak admin</span>
+          <a className="btn btn-secondary btn-sm" href="/" target="_blank" rel="noopener">View site <ExternalLink size={14} /></a>
+        </header>
+        <main className="ad-content">
+          <Routes>
+            <Route index element={<Dashboard />} />
+            <Route path="products" element={<Products />} />
+            <Route path="products/:id" element={<ProductEditor />} />
+            <Route path="categories" element={<Categories />} />
+            <Route path="coupons" element={<Coupons />} />
+            <Route path="orders" element={<Orders />} />
+            <Route path="messages" element={<Messages />} />
+            <Route path="content/:key" element={<ContentEditor />} />
+            <Route path="pages" element={<PagesIndex />} />
+            <Route path="photos" element={<Photos />} />
+            <Route path="staff" element={admin.role === 'owner' ? <StaffPage me={admin} /> : <p>Only owners can manage staff.</p>} />
+            <Route path="account" element={<Account admin={admin} />} />
+            <Route path="*" element={<p>That admin page doesn’t exist. <Link className="link" to="/admin">Back to the overview</Link></p>} />
+          </Routes>
+        </main>
+      </div>
+      {menu && <div className="overlay ad-overlay" onClick={() => setMenu(false)} />}
+    </div>
+  );
+}
+
+function PagesIndex() {
+  const pages = [
+    { to: '/admin/content/about', title: 'About page', body: 'The farm story, photos and values.' },
+    { to: '/admin/content/faq', title: 'FAQ', body: 'Questions and answers. The first few also show on the home page.' },
+    { to: '/admin/content/policies', title: 'Policies', body: 'Delivery, returns, privacy, terms, and any new policy pages.' },
+    { to: '/admin/content/contact', title: 'Contact page', body: 'Headings on the contact page. Phone, email and address are in Store settings.' },
+  ];
+  return (
+    <>
+      <div className="ad-head"><div><h1>Pages</h1><p className="muted">Choose a page to edit.</p></div></div>
+      <div className="ad-cards">
+        {pages.map((p) => (
+          <Link key={p.to} to={p.to} className="card ad-link-card"><h2>{p.title}</h2><p className="muted">{p.body}</p></Link>
+        ))}
+      </div>
+    </>
+  );
+}

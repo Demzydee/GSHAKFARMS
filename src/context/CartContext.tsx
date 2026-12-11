@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { CartLine, Product, Variant } from '../types';
-import { products } from '../data/catalog';
+import { useProducts } from '../api/queries';
 
 // Cart is kept client-side in localStorage. When the backend has a cart API,
 // swap the persistence here (load on mount, sync on change) without touching the UI.
@@ -16,6 +16,8 @@ interface CartState {
   resolved: ResolvedLine[];
   count: number;
   subtotal: number;
+  /** False until the catalogue has loaded, so pages don't briefly show an empty cart. */
+  ready: boolean;
   add: (productId: string, variantId: string, qty?: number) => void;
   setQty: (productId: string, variantId: string, qty: number) => void;
   remove: (productId: string, variantId: string) => void;
@@ -36,6 +38,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   });
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { data: products, isPending } = useProducts();
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(lines));
@@ -68,11 +71,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const resolved = useMemo<ResolvedLine[]>(
     () =>
       lines.flatMap((l) => {
-        const product = products.find((p) => p.id === l.productId);
+        const product = products?.find((p) => p.id === l.productId);
         const variant = product?.variants.find((v) => v.id === l.variantId);
         return product && variant ? [{ ...l, product, variant, lineTotal: variant.price * l.quantity }] : [];
       }),
-    [lines],
+    [lines, products],
   );
 
   const value: CartState = {
@@ -80,6 +83,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     resolved,
     count: resolved.reduce((s, l) => s + l.quantity, 0),
     subtotal: resolved.reduce((s, l) => s + l.lineTotal, 0),
+    ready: !isPending,
     add,
     setQty,
     remove,

@@ -9,12 +9,16 @@ import { Footer } from './Footer';
 import { CartDrawer } from './CartDrawer';
 import { BottomNav } from './BottomNav';
 import { GridSkeleton } from './Skeleton';
+import { useSiteContent } from '../api/queries';
 
 export function Layout() {
   const { pathname } = useLocation();
+  const { isPending } = useSiteContent();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  // Wait for the site content (one small request) so visitors never see outdated text flash up first.
+  if (isPending) return <div className="page-loading" role="status" aria-label="Loading" />;
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>

@@ -2,8 +2,7 @@ import { photoCredits } from '../data/photoCredits';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CalendarClock, Check, SearchX, ShieldCheck, Star, Truck, Wallet } from 'lucide-react';
-import { useProduct, useProducts } from '../api/queries';
-import { categories } from '../data/catalog';
+import { useCategories, useProduct, useProducts } from '../api/queries';
 import { useCart, useQtyInCart } from '../context/CartContext';
 import { money, priceRange } from '../utils/format';
 import { Placeholder } from '../components/Placeholder';
@@ -16,6 +15,7 @@ export function ProductDetail() {
   const { slug = '' } = useParams();
   const { data: product, isPending } = useProduct(slug);
   const { data: related = [] } = useProducts({ category: product?.categoryId });
+  const { data: categories = [] } = useCategories();
   const [variantId, setVariantId] = useState('');
   const [qty, setQty] = useState(1);
   const addToCart = useAddToCart();

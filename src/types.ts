@@ -13,6 +13,8 @@ export interface Category {
   image?: string;
   /** Token name for the card tint, see theme/tokens.css (--tint-*) */
   tint: string;
+  /** Admin only: false hides the category from the store. */
+  visible?: boolean;
 }
 
 export interface Variant {
@@ -44,6 +46,8 @@ export interface Product {
   variants: Variant[];
   tags: string[]; // used for home-page collections, e.g. "bulk", "fresh", "restock"
   inStock: boolean;
+  /** Admin only: false hides the product from the store. */
+  published?: boolean;
 }
 
 export interface CartLine {
@@ -52,7 +56,8 @@ export interface CartLine {
   quantity: number;
 }
 
-export type DeliveryWindow = 'early' | 'midday' | 'evening';
+/** A delivery window's code: its name in lower case, e.g. "early" (see content/pricing.ts). */
+export type DeliveryWindow = string;
 
 export interface CheckoutPayload {
   customer: { fullName: string; email: string; phone: string };
@@ -64,10 +69,18 @@ export interface CheckoutPayload {
   lines: CartLine[];
 }
 
+export type OrderStatus = 'pending' | 'confirmed' | 'out_for_delivery' | 'delivered' | 'cancelled';
+
+/** An order line as saved by the server, with the name, size and price at the time of ordering. */
+export interface OrderLine extends CartLine { name?: string; size?: string; price?: number }
+
 export interface Order {
   id: string;
   createdAt: string;
+  status: OrderStatus;
+  subtotal?: number;
+  discount?: number;
+  deliveryFee?: number;
   total: number;
-  status: 'pending' | 'confirmed';
-  payload: CheckoutPayload;
+  payload: Omit<CheckoutPayload, 'lines'> & { lines: OrderLine[] };
 }

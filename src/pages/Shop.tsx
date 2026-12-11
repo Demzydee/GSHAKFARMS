@@ -3,8 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { SearchX, SlidersHorizontal, Star, X } from 'lucide-react';
-import { useProducts } from '../api/queries';
-import { categories, collections } from '../data/catalog';
+import { useCategories, useContent, useProducts } from '../api/queries';
 import type { Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { GridSkeleton } from '../components/Skeleton';
@@ -31,6 +30,8 @@ export function Shop() {
   const sort = (params.get('sort') as Sort) ?? 'featured';
   const [filtersOpen, setFiltersOpen] = useState(false);
   const { data = [], isPending } = useProducts({ category, q, tag });
+  const { data: categories = [] } = useCategories();
+  const { sections } = useContent('home');
 
   // Filters live in the URL so results are shareable and survive refresh.
   const setParam = (k: string, v?: string) => {
@@ -51,7 +52,7 @@ export function Shop() {
   }, [data, band, inStockOnly, minRating, sort]);
 
   const catName = categories.find((c) => c.id === category)?.name;
-  const heading = q ? `Results for “${q}”` : tag ? collections.find((c) => c.tag === tag)?.title : catName ?? 'All products';
+  const heading = q ? `Results for “${q}”` : tag ? sections.flatMap((c) => (c.kind === 'collection' && c.tag === tag ? [c.title] : []))[0] ?? `Tagged “${tag}”` : catName ?? 'All products';
   const chips = [
     band && { k: 'price', label: PRICE_BANDS.find((b) => b.id === band)?.label },
     inStockOnly && { k: 'stock', label: 'In stock' },

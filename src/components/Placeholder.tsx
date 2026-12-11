@@ -1,5 +1,5 @@
 import { srcSet } from '../utils/img';
-import { categories } from '../data/catalog';
+import { useCategories } from '../api/queries';
 import { CatalogIcon, type IconName } from '../ui/icons';
 
 // Product media: a real photo when the product has one, otherwise the product's icon on its category tint.
@@ -7,6 +7,7 @@ import { CatalogIcon, type IconName } from '../ui/icons';
 export function Placeholder({ icon, categoryId, className = '', image, alt = '', sizes = '(max-width: 720px) 50vw, 220px', eager }: {
   icon: IconName; categoryId?: string; className?: string; image?: string; alt?: string; sizes?: string; eager?: boolean;
 }) {
+  const { data: categories = [] } = useCategories();
   if (image) {
     return (
       <div className={`ph has-photo ${className}`}>

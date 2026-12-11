@@ -1,14 +1,12 @@
 import { CatalogIcon } from '../ui/icons';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { ChevronDown, LayoutGrid, LogOut, MapPin, Package, Search, ShoppingBasket, Sprout, User } from 'lucide-react';
-import { categories } from '../data/catalog';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { ChevronDown, LayoutGrid, LogOut, MapPin, Search, ShoppingBasket, User } from 'lucide-react';
+import { useCategories, useContent } from '../api/queries';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { Logo } from './Logo';
 import * as m from 'motion/react-m';
-
-const CITIES = ['Lagos', 'Abuja', 'Ibadan', 'Port Harcourt'];
 
 export function Header() {
   const { count, setDrawerOpen } = useCart();
@@ -17,9 +15,14 @@ export function Header() {
   const location = useLocation();
   const [params] = useSearchParams();
   const [q, setQ] = useState(params.get('q') ?? '');
-  const [city, setCity] = useState(() => localStorage.getItem('gshak.city') ?? 'Lagos');
+  const { data: categories = [] } = useCategories();
+  const { cities } = useContent('settings');
+  const { links, searchPlaceholder } = useContent('header');
+  const [city, setCity] = useState(() => localStorage.getItem('gshak.city') ?? cities[0] ?? '');
   const [megaOpen, setMegaOpen] = useState(false);
-  const isInputs = location.pathname === '/shop' && ['seeds', 'fertilizers', 'feeds', 'tools'].includes(params.get('category') ?? '');
+  // A menu link is active when the current page matches it exactly (path and query).
+  const here = location.pathname + location.search;
+  const isActive = (to: string) => here === to || (to === location.pathname && !location.search && !to.includes('?'));
   const megaRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -58,10 +61,10 @@ export function Header() {
                 localStorage.setItem('gshak.city', e.target.value);
               }}
             >
-              {CITIES.map((c) => <option key={c}>{c}</option>)}
+              {(cities.includes(city) || !city ? cities : [city, ...cities]).map((c) => <option key={c}>{c}</option>)}
             </select>
           </label>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search produce, feed, seeds, tools…" aria-label="Search products" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={searchPlaceholder} aria-label="Search products" />
           <button className="search-btn" aria-label="Search"><Search size={18} /></button>
         </form>
         <div className="header-actions">
@@ -92,8 +95,11 @@ export function Header() {
         <button className="nav-item" onClick={() => setMegaOpen((o) => !o)} aria-expanded={megaOpen}>
           <LayoutGrid size={18} /> Categories <ChevronDown size={14} />
         </button>
-        <NavLink to="/shop" end className={({ isActive }) => (isActive && !isInputs ? 'active' : '')}><Package size={18} /> Products</NavLink>
-        <Link to="/shop?category=seeds" className={isInputs ? 'active' : ''}><Sprout size={18} /> Farm Inputs <span className="pill-new">New</span></Link>
+        {links.map((l) => (
+          <Link key={l.label + l.to} to={l.to} className={isActive(l.to) ? 'active' : ''}>
+            {l.icon && <CatalogIcon name={l.icon} size={18} />} {l.label} {l.badge && <span className="pill-new">{l.badge}</span>}
+          </Link>
+        ))}
         {megaOpen && (
           <div className="mega">
             {categories.map((c) => (

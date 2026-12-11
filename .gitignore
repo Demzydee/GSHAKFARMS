@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 dist-preview
 .env
+
+# Server data: database and uploaded photos (back this folder up)
+server/data

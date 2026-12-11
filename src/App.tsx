@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { LazyMotion, MotionConfig } from 'motion/react';
@@ -24,6 +24,8 @@ const Contact = lazy(() => import('./pages/Static').then((m) => ({ default: m.Co
 const FAQ = lazy(() => import('./pages/Static').then((m) => ({ default: m.FAQ })));
 const Policy = lazy(() => import('./pages/Static').then((m) => ({ default: m.Policy })));
 const DesignSystem = lazy(() => import('./pages/DesignSystem').then((m) => ({ default: m.DesignSystem })));
+// The admin panel is its own bundle, downloaded only when someone opens /admin.
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 const NotFound = lazy(() => import('./pages/Static').then((m) => ({ default: m.NotFound })));
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } } });
@@ -37,6 +39,7 @@ export default function App() {
           <AuthProvider>
             <CartProvider>
               <Routes>
+                <Route path="admin/*" element={<Suspense fallback={<div className="page-loading" role="status" aria-label="Loading" />}><AdminApp /></Suspense>} />
                 <Route element={<Layout />}>
                   <Route index element={<Home />} />
                   <Route path="shop" element={<Shop />} />

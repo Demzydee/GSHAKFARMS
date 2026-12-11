@@ -4,39 +4,55 @@ React + TypeScript + Vite storefront for Goldenshak Farms: fresh farm produce an
 
 ## Run it
 
+Needs Node.js 22.13 or newer.
+
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # storefront on http://localhost:5173, admin panel at /admin, API server on :8787
 npm run build      # production build in dist/
+npm start          # serves the built site, the API and uploaded photos together on :8787
+npm run dev:mock   # storefront only, on built-in sample data with no server (the admin panel is off)
 ```
+
+The first time you open http://localhost:5173/admin you create the owner account. See
+[docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md) for what staff can edit and how to put the site online.
 
 ## Project layout
 
 ```
+server/                Node server: Hono + SQLite (built into Node) + sharp for photo resizing
+  index.ts             Starts the API, serves /api/media photos, and serves dist/ in production
+  db.ts                Database tables, first-run seeding from src/data and src/content/defaults.ts
+  auth.ts              Password hashing (scrypt), staff sessions (httpOnly cookie), customer tokens
+  routes/public.ts     Storefront API: content, catalogue, coupons, orders, accounts, forms
+  routes/admin.ts      Admin API: products, categories, coupons, site content, photos, orders, staff
+  create-admin.ts      npm run admin:create -- --email … : create an account or reset a password
+  data/                Database and uploaded photos (not in git: back this folder up)
 src/
+  content/             Editable site content shared by the storefront, admin panel and server
+    types.ts           Shapes: settings, header, footer, home sections, FAQ, about, contact, policies
+    defaults.ts        Starting content (copied into the database on first run)
+    editors.ts         Field-by-field description of every editable thing (drives admin forms AND server validation)
+    schema.ts          The small schema language used by editors.ts, plus validate()
+    pricing.ts         Delivery fees and coupon rules, shared by checkout and the server
+  admin/               Admin panel (lazy-loaded at /admin)
   theme/tokens.css     Colour, type, radius and spacing tokens. Rebrand by editing this file only.
-  styles.css           Global component styles (read tokens via CSS variables).
   types.ts             Domain types: Product, Variant, Category, CartLine, CheckoutPayload, Order.
-  data/catalog.ts      Mock categories, products and home-page collections (placeholder copy).
+  data/catalog.ts      Starting categories and products (seed data)
   api/                 Data-access layer. The UI only talks to these functions.
-    client.ts          fetch wrapper; uses VITE_API_URL when set, otherwise the mock data.
-    catalog.ts         getCategories, getProducts, getProduct
-    orders.ts          placeOrder, getOrder
-    auth.ts            login, register
   context/             CartContext (localStorage) and AuthContext (token in localStorage).
-  components/          Header, Footer, ProductCard, ProductRow, CartDrawer, etc.
-  pages/               Home, Shop, ProductDetail, Cart, Checkout, OrderSuccess, Auth, static pages.
+  components/, pages/  Storefront UI
 ```
 
-## Connecting the backend
+## How editing works
 
-1. Copy `.env.example` to `.env` and set `VITE_API_URL`.
-2. Implement the endpoints listed at the top of each file in `src/api/`:
-   - `GET /categories`, `GET /products?category=&q=&tag=`, `GET /products/:slug`
-   - `POST /orders`, `GET /orders/:id`
-   - `POST /auth/login`, `POST /auth/register` → `{ token, user }`
-3. The backend must recompute prices, delivery fees and coupon discounts. Client totals are display-only.
-4. `CartContext` currently resolves products from the mock catalogue; switch it to API data (or a server cart) once products come from the backend.
+Everything shoppers see that isn't code is stored in the server's database and edited in the admin panel:
+products and prices, photos, categories, coupons, the hero slides, every home-page section (add, hide, reorder),
+the announcement bar, header menu, footer, About, FAQ, Contact and policy pages, contact details, delivery cities
+and delivery fees. To make a new thing editable, add a field to `src/content/types.ts`, its default to
+`defaults.ts`, and its description to `editors.ts`: the admin form and server validation follow automatically.
+
+The server recomputes every price, delivery fee and coupon discount when an order is placed. Client totals are display-only.
 
 ## UI stack
 
@@ -59,6 +75,5 @@ Tokens live in `src/theme/tokens.css`, styles are split into `src/styles/` (base
 
 ## Branding
 
-The palette in `src/theme/tokens.css` is derived from the Goldenshak logo (red #9B1C1F, harvest gold #D9A21B). Logo files live in `public/brand/`. Product images are emoji placeholders
-(`components/Placeholder.tsx`); swap them for real photos by adding an `imageUrl` to `Product`.
+The palette in `src/theme/tokens.css` is derived from the Goldenshak logo (red #9B1C1F, harvest gold #D9A21B). Logo files live in `public/brand/`. Product photos are chosen in the admin panel; built-in photos live in `public/images` (run `npm run images:manifest` after adding any).
 The site logo is the vector mark in `components/Logo.tsx`.

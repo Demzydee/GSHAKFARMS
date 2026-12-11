@@ -1,10 +1,11 @@
 import { PartyPopper, Truck } from 'lucide-react';
 import { money } from '../utils/format';
+import { useContent } from '../api/queries';
 
-// Display-only threshold; the backend decides real delivery pricing.
-export const FREE_DELIVERY_THRESHOLD = 50000;
-
+// Display only: the server recomputes delivery when the order is placed. The threshold is set in the admin panel.
 export function FreeDelivery({ subtotal }: { subtotal: number }) {
+  const FREE_DELIVERY_THRESHOLD = useContent('settings').delivery.freeThreshold;
+  if (FREE_DELIVERY_THRESHOLD <= 0) return null;
   const left = FREE_DELIVERY_THRESHOLD - subtotal;
   const pct = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
   return (

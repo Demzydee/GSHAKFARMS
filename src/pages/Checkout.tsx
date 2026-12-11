@@ -1,21 +1,18 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Field } from '../ui';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBasket } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useContent } from '../api/queries';
+import { checkCoupon } from '../api/content';
+import { deliveryFee, windowId } from '../content/pricing';
 import { useAuth } from '../context/AuthContext';
 import { placeOrder } from '../api/orders';
 import { money } from '../utils/format';
 import type { CheckoutPayload, DeliveryWindow } from '../types';
-import { WELCOME_CODE } from '../components/AnnouncementBar';
-import { FREE_DELIVERY_THRESHOLD, FreeDelivery } from '../components/FreeDelivery';
+import { FreeDelivery } from '../components/FreeDelivery';
 
-// Display-only pricing rules. The backend must be the source of truth for fees and discounts.
-const WINDOWS: { id: DeliveryWindow; label: string; time: string; fee: number }[] = [
-  { id: 'early', label: 'Early', time: '7am – 10am', fee: 1500 },
-  { id: 'midday', label: 'Midday', time: '11am – 3pm', fee: 2000 },
-  { id: 'evening', label: 'Evening', time: '4pm – 7pm', fee: 2500 },
-];
+// Prices shown here are for display. The server recomputes fees and discounts when the order is placed.
 const PAYMENTS: { id: CheckoutPayload['paymentMethod']; label: string; hint: string }[] = [
   { id: 'card', label: 'Card', hint: 'Pay online (gateway to be connected)' },
   { id: 'transfer', label: 'Bank transfer', hint: 'Account details sent after ordering' },
@@ -29,22 +26,33 @@ const tomorrow = () => {
 };
 
 export function Checkout() {
-  const { resolved, lines, subtotal, clear } = useCart();
+  const { resolved, subtotal, clear, ready } = useCart();
   const { user } = useAuth();
+  const settings = useContent('settings');
+  const WINDOWS = settings.delivery.windows.map((w) => ({ ...w, id: windowId(w.label) }));
+  const cheapest = Math.min(...WINDOWS.map((w) => w.fee));
   const navigate = useNavigate();
   const [form, setForm] = useState({
     fullName: user?.name ?? '', email: user?.email ?? '', phone: '',
-    street: '', city: localStorage.getItem('gshak.city') ?? 'Lagos', state: '', notes: '',
+    street: '', city: localStorage.getItem('gshak.city') ?? settings.cities[0] ?? '', state: '', notes: '',
   });
   const [deliveryDate, setDeliveryDate] = useState(tomorrow());
-  const [deliveryWindow, setWindow] = useState<DeliveryWindow>('early');
+  const [deliveryWindow, setWindow] = useState<DeliveryWindow>(() => WINDOWS[0]?.id ?? '');
   const [paymentMethod, setPayment] = useState<CheckoutPayload['paymentMethod']>('card');
   const [couponInput, setCouponInput] = useState('');
-  const [coupon, setCoupon] = useState<string>();
+  const [coupon, setCoupon] = useState<{ code: string; description: string; discount: number }>();
+  const [checking, setChecking] = useState(false);
   const [couponError, setCouponError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  // Keep an applied code's discount in step with the cart.
+  useEffect(() => {
+    if (!coupon) return;
+    checkCoupon(coupon.code, subtotal).then(setCoupon, (e: Error) => { setCoupon(undefined); setCouponError(e.message); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subtotal]);
 
+  if (!ready) return <p className="muted">Loading your cart…</p>;
   if (!resolved.length) {
     return (
       <div className="empty">
@@ -55,19 +63,24 @@ export function Checkout() {
     );
   }
 
-  const freeDelivery = subtotal >= FREE_DELIVERY_THRESHOLD;
-  const fee = freeDelivery ? 0 : WINDOWS.find((w) => w.id === deliveryWindow)!.fee;
-  const discount = coupon ? Math.round(subtotal * 0.05) : 0;
+  const fee = deliveryFee(settings, deliveryWindow, subtotal) ?? 0;
+  const freeDelivery = fee === 0 && settings.delivery.freeThreshold > 0 && subtotal >= settings.delivery.freeThreshold;
+  // Re-check the discount against the current subtotal (the cart can change after the code was applied).
+  const discount = coupon ? Math.min(coupon.discount, subtotal) : 0;
   const total = subtotal - discount + fee;
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
 
-  const applyCoupon = () => {
-    if (couponInput.trim().toUpperCase() === WELCOME_CODE) {
-      setCoupon(WELCOME_CODE);
+  const applyCoupon = async () => {
+    if (!couponInput.trim()) return;
+    setChecking(true);
+    try {
+      setCoupon(await checkCoupon(couponInput.trim(), subtotal));
       setCouponError('');
-    } else {
+    } catch (err) {
       setCoupon(undefined);
-      setCouponError('That code isn’t valid.');
+      setCouponError((err as Error).message);
+    } finally {
+      setChecking(false);
     }
   };
 
@@ -80,7 +93,8 @@ export function Checkout() {
         {
           customer: { fullName: form.fullName, email: form.email, phone: form.phone },
           address: { street: form.street, city: form.city, state: form.state, notes: form.notes || undefined },
-          deliveryDate, deliveryWindow, paymentMethod, couponCode: coupon, lines,
+          deliveryDate, deliveryWindow, paymentMethod, couponCode: coupon?.code,
+          lines: resolved.map(({ productId, variantId, quantity }) => ({ productId, variantId, quantity })),
         },
         total,
       );
@@ -125,7 +139,7 @@ export function Checkout() {
                   <input type="radio" name="window" checked={deliveryWindow === w.id} onChange={() => setWindow(w.id)} />
                   <strong>{w.label}</strong>
                   <span className="muted">{w.time}</span>
-                  <span>{money(w.fee)}{w.id === 'early' && <span className="success"> · cheapest</span>}</span>
+                  <span>{money(w.fee)}{WINDOWS.length > 1 && w.fee === cheapest && <span className="success"> · cheapest</span>}</span>
                 </label>
               ))}
             </div>
@@ -155,10 +169,10 @@ export function Checkout() {
           <hr className="divider m-0" />
           <div className="coupon-row">
             <input placeholder="Coupon code" value={couponInput} onChange={(e) => setCouponInput(e.target.value)} />
-            <button type="button" className="btn btn-outline" onClick={applyCoupon}>Apply</button>
+            <button type="button" className="btn btn-outline" onClick={applyCoupon} disabled={checking}>{checking ? 'Checking…' : 'Apply'}</button>
           </div>
           {couponError && <span className="error">{couponError}</span>}
-          {coupon && <span className="success text-sm">{coupon} applied: 5% off</span>}
+          {coupon && <span className="success text-sm">{coupon.code} applied{coupon.description ? `: ${coupon.description}` : ''}</span>}
           <div className="sum-row"><span>Subtotal</span><span>{money(subtotal)}</span></div>
           {discount > 0 && <div className="sum-row success"><span>Discount</span><span>−{money(discount)}</span></div>}
           <div className="sum-row"><span>Delivery</span><span>{freeDelivery ? <span className="success">Free</span> : money(fee)}</span></div>
@@ -167,7 +181,7 @@ export function Checkout() {
           <button className="btn btn-primary btn-lg btn-block" disabled={submitting}>
             {submitting ? 'Placing order…' : `Place order · ${money(total)}`}
           </button>
-          <p className="note">Demo mode: no payment is taken. Orders are saved in this browser until the backend is connected.</p>
+          <p className="note">No payment is taken on this page yet. We confirm every order by phone or email before delivery.</p>
         </div>
       </form>
     </>

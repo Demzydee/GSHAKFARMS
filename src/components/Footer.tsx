@@ -1,56 +1,41 @@
 import { Link } from 'react-router-dom';
-import { categories } from '../data/catalog';
+import { useCategories, useContent } from '../api/queries';
 import { Logo } from './Logo';
 
 export function Footer() {
+  const f = useContent('footer');
+  const { data: categories = [] } = useCategories();
+  const shop = categories.slice(0, f.shopColumnCount);
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-grid">
+        <div className="footer-grid" style={{ ['--footer-cols' as string]: f.columns.length + (shop.length > 0 ? 1 : 0) }}>
           <div>
             <Logo />
-            <p className="muted footer-blurb">
-              Fresh farm produce for your home and reliable inputs for your farm, delivered to your door.
-            </p>
+            {f.blurb && <p className="muted footer-blurb">{f.blurb}</p>}
           </div>
-          <div>
-            <h4>Shop</h4>
-            <ul>
-              {categories.slice(0, 6).map((c) => (
-                <li key={c.id}><Link to={`/shop?category=${c.id}`}>{c.name}</Link></li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4>Company</h4>
-            <ul>
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/contact">Contact Us</Link></li>
-              <li><Link to="/faq">FAQ</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Policies</h4>
-            <ul>
-              <li><Link to="/policies/returns">Returns & Refunds</Link></li>
-              <li><Link to="/policies/delivery">Delivery</Link></li>
-              <li><Link to="/policies/privacy">Privacy</Link></li>
-              <li><Link to="/policies/terms">Terms & Conditions</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Help</h4>
-            <ul>
-              <li><Link to="/contact?topic=order">Order help</Link></li>
-              <li><Link to="/contact?topic=wholesale">Wholesale & bulk</Link></li>
-              <li><Link to="/contact?topic=farm-inputs">Farm inputs advice</Link></li>
-              <li><Link to="/register">Create an account</Link></li>
-            </ul>
-          </div>
+          {shop.length > 0 && (
+            <div>
+              <h4>{f.shopColumnTitle}</h4>
+              <ul>
+                {shop.map((c) => (
+                  <li key={c.id}><Link to={`/shop?category=${c.id}`}>{c.name}</Link></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {f.columns.map((col, i) => (
+            <div key={col.title + i}>
+              <h4>{col.title}</h4>
+              <ul>
+                {col.links.map((l, j) => <li key={l.to + j}><Link to={l.to}>{l.label}</Link></li>)}
+              </ul>
+            </div>
+          ))}
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Goldenshak Farms. All rights reserved.</span>
-          <span>Made in Nigeria 🇳🇬</span>
+          <span>{f.copyright.replace('{year}', String(new Date().getFullYear()))}</span>
+          {f.tagline && <span>{f.tagline}</span>}
         </div>
       </div>
     </footer>
