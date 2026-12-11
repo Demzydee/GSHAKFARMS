@@ -50,6 +50,7 @@ const seeds: Seed[] = [
   ['Fresh Tomatoes', 'vegetables', '🍅', [['1 kg', 1800], ['Small basket', 9500], ['Big basket', 42000]], ['fresh'], 'Off Season'],
   ['Scotch Bonnet Pepper', 'vegetables', '🌶️', [['500 g', 1400], ['1 kg', 2600], ['Paint bucket', 14000]], ['fresh'], 'In Season'],
   ['Red Onions', 'vegetables', '🧅', [['1 kg', 1500], ['5 kg', 7000], ['Half bag', 52000]], ['fresh', 'bulk']],
+  ['Bell Peppers (Mixed Colours)', 'vegetables', '🫑', [['1 kg', 4500], ['5 kg', 21000], ['Crate (~15 kg)', 58000]], ['fresh', 'bestseller'], 'Bestseller'],
   ['Okra', 'vegetables', '🫛', [['500 g', 900], ['1 kg', 1700]], ['fresh'], 'In Season'],
   ['Carrots', 'vegetables', '🥕', [['1 kg', 1600], ['5 kg', 7500]], ['fresh']],
   ['Pineapple', 'fruits', '🍍', [['1 piece', 1200], ['5 pieces', 5500]], ['fresh'], 'In Season'],
@@ -113,12 +114,20 @@ export const products: Product[] = seeds.map(([name, categoryId, emoji, vs, tags
     variants,
     reviews,
     rating,
-    description:
-      `${name} from Goldenshak Farms and our partner growers. Sorted, cleaned and packed to order so it reaches you in good condition. ` +
+    description: name.startsWith('Bell Peppers')
+      ? 'Red, yellow and green bell peppers grown in our own greenhouses and shade-net houses, hand-picked at the right ripeness and packed in crates straight from the farm.\n\n' +
+        'Sweet, crunchy and thick-walled: great for stir-fries, stews, salads and grilling. Sold by weight or by the crate for restaurants and resellers.'
+      : `${name} from Goldenshak Farms and our partner growers. Sorted, cleaned and packed to order so it reaches you in good condition. ` +
       `Pick the size that fits your kitchen, shop or farm. Part of our ${catName} range.\n\n` +
       `Placeholder description: replace with real product details, storage tips and sourcing notes once the catalogue is finalised.`,
   };
 });
+
+// Real farm photos, keyed by product slug.
+const photos: Record<string, string> = {
+  'bell-peppers-mixed-colours': 'farm/peppers-square',
+};
+for (const p of products) if (photos[p.slug]) p.image = photos[p.slug];
 
 /** Home-page collections. A collection filters by `tag` or by a list of `categories`. */
 export interface Collection {

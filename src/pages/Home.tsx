@@ -7,6 +7,7 @@ import { collections } from '../data/catalog';
 import { ProductRow, ScrollControls } from '../components/ProductRow';
 import { CardSkeleton } from '../components/Skeleton';
 import { Reveal } from '../components/Reveal';
+import { srcSet } from '../utils/img';
 import { Countdown, endOfWeek } from '../components/Countdown';
 
 interface Slide {
@@ -14,7 +15,9 @@ interface Slide {
   kicker: string;
   cta: string;
   to: string;
-  art: string[]; // emoji cluster, largest first
+  art?: string[]; // emoji cluster, largest first (illustrated slides)
+  photo?: string; // farm photo stem (photo slides)
+  photoAlt?: string;
   field: string; // CSS colour token for the flat background
   ink: string;
   ctaBg: string;
@@ -22,12 +25,14 @@ interface Slide {
 }
 
 const slides: Slide[] = [
-  { title: 'Fresh from our farm,\nstraight to your kitchen.', kicker: 'Harvested this week. Delivered on your schedule.', cta: 'Shop fresh produce', to: '/shop?category=vegetables',
-    art: ['🥬', '🍅', '🌶️', '🥕', '🧅', '🍆'], field: 'var(--color-hero-1)', ink: '#fff', ctaBg: '#fff', ctaInk: 'var(--color-hero-1)' },
+  { title: 'Fresh from our farm,\nstraight to your kitchen.', kicker: 'Bell peppers and vegetables harvested this week, delivered on your schedule.', cta: 'Shop fresh produce', to: '/shop?category=vegetables',
+    photo: 'farm/peppers-wide', photoAlt: 'A crate of freshly harvested red, yellow and green bell peppers', field: 'var(--color-deep)', ink: '#fff', ctaBg: '#fff', ctaInk: 'var(--color-primary)' },
+  { title: 'Grown with care in\nour greenhouses.', kicker: 'Clean, protected growing for produce you can trust.', cta: 'Meet our farm', to: '/about',
+    photo: 'farm/tunnel-wide', photoAlt: 'Rows of pepper plants inside a Goldenshak Farms greenhouse', field: 'var(--color-deep)', ink: '#fff', ctaBg: 'var(--color-accent)', ctaInk: 'var(--color-deep)' },
   { title: 'Everything your\nfarm needs.', kicker: 'Seeds, feed, fertilizer and tools at fair prices.', cta: 'Shop farm inputs', to: '/shop?category=seeds',
     art: ['🌱', '🌽', '🧪', '⛏️', '🐣', '💧'], field: 'var(--color-hero-2)', ink: 'var(--color-deep)', ctaBg: 'var(--color-deep)', ctaInk: '#fff' },
   { title: 'Buy in bulk.\nPay less per kilo.', kicker: 'Rice, beans, maize and feed for homes, shops and farms.', cta: 'See bulk deals', to: '/shop?tag=bulk',
-    art: ['🌾', '🍚', '🫘', '🌽', '🥔', '🛒'], field: 'var(--color-hero-3)', ink: '#fff', ctaBg: '#fff', ctaInk: 'var(--color-hero-3)' },
+    art: ['🌾', '🍚', '🫘', '🌽', '🥔', '🛒'], field: 'var(--color-hero-1)', ink: '#fff', ctaBg: '#fff', ctaInk: 'var(--color-hero-1)' },
 ];
 
 function Hero() {
@@ -65,7 +70,11 @@ function Hero() {
       <div className="hero-viewport" ref={ref}>
         <div className="hero-track">
           {slides.map((s, n) => (
-            <div key={n} className="hero-slide" style={{ background: s.field, color: s.ink }} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${slides.length}`} aria-hidden={n !== i}>
+            <div key={n} className={`hero-slide ${s.photo ? 'photo' : ''}`} style={{ background: s.field, color: s.ink }} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${slides.length}`} aria-hidden={n !== i}>
+              {s.photo && (
+                <img className="hero-photo" {...srcSet(s.photo, [800, 1600])} sizes="(max-width: 1400px) 100vw, 1360px" alt={s.photoAlt}
+                  loading={n === 0 ? 'eager' : 'lazy'} fetchPriority={n === 0 ? 'high' : 'auto'} decoding="async" />
+              )}
               <div className="hero-copy">
                 <h1>{s.title.split('\n').map((l, k) => <span key={k}>{l}<br /></span>)}</h1>
                 <p>{s.kicker}</p>
@@ -73,10 +82,12 @@ function Hero() {
                   {s.cta} <ArrowRight size={18} />
                 </Link>
               </div>
-              <div className="hero-art" aria-hidden>
-                <div className="hero-disc" />
-                {s.art.map((e, k) => <span key={k} className={`a${k}`}>{e}</span>)}
-              </div>
+              {s.art && (
+                <div className="hero-art" aria-hidden>
+                  <div className="hero-disc" />
+                  {s.art.map((e, k) => <span key={k} className={`a${k}`}>{e}</span>)}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -113,6 +124,31 @@ function CategoryStrip() {
             <p>{c.blurb}</p>
           </Link>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function OurFarm() {
+  return (
+    <section className="section our-farm">
+      <div className="of-copy">
+        <p className="eyebrow">Our farm</p>
+        <h2>Grown by us, not just sold by us.</h2>
+        <p>
+          Our bell peppers and vegetables grow in greenhouses and shade-net houses on the Goldenshak farm. Every plant is
+          trellised, drip-fed and picked by hand, then packed into crates the same day.
+        </p>
+        <ul>
+          <li>Protected growing under greenhouse and shade net</li>
+          <li>Hand-picked at the right ripeness</li>
+          <li>Packed and delivered fresh from the farm</li>
+        </ul>
+        <Link to="/about" className="btn btn-primary">Learn about our farm <ArrowRight size={16} /></Link>
+      </div>
+      <div className="of-photos">
+        <img {...srcSet('farm/tunnel-portrait', [600, 1000])} sizes="(max-width: 720px) 50vw, 320px" alt="Young pepper plants in rows inside the Goldenshak greenhouse" loading="lazy" decoding="async" />
+        <img {...srcSet('farm/net-portrait', [600, 1000])} sizes="(max-width: 720px) 50vw, 320px" alt="A farm worker carrying a crate of bell peppers through the shade-net pepper farm" loading="lazy" decoding="async" />
       </div>
     </section>
   );
@@ -173,6 +209,7 @@ export function Home() {
         return (
           <Reveal key={c.id}>
             <ProductRow title={c.title} subtitle={c.subtitle} products={items} viewAll={viewAll} isNew={c.isNew} lead={c.promo ? <DealCard /> : undefined} />
+            {idx === 0 && <OurFarm />}
             {idx === 1 && <WholesaleStrip />}
           </Reveal>
         );

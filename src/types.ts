@@ -33,6 +33,8 @@ export interface Product {
   categoryId: string;
   description: string;
   emoji: string;
+  /** Optional photo: stem under public/images exported at 400w and 800w (see utils/img.ts). */
+  image?: string;
   badge?: Badge;
   rating?: number;
   reviews: Review[];

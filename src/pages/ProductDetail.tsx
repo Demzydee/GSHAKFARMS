@@ -53,7 +53,7 @@ export function ProductDetail() {
         <div>
           <div className="pd-media">
             {product.badge && <span className={`badge ${badgeClass(product.badge)}`}>{product.badge}</span>}
-            <Placeholder emoji={product.emoji} categoryId={product.categoryId} />
+            <Placeholder emoji={product.emoji} categoryId={product.categoryId} image={product.image} alt={product.name} sizes="(max-width: 1024px) 100vw, 640px" eager />
           </div>
         </div>
         <div className="pd-buy">

@@ -1,14 +1,29 @@
+import { srcSet } from '../utils/img';
 import { Link, useParams } from 'react-router-dom';
 
 // Placeholder copy for Goldenshak Farms. Replace with final wording.
 export function About() {
   return (
-    <div className="prose">
-      <h1 className="page-title">About Goldenshak Farms</h1>
-      <p>Goldenshak Farms grows and sources fresh produce, poultry and fish, and supplies the seeds, feed, fertilizer and tools other farmers need.</p>
-      <p>Our online store brings both sides together: households and businesses can order fresh food, and growers can stock up on inputs, all with scheduled delivery.</p>
-      <h2>What we stand for</h2>
-      <p>Fair prices for buyers and farmers, honest grading of produce, and dependable delivery.</p>
+    <div className="about">
+      <figure className="about-hero">
+        <img {...srcSet('farm/net-wide', [800, 1600])} sizes="(max-width: 1400px) 100vw, 1360px" alt="Harvesting bell peppers in the Goldenshak shade-net farm" decoding="async" />
+      </figure>
+      <div className="prose">
+        <h1 className="page-title">About Goldenshak Farms</h1>
+        <p>Goldenshak Farms grows fresh produce, led by bell peppers raised in our own greenhouses and shade-net houses. Alongside what we grow, we supply the seeds, feed, fertilizer and tools other farmers need.</p>
+        <p>Our online store brings both sides together: households and businesses can order fresh food straight from the farm, and growers can stock up on inputs, all with scheduled delivery.</p>
+        <h2>How we grow</h2>
+        <p>Plants are grown on raised, mulched beds with drip lines and trellis strings, under greenhouse film or shade net that protects them from harsh sun and pests. Peppers are picked by hand and packed into crates the same day.</p>
+      </div>
+      <div className="about-grid">
+        <img {...srcSet('farm/tunnel-portrait', [600, 1000])} sizes="(max-width: 720px) 100vw, 33vw" alt="Inside a Goldenshak greenhouse" loading="lazy" decoding="async" />
+        <img {...srcSet('farm/peppers-square', [400, 800])} sizes="(max-width: 720px) 100vw, 33vw" alt="Freshly picked bell peppers" loading="lazy" decoding="async" />
+        <img {...srcSet('farm/net-portrait', [600, 1000])} sizes="(max-width: 720px) 100vw, 33vw" alt="Shade-net pepper farm during harvest" loading="lazy" decoding="async" />
+      </div>
+      <div className="prose">
+        <h2>What we stand for</h2>
+        <p>Fair prices for buyers and farmers, honest grading of produce, and dependable delivery.</p>
+      </div>
     </div>
   );
 }

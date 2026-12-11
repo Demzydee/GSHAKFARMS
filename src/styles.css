@@ -601,3 +601,43 @@ main:focus { outline: none; }
 .deal-tag { background: var(--color-accent); }
 .hero-slide:first-child .hero-disc { background: rgb(255 255 255 / .12); }
 @media (max-width: 720px) { .logo-word { font-size: 21px; } .logo .logo-mark { width: 32px; height: 32px; } }
+
+/* ============ v5: farm photography ============ */
+.ph.has-photo { background: var(--color-surface-muted); overflow: hidden; }
+.ph.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.product-card:hover .ph.has-photo img { transform: scale(1.05); }
+.cart-line .thumb.has-photo { border-radius: var(--radius-md); }
+
+.hero-slide.photo { position: relative; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-slide.photo::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(30 6 7 / .78) 0%, rgb(30 6 7 / .55) 40%, rgb(30 6 7 / 0) 75%); }
+.hero-slide.photo .hero-copy { z-index: 2; }
+.hero-slide.photo h1 { text-shadow: 0 2px 18px rgb(0 0 0 / .25); }
+
+.our-farm { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding: 40px; border-radius: 24px;
+  background: var(--color-accent-soft); border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent); }
+.of-copy h2 { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem); line-height: 1.1; margin: 4px 0 14px; }
+.of-copy p { color: var(--color-text-muted); max-width: 52ch; }
+.of-copy ul { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 8px; }
+.of-copy li { padding-left: 28px; position: relative; font-weight: 500; }
+.of-copy li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--color-primary);
+  color: #fff; font-size: 12px; display: grid; place-items: center; }
+.of-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.of-photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; box-shadow: var(--shadow-md); }
+.of-photos img:last-child { transform: translateY(28px); }
+
+.about-hero { margin: 0 0 32px; border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 7; }
+.about-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+.about-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+
+@media (max-width: 900px) {
+  .our-farm { grid-template-columns: 1fr; padding: 24px; gap: 28px; }
+  .of-photos img:last-child { transform: none; }
+}
+@media (max-width: 720px) {
+  .hero-slide.photo::after { background: linear-gradient(180deg, rgb(30 6 7 / .35) 0%, rgb(30 6 7 / .8) 100%); }
+  .about-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid img:last-child { display: none; }
+}
