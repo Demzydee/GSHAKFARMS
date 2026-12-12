@@ -22,6 +22,8 @@ hr, .divider { border: 0; border-top: var(--border); margin: var(--space-4) 0; w
 
 /* Focus: one ring everywhere */
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, transparent); outline-offset: 2px; border-radius: var(--radius-sm); }
+/* Dark surfaces: a white focus outline so keyboard users can still see where they are. */
+:is(.footer, .cta-band, .deal-card, .hero-slide) :focus-visible { outline-color: rgb(255 255 255 / .75); }
 main:focus { outline: none; }
 .skip-link { position: absolute; left: var(--space-3); top: -60px; z-index: 100; background: var(--color-primary); color: var(--color-primary-contrast);
   padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-weight: var(--fw-semibold); }

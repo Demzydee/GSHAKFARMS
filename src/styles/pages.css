@@ -12,6 +12,7 @@
 .hero-slide p { font-size: var(--fs-lg); margin: var(--space-4) 0 var(--space-6); opacity: .92; max-width: 480px; }
 .hero-cta { font-weight: var(--fw-bold); box-shadow: var(--shadow-sm); border: none; }
 .hero-cta:hover { transform: translateY(-1px); }
+.hero-cta:focus-visible { box-shadow: var(--focus-ring-on-dark); }
 .hero-art { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); width: 520px; height: 520px; }
 .hero-disc { position: absolute; inset: 40px; border-radius: 50%; background: rgb(255 255 255 / .14); border: var(--border-width) solid rgb(255 255 255 / .22); }
 .hero-art span { position: absolute; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%;
@@ -231,6 +232,15 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
 .ds-space i { display: block; height: 12px; background: var(--color-primary); border-radius: 2px; }
 .ds-radius { display: grid; place-items: center; text-align: center; height: 88px; padding: var(--space-2); background: var(--color-surface); border: var(--border); }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.ds-group + .ds-group { margin-top: var(--space-6); }
+.ds-dark + .card { margin-top: var(--space-4); }
+.ds-group p { margin: 0 0 var(--space-3); }
+.ds-pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+.ds-pair { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4); border: var(--border); border-radius: var(--radius-lg); font-size: var(--fs-sm); }
+.ds-btn-table { display: grid; gap: var(--space-3); }
+.ds-btn-row { display: grid; grid-template-columns: 140px 140px 1fr; align-items: center; gap: var(--space-3); }
+.ds-dark { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-deep); color: var(--color-on-deep); }
+@media (max-width: 720px) { .ds-btn-row { grid-template-columns: 1fr 1fr; } .ds-btn-row > span { grid-column: 1 / -1; } }
 .ds-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
 .ds-sub { margin: var(--space-6) 0 var(--space-3); font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
 .ds .add-fab.ds-static { position: static; }
@@ -273,7 +283,7 @@ details.faq[open] summary::after { transform: rotate(45deg); border-color: var(-
 .cta-copy strong { color: var(--color-accent); }
 .cta-field { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); background: var(--color-surface);
   border: var(--border-width) solid rgb(255 255 255 / .6); border-radius: var(--radius-pill); color: var(--color-text-muted); }
-.cta-field:focus-within { box-shadow: 0 0 0 3px rgb(217 162 27 / .45); }
+.cta-field:focus-within { box-shadow: var(--focus-ring-on-dark); }
 .cta-field input { flex: 1; min-width: 0; height: var(--control-md); border: none; outline: none; background: none; color: var(--color-text); }
 .cta-note, .cta-error { margin-top: var(--space-2); font-size: var(--fs-xs); color: rgb(255 255 255 / .7); }
 .cta-note a { text-decoration: underline; }
@@ -338,7 +348,7 @@ details.faq[open] summary::after { transform: rotate(45deg); border-color: var(-
   background: var(--color-surface-muted); color: var(--color-text-muted); white-space: nowrap; }
 .status-pill.p-paid, .status-pill.s-delivered, .status-pill.s-confirmed { background: var(--color-success-soft); color: var(--color-success); }
 .status-pill.p-failed, .status-pill.s-cancelled { background: var(--color-danger-soft); color: var(--color-danger); }
-.status-pill.p-unpaid, .status-pill.s-out_for_delivery { background: color-mix(in srgb, var(--color-accent-soft) 55%, #fff); color: var(--color-accent-ink); }
+.status-pill.p-unpaid, .status-pill.s-out_for_delivery { background: var(--color-warning-soft); color: var(--color-warning-ink); }
 .pay-now { display: inline-grid; gap: var(--space-2); justify-items: center; }
 .bank-box { width: 100%; text-align: left; background: var(--color-surface-muted); border-radius: var(--radius-md); padding: var(--space-4); display: grid; gap: var(--space-2); }
 .bank-box dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; }

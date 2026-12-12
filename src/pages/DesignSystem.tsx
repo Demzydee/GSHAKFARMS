@@ -8,12 +8,33 @@ import { products } from '../data/catalog';
 // Living reference for the Goldenshak design system. Every swatch and sample reads the real tokens and classes,
 // so this page always shows what the site actually uses. Not linked from navigation.
 
-const colors: [string, string][] = [
-  ['--color-primary', 'Primary (Goldenshak red)'], ['--color-primary-hover', 'Primary hover'], ['--color-primary-soft', 'Primary soft'],
-  ['--color-accent', 'Accent (coral)'], ['--color-accent-soft', 'Accent soft'], ['--color-deep', 'Deep maroon'],
-  ['--color-success', 'Success'], ['--color-warning', 'Warning'], ['--color-danger', 'Danger'],
-  ['--color-bg', 'Page background'], ['--color-surface', 'Surface'], ['--color-surface-muted', 'Surface muted'],
-  ['--color-text', 'Text'], ['--color-text-muted', 'Text muted'], ['--color-text-subtle', 'Text subtle'],
+const colorGroups: { title: string; note: string; items: [string, string][] }[] = [
+  { title: 'Brand', note: 'Red leads every action. Maroon is for dark sections. Coral is a highlight, never a button.', items: [
+    ['--color-primary', 'Primary (Goldenshak red)'], ['--color-primary-hover', 'Primary hover'], ['--color-primary-soft', 'Primary soft'],
+    ['--color-deep', 'Deep maroon'], ['--color-accent', 'Accent (coral)'], ['--color-accent-soft', 'Accent soft'],
+  ] },
+  { title: 'Status', note: 'Only for meaning: done, needs attention, went wrong. Always paired with words or an icon.', items: [
+    ['--color-success', 'Success'], ['--color-success-soft', 'Success soft'], ['--color-warning', 'Warning'],
+    ['--color-warning-soft', 'Warning soft'], ['--color-danger', 'Danger'], ['--color-danger-soft', 'Danger soft'],
+  ] },
+  { title: 'Neutrals', note: 'Clean greys. No cream, beige or yellow.', items: [
+    ['--color-bg', 'Page background'], ['--color-surface', 'Surface'], ['--color-surface-muted', 'Surface muted'],
+    ['--color-text', 'Text'], ['--color-text-muted', 'Text muted'], ['--color-text-subtle', 'Text subtle'],
+  ] },
+];
+
+// Text and background pairs the site uses, with their contrast. 4.5 is the minimum for text (WCAG AA).
+const pairings: { bg: string; fg: string; label: string; ratio: string }[] = [
+  { bg: '--color-primary', fg: '--color-primary-contrast', label: 'Primary button', ratio: '8.1' },
+  { bg: '--color-surface', fg: '--color-primary', label: 'Outline button, links', ratio: '8.1' },
+  { bg: '--color-deep', fg: '--color-on-deep', label: 'Dark sections, footer', ratio: '16.7' },
+  { bg: '--color-on-deep', fg: '--color-deep', label: 'Inverse button on dark', ratio: '16.7' },
+  { bg: '--color-accent', fg: '--color-accent-ink', label: '"New" pill, coupon', ratio: '6.1' },
+  { bg: '--color-accent-soft', fg: '--color-text-on-tint', label: 'Coral panels', ratio: '8.7' },
+  { bg: '--color-success-soft', fg: '--color-success', label: 'Paid, delivered', ratio: '4.7' },
+  { bg: '--color-warning-soft', fg: '--color-warning-ink', label: 'Unpaid, out for delivery', ratio: '7.6' },
+  { bg: '--color-danger-soft', fg: '--color-danger', label: 'Failed, cancelled', ratio: '4.7' },
+  { bg: '--color-danger', fg: '--color-on-deep', label: 'Delete button', ratio: '5.4' },
 ];
 const borders: [string, string][] = [
   ['--color-border-subtle', 'Subtle: image wells, list dividers'], ['--color-border', 'Default: cards, panels, header'],
@@ -43,9 +64,26 @@ export function DesignSystem() {
 
       <section className="section">
         <SectionHeader title="Colour" subtitle="Brand palette from the logo, plus status and neutrals." />
-        <div className="ds-swatches">
-          {colors.map(([v, n]) => (
-            <div key={v} className="ds-swatch"><i style={{ background: `var(${v})` }} /><strong>{n}</strong><code>{v}</code></div>
+        {colorGroups.map((g) => (
+          <div key={g.title} className="ds-group">
+            <div className="ds-sub">{g.title}</div>
+            <p className="muted text-sm">{g.note}</p>
+            <div className="ds-swatches">
+              {g.items.map(([v, n]) => (
+                <div key={v} className="ds-swatch"><i style={{ background: `var(${v})` }} /><strong>{n}</strong><code>{v}</code></div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section className="section">
+        <SectionHeader title="Colour pairings" subtitle="Use these text-on-background combinations. All pass WCAG AA for text." />
+        <div className="ds-pairs">
+          {pairings.map((p) => (
+            <div key={p.label} className="ds-pair" style={{ background: `var(${p.bg})`, color: `var(${p.fg})` }}>
+              <strong>{p.label}</strong><span>{p.ratio}:1</span>
+            </div>
           ))}
         </div>
       </section>
@@ -92,15 +130,35 @@ export function DesignSystem() {
       </section>
 
       <section className="section">
-        <SectionHeader title="Buttons" subtitle="Pill shaped. Heights 32, 40 and 48px." />
-        <Card className="ds-row">
-          <Button>Primary</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="accent">Accent</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button disabled>Disabled</Button>
+        <SectionHeader title="Buttons" subtitle="Pill shaped. Heights 32, 40 and 48px. One primary button per screen or panel." />
+        <Card>
+          <div className="ds-btn-table">
+            {([
+              ['primary', 'Primary', 'The main action: Add to cart, Place order, Save'],
+              ['outline', 'Outline', 'A second, still important action: Log in, View details'],
+              ['secondary', 'Secondary', 'Neutral actions in tools and forms: Export, Filters'],
+              ['ghost', 'Ghost', 'Quiet actions: Cancel, Continue shopping'],
+              ['danger', 'Danger', 'Only for deleting or cancelling something'],
+            ] as const).map(([v, n, use]) => (
+              <div key={v} className="ds-btn-row">
+                <Button variant={v}>{n}</Button>
+                <Button variant={v} disabled>{n}</Button>
+                <span className="muted text-sm">{use}</span>
+              </div>
+            ))}
+            <div className="ds-btn-row">
+              <button type="button" className="btn btn-ghost danger">Delete</button>
+              <span />
+              <span className="muted text-sm">Quiet destructive action, e.g. Delete in a product's header</span>
+            </div>
+          </div>
+          <p className="muted text-sm mt-4">Hover darkens or tints the button, pressing nudges it down 1px, keyboard focus shows a red ring, and disabled buttons fade to half strength.</p>
         </Card>
+        <div className="ds-dark">
+          <Button variant="inverse">Inverse</Button>
+          <Button variant="inverse" disabled>Inverse</Button>
+          <span className="text-sm">On deep maroon or photos, use Inverse (white) as the main action. Focus shows a white ring.</span>
+        </div>
         <Card className="ds-row">
           <Button size="sm">Small</Button>
           <Button>Medium</Button>

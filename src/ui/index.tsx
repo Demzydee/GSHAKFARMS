@@ -6,7 +6,7 @@
 import { Children, cloneElement, isValidElement, useId, type ButtonHTMLAttributes, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
 import { Link, type LinkProps } from 'react-router-dom';
 
-type Variant = 'primary' | 'outline' | 'secondary' | 'accent' | 'ghost';
+type Variant = 'primary' | 'outline' | 'secondary' | 'ghost' | 'inverse' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
 const btnClass = (variant: Variant, size: Size, block?: boolean, extra?: string) =>

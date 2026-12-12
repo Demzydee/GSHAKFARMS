@@ -228,7 +228,7 @@ td.ad-row-actions > * + * { margin-left: var(--space-2); }
 .ad-savebar { position: fixed; z-index: var(--z-header); bottom: var(--space-4); left: calc(260px + var(--space-8)); right: var(--space-8); max-width: 1056px; margin: 0 auto;
   display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); background: var(--color-surface);
   border: var(--border); border-radius: var(--radius-pill); box-shadow: var(--shadow-md); }
-.ad-savebar.dirty { border-color: var(--color-accent-line); background: var(--color-accent-soft); }
+.ad-savebar.dirty { border-color: color-mix(in srgb, var(--color-warning) 35%, transparent); background: var(--color-warning-soft); }
 .ad-savebar-status { flex: 1; font-size: var(--fs-sm); color: var(--color-text-muted); }
 .ad-savebar-status .success { display: inline-flex; align-items: center; gap: var(--space-1); }
 

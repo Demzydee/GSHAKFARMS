@@ -34,15 +34,26 @@ The structure follows the reference storefront's design rules: a hairline border
 | `--color-primary` | `#9b1c1f` | Goldenshak red: primary buttons, links, active states |
 | `--color-primary-hover` | `#7e1518` | Hover and pressed states |
 | `--color-primary-soft` / `--color-primary-line` | `#fbeeee` / `#e9c4c5` | Selected states and red-tinted panels (fill and border) |
-| `--color-accent` | `#f07a5c` | Coral: promos, "New" pills, coupon, stars |
+| `--color-accent` | `#f07a5c` | Coral highlight: "New" pills, coupon, value-prop icons. Never a button colour |
 | `--color-accent-soft` / `--color-accent-line` | `#ffd9cf` / `#f0a08b` | Announcement bar, "Our farm" panel (fill and border) |
-| `--color-deep` | `#3d0c0e` | Footer, deal card |
-| `--color-success` / `--color-warning` / `--color-danger` | `#2f7a45` / `#d9822b` / `#c0392b` | Status |
+| `--color-deep` / `--color-on-deep` | `#3d0c0e` / `#fff` | Footer, deal card, CTA band, and the text and inverse buttons on them |
+| `--color-success` / `--color-success-soft` | `#2f7a45` / `#eaf4ed` | Paid, delivered, in season, switches turned on |
+| `--color-warning` / `--color-warning-soft` / `--color-warning-ink` | `#a85a12` / `#fdecdc` / `#7a3f0a` | Unpaid, out for delivery, off season |
+| `--color-danger` / `--color-danger-hover` / `--color-danger-soft` | `#c0392b` / `#a12f23` / `#fbecea` | Errors and destructive actions only |
+| `--color-star` | `#e0563c` | Rating stars (deeper coral, 3:1 on white) |
 | `--color-bg` / `--color-surface` / `--color-surface-muted` | `#fafafa` / `#fff` / `#f2f2f2` | Page, cards, image wells |
-| `--color-text` / `--color-text-muted` / `--color-text-subtle` | `#231a18` / `#6f6460` / `#9a8f8a` | Text levels |
+| `--color-text` / `--color-text-muted` / `--color-text-subtle` | `#231a18` / `#6f6460` / `#776d68` | Text levels |
 | `--color-text-on-tint` | `#4a3530` | Secondary text on coral panels and category tints |
 
 No yellow or gold, and no cream, beige, sand or tan tones: neutrals are clean greys and tinted surfaces use saturated, lively fills.
+
+**How the colours work together**
+
+- Red is the action colour. One red primary button per screen or panel; links are red too.
+- Deep maroon is for dark sections. On it, text and the main button are white (`btn-inverse`).
+- Coral is a highlight for small things (pills, coupon, stars, icons) and soft coral panels. It never fills a button, so it never competes with red.
+- Green, burnt orange and danger red only carry meaning (done, needs attention, went wrong) and always come with a word or icon, so colour is never the only signal.
+- Every text and background pair in use passes WCAG AA (4.5:1). The `/design-system` page lists them with their ratios.
 
 ### Borders
 
@@ -106,11 +117,15 @@ Font weights: 400, 500, 600, 700 and 800 (`--fw-*`).
 
 | Class | React | Use |
 | --- | --- | --- |
-| `.btn .btn-primary` | `<Button>` | The main action on a view |
-| `.btn .btn-outline` | `<Button variant="outline">` | A secondary brand action, such as Login or Apply coupon |
-| `.btn .btn-secondary` | `<Button variant="secondary">` | A neutral action |
-| `.btn .btn-accent` | `<Button variant="accent">` | Promos |
-| `.btn .btn-ghost` | `<Button variant="ghost">` | A low-emphasis action |
+| `.btn .btn-primary` | `<Button>` | The main action on a view: Add to cart, Place order, Save. One per screen or panel |
+| `.btn .btn-outline` | `<Button variant="outline">` | A second, still important action, such as Login or Apply coupon |
+| `.btn .btn-secondary` | `<Button variant="secondary">` | A neutral action in tools and forms |
+| `.btn .btn-ghost` | `<Button variant="ghost">` | A quiet action: Cancel, Continue shopping |
+| `.btn .btn-inverse` | `<Button variant="inverse">` | The main action on deep maroon or a photo |
+| `.btn .btn-danger` | `<Button variant="danger">` | Deleting or cancelling something, in a confirm step |
+| `.btn .btn-ghost .danger` | | A quiet destructive action, such as Delete in a page header |
+
+States: hover darkens (primary, danger) or tints (outline, ghost, secondary); pressing nudges the button down 1px; keyboard focus shows a red ring (white on dark surfaces); disabled fades to 50% and shows a not-allowed cursor.
 
 Sizes are `btn-sm`, the default and `btn-lg`. Use `<ButtonLink to="…">` for a button that navigates.
 

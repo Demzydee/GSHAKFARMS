@@ -20,16 +20,20 @@
   --color-accent-ink: #3d0c0e;       /* text on coral */
   --color-accent-soft: #ffd9cf;     /* soft coral: announcement bar, "Our farm" panel */
   --color-accent-line: #f0a08b;      /* border for accent-soft surfaces */
-  --color-deep: #3d0c0e;             /* deep maroon: footer, deal card */
+  --color-deep: #3d0c0e;             /* deep maroon: footer, deal card, CTA band */
+  --color-on-deep: #ffffff;          /* text and inverse buttons on deep maroon or photos */
 
   /* ---------- Colour: status ---------- */
   --color-success: #2f7a45;
   --color-success-soft: #eaf4ed;
-  --color-warning: #d9822b;
-  --color-danger: #c0392b;
+  --color-warning: #a85a12;          /* pending, unpaid, off season (burnt orange, AA with white) */
+  --color-warning-soft: #fdecdc;
+  --color-warning-ink: #7a3f0a;      /* warning text on warning-soft */
+  --color-danger: #c0392b;           /* errors and destructive actions only, never decoration */
+  --color-danger-hover: #a12f23;
   --color-danger-soft: #fbecea;
   --badge-in-season: #2f7a45;
-  --badge-off-season: #d9822b;
+  --badge-off-season: var(--color-warning);
   --badge-new: #b8452f;
   --badge-bestseller: #9b1c1f;
 
@@ -39,9 +43,9 @@
   --color-surface-muted: #f2f2f2;    /* image wells, tracks, filled inputs */
   --color-text: #231a18;
   --color-text-muted: #6f6460;
-  --color-text-subtle: #9a8f8a;
+  --color-text-subtle: #776d68;     /* AA (4.5:1) on page, surface and muted surface */
   --color-text-on-tint: #4a3530;     /* secondary text on coral panels and category tints (AA on every tint) */
-  --color-star: #f07a5c;
+  --color-star: #e0563c;            /* deeper coral so stars keep 3:1 on white */
   --color-overlay: rgb(20 8 8 / 0.45);
 
   /* ---------- Borders ---------- */
@@ -55,6 +59,7 @@
   --border-subtle: var(--border-width) solid var(--color-border-subtle);
   --border-strong: var(--border-width) solid var(--color-border-strong);
   --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
+  --focus-ring-on-dark: 0 0 0 3px rgb(255 255 255 / .6);
 
   /* ---------- Category tints (fill + matching border) ---------- */
   --tint-green: #dcf2d3;   --tint-green-border: #8fcd7c;

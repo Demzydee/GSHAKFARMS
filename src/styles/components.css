@@ -7,16 +7,27 @@
   height: var(--control-md); padding: 0 var(--space-5); border: var(--border-width) solid transparent; border-radius: var(--radius-pill);
   font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1; white-space: nowrap;
   transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast); }
+/* Hierarchy: one primary per view (red) > outline (red line) > secondary (neutral) > ghost (text only).
+   Inverse is the primary on dark maroon or photos. Danger is only for deleting or cancelling something.
+   Coral is an accent for highlights (pills, coupon, stars), never a button colour. */
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn-primary { background: var(--color-primary); color: var(--color-primary-contrast); border-color: var(--color-primary); }
 .btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
 .btn-outline { background: var(--color-surface); color: var(--color-primary); border-color: var(--color-primary); }
 .btn-outline:hover:not(:disabled) { background: var(--color-primary-soft); }
 .btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-strong); }
-.btn-secondary:hover:not(:disabled) { border-color: var(--color-text-muted); }
-.btn-accent { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--color-text-muted); background: var(--color-surface-muted); }
 .btn-ghost { background: none; border-color: transparent; color: var(--color-primary); padding: 0 var(--space-2); }
-.btn-ghost:hover { background: var(--color-primary-soft); }
+.btn-ghost:hover:not(:disabled) { background: var(--color-primary-soft); }
+.btn-inverse { background: var(--color-on-deep); color: var(--color-deep); border-color: var(--color-on-deep); }
+.btn-inverse:hover:not(:disabled) { background: var(--color-primary-soft); border-color: var(--color-primary-soft); }
+.btn-inverse:focus-visible { box-shadow: var(--focus-ring-on-dark); }
+.btn-danger { background: var(--color-danger); color: #fff; border-color: var(--color-danger); }
+.btn-danger:hover:not(:disabled) { background: var(--color-danger-hover); border-color: var(--color-danger-hover); }
+.btn-ghost.danger, .btn-danger-ghost { color: var(--color-danger); }
+.btn-ghost.danger:hover:not(:disabled), .btn-danger-ghost:hover:not(:disabled) { background: var(--color-danger-soft); }
 .btn-sm { height: var(--control-sm); padding: 0 var(--space-4); font-size: var(--fs-xs); }
 .btn-lg { height: var(--control-lg); padding: 0 var(--space-6); font-size: var(--fs-md); }
 .btn-block { width: 100%; }
@@ -195,7 +206,7 @@ s.was { color: var(--color-text-subtle); font-weight: var(--fw-regular); font-si
 /* ---------- Coupon (announcement) ---------- */
 .coupon { display: inline-flex; border: var(--border-width) solid var(--color-accent); border-radius: var(--radius-sm); overflow: hidden; }
 .coupon span { padding: 3px var(--space-3); font-weight: var(--fw-bold); background: var(--color-surface); }
-.coupon button { border: none; background: var(--color-accent); color: var(--color-accent-ink); font-weight: var(--fw-semibold);
+.coupon button { border: none; background: var(--color-accent); color: var(--color-accent-ink); font-weight: var(--fw-semibold); cursor: pointer;
   padding: 3px var(--space-3); display: inline-flex; gap: 6px; align-items: center; }
 .coupon-row { display: flex; gap: var(--space-2); }
 .coupon-row input { flex: 1; min-width: 0; }

@@ -19,7 +19,7 @@ const SLIDE_STYLES: Record<SlideStyle, { field: string; ink: string; ctaBg: stri
   'maroon-coral': { field: 'var(--color-deep)', ink: '#fff', ctaBg: 'var(--color-accent)', ctaInk: 'var(--color-deep)' },
   coral: { field: 'var(--color-hero-2)', ink: 'var(--color-deep)', ctaBg: 'var(--color-deep)', ctaInk: '#fff' },
   red: { field: 'var(--color-hero-1)', ink: '#fff', ctaBg: '#fff', ctaInk: 'var(--color-hero-1)' },
-  green: { field: 'var(--color-hero-3)', ink: '#fff', ctaBg: 'var(--color-accent)', ctaInk: 'var(--color-deep)' },
+  green: { field: 'var(--color-hero-3)', ink: '#fff', ctaBg: '#fff', ctaInk: 'var(--color-hero-3)' },
 };
 
 type Section<K extends HomeSection['kind']> = Extract<HomeSection, { kind: K }>;
@@ -185,7 +185,7 @@ function Banner({ s }: { s: Section<'banner'> }) {
           <h2>{s.title}</h2>
           {paras(s.body).map((t, k) => <p key={k}>{t}</p>)}
         </div>
-        {s.ctaLabel && <Link to={s.ctaLink || '/shop'} className={`btn btn-lg ${dark ? 'btn-accent' : 'btn-primary'}`}>{s.ctaLabel} <ArrowRight size={18} /></Link>}
+        {s.ctaLabel && <Link to={s.ctaLink || '/shop'} className={`btn btn-lg ${dark ? 'btn-inverse' : 'btn-primary'}`}>{s.ctaLabel} <ArrowRight size={18} /></Link>}
         {s.image && !dark && <img className="promo-photo" {...srcSet(s.image, [400, 800])} sizes="320px" alt="" loading="lazy" decoding="async" />}
       </div>
     </section>
@@ -303,7 +303,7 @@ function Newsletter({ s }: { s: Section<'newsletter'> }) {
           <div className="cta-done" role="status">
             <CircleCheck size={28} />
             <div><strong>You’re subscribed.</strong>{s.successText && <span>{s.successText}</span>}</div>
-            <Link to="/shop" className="btn btn-accent">Shop now <ArrowRight size={16} /></Link>
+            <Link to="/shop" className="btn btn-inverse">Shop now <ArrowRight size={16} /></Link>
           </div>
         ) : (
           <form className="cta-form" onSubmit={submit} noValidate>
@@ -312,7 +312,7 @@ function Newsletter({ s }: { s: Section<'newsletter'> }) {
               <Mail size={18} aria-hidden />
               <input id={`${id}-email`} type="email" inputMode="email" autoComplete="email" placeholder="Your email address" value={email}
                 onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} />
-              <button className="btn btn-accent" disabled={state === 'busy'}>{state === 'busy' ? 'Joining…' : 'Subscribe'}</button>
+              <button className="btn btn-primary" disabled={state === 'busy'}>{state === 'busy' ? 'Joining…' : 'Subscribe'}</button>
             </div>
             {error ? <p className="cta-error" id={`${id}-error`}>{error}</p> : <p className="cta-note">No spam. Unsubscribe any time. See our <Link to="/policies/privacy">privacy policy</Link>.</p>}
           </form>
