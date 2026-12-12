@@ -15,7 +15,7 @@ const images = (key: string, label: string, itemName = 'photo'): FieldDef => ({
 
 /* ---------- Catalogue ---------- */
 
-export const tintOptions = opts(['green', 'Green'], ['yellow', 'Yellow'], ['sand', 'Sand'], ['cream', 'Cream'], ['rose', 'Rose'],
+export const tintOptions = opts(['green', 'Green'], ['yellow', 'Yellow'], ['orange', 'Orange'], ['coral', 'Coral'], ['rose', 'Rose'],
   ['blue', 'Blue'], ['lilac', 'Lilac'], ['slate', 'Slate']);
 export const badgeOptions = opts(['In Season', 'In Season'], ['Off Season', 'Off Season'], ['New', 'New'], ['Bestseller', 'Bestseller']);
 

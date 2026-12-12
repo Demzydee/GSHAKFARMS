@@ -35,19 +35,22 @@ The structure follows the reference storefront's design rules: a hairline border
 | `--color-primary-hover` | `#7e1518` | Hover and pressed states |
 | `--color-primary-soft` / `--color-primary-line` | `#fbeeee` / `#e9c4c5` | Selected states and red-tinted panels (fill and border) |
 | `--color-accent` | `#d9a21b` | Harvest gold: promos, "New" pills, coupon |
-| `--color-accent-soft` / `--color-accent-line` | `#fdf5e1` / `#f0d995` | Announcement bar, "Our farm" panel (fill and border) |
+| `--color-accent-soft` / `--color-accent-line` | `#ffdf73` / `#ebb92b` | Announcement bar, "Our farm" panel (fill and border) |
 | `--color-deep` | `#3d0c0e` | Footer, deal card |
 | `--color-success` / `--color-warning` / `--color-danger` | `#2f7a45` / `#d9822b` / `#c0392b` | Status |
-| `--color-bg` / `--color-surface` / `--color-surface-muted` | `#fcfaf7` / `#fff` / `#f4f1ec` | Page, cards, image wells |
+| `--color-bg` / `--color-surface` / `--color-surface-muted` | `#fafafa` / `#fff` / `#f2f2f2` | Page, cards, image wells |
 | `--color-text` / `--color-text-muted` / `--color-text-subtle` | `#231a18` / `#6f6460` / `#9a8f8a` | Text levels |
+| `--color-text-on-tint` | `#4a3530` | Secondary text on gold panels and category tints |
+
+No cream, beige, sand or tan tones: neutrals are clean greys and tinted surfaces use saturated, lively fills.
 
 ### Borders
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--border-subtle` | 1px `#f0ebe4` | Image wells and list dividers inside cards |
-| `--border` | 1px `#e7e0d7` | Default for cards, panels, the header, drawers and product tiles |
-| `--border-strong` | 1px `#d4cbc0` | Inputs, selects, the search bar and outlined icon buttons |
+| `--border-subtle` | 1px `#eeeeee` | Image wells and list dividers inside cards |
+| `--border` | 1px `#e4e4e4` | Default for cards, panels, the header, drawers and product tiles |
+| `--border-strong` | 1px `#cfcfcf` | Inputs, selects, the search bar and outlined icon buttons |
 | `--border-width-thick` | 1.5px | Selected option cards and the add-to-cart button ring |
 | `--focus-ring` | 3px red at 22% | Focused inputs |
 

@@ -18,8 +18,8 @@
   --color-primary-line: #e9c4c5;     /* border for primary-soft surfaces */
   --color-accent: #d9a21b;           /* harvest gold: highlights, promo */
   --color-accent-ink: #3d0c0e;       /* text on gold */
-  --color-accent-soft: #fdf5e1;
-  --color-accent-line: #f0d995;      /* border for accent-soft surfaces */
+  --color-accent-soft: #ffdf73;     /* sunflower: announcement bar, "Our farm" panel */
+  --color-accent-line: #ebb92b;      /* border for accent-soft surfaces */
   --color-deep: #3d0c0e;             /* deep maroon: footer, deal card */
 
   /* ---------- Colour: status ---------- */
@@ -34,21 +34,22 @@
   --badge-bestseller: #9b1c1f;
 
   /* ---------- Colour: neutrals ---------- */
-  --color-bg: #fcfaf7;               /* page */
+  --color-bg: #fafafa;               /* page: clean neutral, no cream */
   --color-surface: #ffffff;          /* cards, panels, inputs */
-  --color-surface-muted: #f4f1ec;    /* image wells, tracks, filled inputs */
+  --color-surface-muted: #f2f2f2;    /* image wells, tracks, filled inputs */
   --color-text: #231a18;
   --color-text-muted: #6f6460;
   --color-text-subtle: #9a8f8a;
+  --color-text-on-tint: #4a3530;     /* secondary text on gold and category tints (AA on every tint) */
   --color-star: #e0a21b;
   --color-overlay: rgb(20 8 8 / 0.45);
 
   /* ---------- Borders ---------- */
   --border-width: 1px;
   --border-width-thick: 1.5px;       /* selected options, FAB ring */
-  --color-border-subtle: #f0ebe4;    /* image tiles, list dividers */
-  --color-border: #e7e0d7;           /* default: cards, panels, header */
-  --color-border-strong: #d4cbc0;    /* form controls, outlined icon buttons */
+  --color-border-subtle: #eeeeee;    /* image tiles, list dividers */
+  --color-border: #e4e4e4;           /* default: cards, panels, header */
+  --color-border-strong: #cfcfcf;    /* form controls, outlined icon buttons */
   --color-border-focus: var(--color-primary);
   --border: var(--border-width) solid var(--color-border);
   --border-subtle: var(--border-width) solid var(--color-border-subtle);
@@ -56,14 +57,14 @@
   --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
 
   /* ---------- Category tints (fill + matching border) ---------- */
-  --tint-green: #eef5ec;   --tint-green-border: #b9d3b1;
-  --tint-yellow: #fbf6e6;  --tint-yellow-border: #e6d59a;
-  --tint-sand: #f7f0e6;    --tint-sand-border: #dcc6a6;
-  --tint-cream: #fcf8f0;   --tint-cream-border: #e8dcc2;
-  --tint-rose: #faeeee;    --tint-rose-border: #e2b9b9;
-  --tint-blue: #ecf3f8;    --tint-blue-border: #b4cde0;
-  --tint-lilac: #f3eff8;   --tint-lilac-border: #cdbfe0;
-  --tint-slate: #eff1f3;   --tint-slate-border: #c3c9d0;
+  --tint-green: #dcf2d3;   --tint-green-border: #8fcd7c;
+  --tint-yellow: #ffeca0;  --tint-yellow-border: #ebc23c;
+  --tint-orange: #ffdcb5;  --tint-orange-border: #f2a35a;
+  --tint-coral: #ffd6cc;   --tint-coral-border: #ef8f78;
+  --tint-rose: #fbdada;    --tint-rose-border: #e39a9b;
+  --tint-blue: #d6eaf8;    --tint-blue-border: #8bbde0;
+  --tint-lilac: #e8def7;   --tint-lilac-border: #b39ddf;
+  --tint-slate: #e3e8ee;   --tint-slate-border: #a9b4c2;
 
   /* ---------- Typography ---------- */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

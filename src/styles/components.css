@@ -173,7 +173,7 @@
 .cat-card .cat-emoji { width: 72px; height: 72px; margin: 0 auto; display: grid; place-items: center; color: color-mix(in srgb, var(--tint-line) 35%, var(--color-text));
   background: var(--color-surface); border: var(--border-width) solid var(--tint-line); border-radius: 50%; }
 .cat-card h3 { font-size: 0.9375rem; font-weight: var(--fw-semibold); margin-top: var(--space-3); }
-.cat-card p { font-size: var(--fs-xs); color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cat-card p { font-size: var(--fs-xs); color: var(--color-text-on-tint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- Deal card + countdown ---------- */
 .deal-card { flex: 0 0 260px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: var(--space-5);
@@ -199,7 +199,7 @@
 .coupon-row input { flex: 1; min-width: 0; }
 
 /* ---------- Feedback ---------- */
-.skel { background: linear-gradient(90deg, var(--color-surface-muted) 25%, #ebe6df 50%, var(--color-surface-muted) 75%); background-size: 200% 100%;
+.skel { background: linear-gradient(90deg, var(--color-surface-muted) 25%, #e6e6e6 50%, var(--color-surface-muted) 75%); background-size: 200% 100%;
   animation: shimmer 1.3s infinite linear; border-radius: var(--radius-md); border-color: transparent !important; box-shadow: none !important; }
 .skel.line { height: 14px; margin-top: var(--space-2); }
 .skel.w-80 { width: 80%; } .skel.w-50 { width: 50%; }

@@ -122,6 +122,10 @@ export function seedIfEmpty() {
     if (!has('categories')) seedCategories.forEach((c, i) => saveCategory({ ...c, visible: true }, i));
     if (!has('products')) seedProducts.forEach((p) => saveProduct({ ...p, published: true }));
     if (!has('coupons')) defaultCoupons.forEach(saveCoupon);
+    // The sand and cream tints were retired from the design system: move existing categories to their replacements.
+    for (const [from, to] of [['sand', 'orange'], ['cream', 'coral']]) {
+      db.prepare("UPDATE categories SET data = json_set(data, '$.tint', ?) WHERE json_extract(data, '$.tint') = ?").run(to, from);
+    }
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');
