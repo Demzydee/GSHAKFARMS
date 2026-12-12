@@ -13,17 +13,6 @@
 .hero-cta { font-weight: var(--fw-bold); box-shadow: var(--shadow-sm); border: none; }
 .hero-cta:hover { transform: translateY(-1px); }
 .hero-cta:focus-visible { box-shadow: var(--focus-ring-on-dark); }
-.hero-art { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); width: 520px; height: 520px; }
-.hero-disc { position: absolute; inset: 40px; border-radius: 50%; background: rgb(255 255 255 / .14); border: var(--border-width) solid rgb(255 255 255 / .22); }
-.hero-art span { position: absolute; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%;
-  background: rgb(255 255 255 / .9); border: var(--border-width) solid rgb(255 255 255 / .6); color: var(--color-deep); box-shadow: var(--shadow-md); }
-.hero-art .a0 { width: 176px; height: 176px; }
-.hero-art .a0 { left: 172px; top: 172px; }
-.hero-art .a1 { left: 70px; top: 96px; }
-.hero-art .a2 { left: 340px; top: 110px; }
-.hero-art .a3 { left: 84px; top: 320px; }
-.hero-art .a4 { left: 330px; top: 330px; }
-.hero-art .a5 { left: 214px; top: 64px; width: 84px; height: 84px; }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-slide.photo::after { content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgb(30 6 7 / .78) 0%, rgb(30 6 7 / .55) 40%, rgb(30 6 7 / 0) 75%); }
@@ -185,7 +174,6 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
   .shop-layout { grid-template-columns: 1fr; }
   .shop-side { display: none; }
   .filter-btn { display: inline-flex; }
-  .hero-art { right: -140px; opacity: .9; }
 }
 @media (max-width: 900px) {
   .our-farm { grid-template-columns: 1fr; padding: var(--space-6); gap: var(--space-8); }
@@ -195,7 +183,6 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
   .hero { height: 300px; border-radius: var(--radius-lg); }
   .hero-slide { padding: 0 var(--space-6); }
   .hero-slide p { font-size: 0.9375rem; margin: var(--space-3) 0 var(--space-4); }
-  .hero-art { right: -230px; width: 420px; height: 420px; opacity: .35; }
   .hero-nav { display: none; }
   .hero-slide.photo::after { background: linear-gradient(180deg, rgb(30 6 7 / .35) 0%, rgb(30 6 7 / .8) 100%); }
   .section { margin-top: var(--space-10); }

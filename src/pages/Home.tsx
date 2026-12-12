@@ -78,12 +78,6 @@ function Hero() {
                     </Link>
                   )}
                 </div>
-                {!s.photo && s.icons.length > 0 && (
-                  <div className="hero-art" aria-hidden>
-                    <div className="hero-disc" />
-                    {s.icons.slice(0, 6).map((e, k) => <span key={k} className={`a${k}`}><CatalogIcon name={e} size={k === 0 ? 96 : 56} strokeWidth={1.5} /></span>)}
-                  </div>
-                )}
               </div>
             );
           })}
@@ -197,7 +191,11 @@ function DealCard() {
   return (
     <Link to={deal.link || '/shop'} className="deal-card">
       <span className="deal-tag">Deal of the week</span>
-      {deal.icons.length > 0 && <div className="deal-art" aria-hidden>{deal.icons.slice(0, 3).map((n) => <span key={n}><CatalogIcon name={n} size={22} /></span>)}</div>}
+      {(deal.photos ?? []).length > 0 && (
+        <div className="deal-art" aria-hidden>
+          {(deal.photos ?? []).slice(0, 3).map((p) => <span key={p.image}><img {...srcSet(p.image, [400, 800])} sizes="48px" alt="" loading="lazy" decoding="async" /></span>)}
+        </div>
+      )}
       <h3>{deal.title}</h3>
       {deal.subtitle && <p>{deal.subtitle}</p>}
       {deal.countdown && <Countdown to={endOfWeek()} />}

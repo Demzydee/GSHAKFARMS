@@ -195,6 +195,9 @@ s.was { color: var(--color-text-subtle); font-weight: var(--fw-regular); font-si
   padding: 3px var(--space-3); border-radius: var(--radius-pill); }
 .deal-art { display: flex; gap: var(--space-2); margin: var(--space-3) 0 var(--space-1); }
 .deal-art span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .12); border: var(--border-width) solid rgb(255 255 255 / .25); }
+.deal-art span { overflow: hidden; width: 48px; height: 48px; border: 2px solid rgb(255 255 255 / .85); }
+.deal-art span + span { margin-left: -14px; }
+.deal-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .deal-card h3 { font-size: var(--fs-xl); line-height: 1.2; }
 .deal-card p { opacity: .8; font-size: var(--fs-sm); }
 .countdown { display: flex; gap: 6px; margin-top: auto; padding-top: var(--space-3); }

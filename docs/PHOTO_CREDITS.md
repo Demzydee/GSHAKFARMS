@@ -47,3 +47,9 @@ All other product photos (`public/images/products/`) come from [Pexels](https://
 | catfish-pond-starter-kit | Mark Stebnicki | https://www.pexels.com/photo/7509417/ |
 | family-food-box | Cup of Couple | https://www.pexels.com/photo/7657072/ |
 | drip-irrigation-kit-small | Anil Sharma | https://www.pexels.com/photo/10606633/ |
+
+## Home-page banners
+
+`public/images/banners/` holds wide banner photos built from the product photos above by `scripts/make-banners.mjs`
+(farm inputs: pepper seedlings, young crops, fertilizer, laying hens, knapsack sprayer; bulk: rice, brown beans,
+cassava, yam, poultry feed). The same Pexels credits apply. Re-run the script after changing which photos it uses.

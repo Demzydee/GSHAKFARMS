@@ -144,6 +144,22 @@ export function seedIfEmpty() {
     }
     // Yellow and gold were retired too: move saved hero slides off the old gold styles.
     db.prepare(`UPDATE content SET data = replace(replace(data, '"style":"maroon-gold"', '"style":"maroon-coral"'), '"style":"gold"', '"style":"coral"') WHERE key = 'home'`).run();
+    // Icon artwork was retired from the home page: give photo-less hero slides and the deal card real photos.
+    const home = db.prepare("SELECT data FROM content WHERE key = 'home'").get() as { data: string } | undefined;
+    if (home) {
+      const h = JSON.parse(home.data);
+      let changed = false;
+      for (const slide of h.slides ?? []) {
+        if (!slide.photo) {
+          const def = defaultContent.home.slides.find((d) => d.title === slide.title);
+          Object.assign(slide, def ? { photo: def.photo, photoAlt: def.photoAlt, style: def.style } : { photo: 'farm/net-wide', photoAlt: 'Pepper plants under shade net on the Goldenshak farm' });
+          changed = true;
+        }
+        if ('icons' in slide) { delete slide.icons; changed = true; }
+      }
+      if (h.deal && !h.deal.photos?.length) { h.deal.photos = defaultContent.home.deal.photos; delete h.deal.icons; changed = true; }
+      if (changed) db.prepare("UPDATE content SET data = ? WHERE key = 'home'").run(JSON.stringify(h));
+    }
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');

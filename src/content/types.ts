@@ -47,7 +47,6 @@ export interface Slide {
   style: SlideStyle;
   photo: string;
   photoAlt: string;
-  icons: IconName[];
 }
 
 interface Block<K extends string> { id: string; kind: K; enabled: boolean }
@@ -66,7 +65,7 @@ export type HomeSection =
 
 export interface HomeContent {
   slides: Slide[];
-  deal: { title: string; subtitle: string; link: string; icons: IconName[]; countdown: boolean };
+  deal: { title: string; subtitle: string; link: string; photos: { image: string; alt: string }[]; countdown: boolean };
   sections: HomeSection[];
 }
 
