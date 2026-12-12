@@ -3,6 +3,15 @@
 export const useMock = import.meta.env.VITE_MOCK === 'true';
 export const API_URL = ((import.meta.env.VITE_API_URL as string | undefined) || '/api').replace(/\/$/, '');
 
+/** An error answer from the server, with its HTTP status (401 means the customer's session has ended). */
+export class HttpError extends Error {
+  readonly status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
 export async function http<T>(path: string, init?: RequestInit): Promise<T> {
   const token = localStorage.getItem('gshak.token');
   const res = await fetch(`${API_URL}${path}`, {
@@ -19,7 +28,7 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
     try {
       message = (JSON.parse(text) as { error?: string }).error ?? message;
     } catch { /* not JSON */ }
-    throw new Error(message);
+    throw new HttpError(message, res.status);
   }
   return res.json() as Promise<T>;
 }

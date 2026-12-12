@@ -258,3 +258,7 @@ td.ad-row-actions > * + * { margin-left: var(--space-2); }
 }
 td .icon-btn { display: inline-grid; vertical-align: middle; }
 td .icon-btn + .icon-btn { margin-left: var(--space-1); }
+.ad-forgot { justify-self: start; }
+.ad-forgot-form { border-top: var(--border-subtle); padding-top: var(--space-4); }
+.input.pay-paid { color: var(--color-success); font-weight: var(--fw-semibold); }
+.input.pay-failed { color: var(--color-danger); }

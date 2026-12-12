@@ -19,6 +19,10 @@ const Cart = lazy(() => import('./pages/Cart').then((m) => ({ default: m.Cart })
 const Checkout = lazy(() => import('./pages/Checkout').then((m) => ({ default: m.Checkout })));
 const OrderSuccess = lazy(() => import('./pages/OrderSuccess').then((m) => ({ default: m.OrderSuccess })));
 const AuthPage = lazy(() => import('./pages/Auth').then((m) => ({ default: m.AuthPage })));
+const ForgotPassword = lazy(() => import('./pages/Auth').then((m) => ({ default: m.ForgotPassword })));
+const ResetPassword = lazy(() => import('./pages/Auth').then((m) => ({ default: m.ResetPassword })));
+const Account = lazy(() => import('./pages/Account').then((m) => ({ default: m.Account })));
+const RequireCustomer = lazy(() => import('./pages/Account').then((m) => ({ default: m.RequireCustomer })));
 const About = lazy(() => import('./pages/Static').then((m) => ({ default: m.About })));
 const Contact = lazy(() => import('./pages/Static').then((m) => ({ default: m.Contact })));
 const FAQ = lazy(() => import('./pages/Static').then((m) => ({ default: m.FAQ })));
@@ -49,6 +53,9 @@ export default function App() {
                   <Route path="order/:id" element={<OrderSuccess />} />
                   <Route path="login" element={<AuthPage mode="login" />} />
                   <Route path="register" element={<AuthPage mode="register" />} />
+                  <Route path="forgot-password" element={<ForgotPassword />} />
+                  <Route path="reset-password" element={<ResetPassword />} />
+                  <Route path="account" element={<RequireCustomer><Account /></RequireCustomer>} />
                   <Route path="about" element={<About />} />
                   <Route path="contact" element={<Contact />} />
                   <Route path="faq" element={<FAQ />} />

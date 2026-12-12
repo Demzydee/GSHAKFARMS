@@ -1,6 +1,7 @@
 import { CatalogIcon } from '../ui/icons';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { toast } from 'sonner';
 import { ChevronDown, LayoutGrid, LogOut, MapPin, Search, ShoppingBasket, User } from 'lucide-react';
 import { useCategories, useContent } from '../api/queries';
 import { useCart } from '../context/CartContext';
@@ -79,8 +80,8 @@ export function Header() {
           </button>
           {user ? (
             <div className="user-chip">
-              <User size={18} /> <span>Hi, {user.name}</span>
-              <button className="btn-ghost btn" onClick={logout} aria-label="Log out"><LogOut size={16} /></button>
+              <Link to="/account" className="user-chip-link" title="Your account and orders"><User size={18} /> <span>Hi, {user.name.split(' ')[0]}</span></Link>
+              <button className="btn-ghost btn" onClick={() => logout().then(() => toast.success('You’re logged out'))} aria-label="Log out" title="Log out"><LogOut size={16} /></button>
             </div>
           ) : (
             <>

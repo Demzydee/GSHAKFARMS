@@ -11,7 +11,7 @@ const META: Record<ContentKey, { title: string; intro: string; preview: string }
   home: { title: 'Home page', intro: 'The hero slides, the deal card and every section on the home page. Reorder with the arrows, and hide a section with the eye.', preview: '/' },
   header: { title: 'Header & menu', intro: 'The search box and the links in the main menu. The Categories menu lists your categories automatically.', preview: '/' },
   footer: { title: 'Footer', intro: 'The dark band at the bottom of every page.', preview: '/' },
-  settings: { title: 'Store settings', intro: 'Announcement bar, contact details, delivery cities and delivery fees.', preview: '/' },
+  settings: { title: 'Store settings', intro: 'Announcement bar, contact details, delivery cities, delivery fees and payment methods.', preview: '/' },
   about: { title: 'About page', intro: 'Your farm story. Mix text sections and photo rows in any order.', preview: '/about' },
   faq: { title: 'FAQ', intro: 'Questions and answers on the FAQ page. The first few also appear on the home page.', preview: '/faq' },
   contact: { title: 'Contact page', intro: 'Headings and messages on the contact page. Phone, email and address are in Store settings.', preview: '/contact' },

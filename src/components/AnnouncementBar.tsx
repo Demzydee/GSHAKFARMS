@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { copyText } from '../utils/copy';
 import { useContent } from '../api/queries';
 
 export function AnnouncementBar() {
@@ -14,7 +15,7 @@ export function AnnouncementBar() {
         <p>{announcement.text}</p>
         {code && <div className="coupon">
           <span>{code}</span>
-          <button onClick={() => navigator.clipboard?.writeText(code).then(() => toast.success('Code copied', { description: 'Paste it at checkout.' }))}>
+          <button onClick={() => copyText(code).then((ok) => (ok ? toast.success('Code copied', { description: 'Paste it at checkout.' }) : toast(`Your code is ${code}`, { description: 'Enter it at checkout.' })))}>
             <Copy size={14} /> Copy
           </button>
         </div>}

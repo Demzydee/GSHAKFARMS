@@ -78,10 +78,26 @@ export type OrderStatus = 'pending' | 'confirmed' | 'out_for_delivery' | 'delive
 /** An order line as saved by the server, with the name, size and price at the time of ordering. */
 export interface OrderLine extends CartLine { name?: string; size?: string; price?: number }
 
+export type PaymentStatus = 'unpaid' | 'paid' | 'failed' | 'refunded';
+
+export interface OrderPayment {
+  status: PaymentStatus;
+  provider?: 'paystack' | 'manual';
+  /** Paystack transaction reference of the latest attempt. */
+  reference?: string;
+  paidAt?: string;
+  /** How the shopper paid on Paystack: card, bank, ussd, bank_transfer… */
+  channel?: string;
+  /** Who marked a transfer or pay-on-delivery order paid, for manual payments. */
+  markedBy?: string;
+}
+
 export interface Order {
   id: string;
   createdAt: string;
   status: OrderStatus;
+  /** Missing on orders placed before payments were added: treat those as unpaid. */
+  payment?: OrderPayment;
   subtotal?: number;
   discount?: number;
   deliveryFee?: number;

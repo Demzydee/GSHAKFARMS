@@ -100,8 +100,10 @@ function PriceInput({ label, value, productName, onCommit }: { label?: string; v
   const [prev, setPrev] = useState(value);
   if (prev !== value) { setPrev(value); setText(String(value)); }
   const commit = () => {
-    const n = Number(text.replace(/[^\d.]/g, ''));
-    if (!text.trim() || !Number.isFinite(n) || n < 0) { setText(String(value)); toast.error('Enter a price in naira, e.g. 4500'); return; }
+    const digits = text.replace(/[,\s₦]/g, '');
+    const n = Number(digits);
+    // Only plain numbers (commas and ₦ allowed): "abc" or "" must not turn into a ₦0 price.
+    if (!/^\d+(\.\d+)?$/.test(digits) || !(n >= 1)) { setText(String(value)); toast.error('Enter a price in naira, e.g. 4500'); return; }
     if (n !== value) onCommit(Math.round(n));
   };
   return (

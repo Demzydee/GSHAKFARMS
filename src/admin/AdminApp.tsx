@@ -47,6 +47,8 @@ export default function AdminApp() {
 
 function Gate() {
   const { data, isPending, error } = useSession();
+  const { pathname } = useLocation();
+  if (!useMock && pathname.replace(/\/$/, '') === '/admin/reset-password') return <ResetForm />;
   if (useMock) return <Centered><h1>Admin panel</h1><p className="muted">The site is running on sample data (VITE_MOCK=true), so there is no server to save changes to. Start it with <code>npm run dev</code> instead.</p></Centered>;
   if (isPending) return <div className="page-loading" role="status" aria-label="Loading" />;
   if (error) return <Centered><h1>Can’t reach the server</h1><p className="muted">{(error as Error).message}. Check that the server is running, then reload this page.</p></Centered>;
@@ -97,7 +99,86 @@ function AuthForm({ mode }: { mode: 'login' | 'setup' }) {
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn btn-primary btn-lg btn-block" disabled={busy}>{busy ? 'Please wait…' : mode === 'setup' ? 'Create owner account' : 'Sign in'}</button>
       </form>
-      {mode === 'login' && <p className="muted text-sm">Forgotten your password? Ask an owner to reset it under Staff.</p>}
+      {mode === 'login' && <ForgotLink />}
+    </Centered>
+  );
+}
+
+function ForgotLink() {
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState<'idle' | 'busy' | 'sent'>('idle');
+  const [error, setError] = useState('');
+  if (!open) return <button type="button" className="link text-sm ad-forgot" onClick={() => setOpen(true)}>Forgotten your password?</button>;
+  if (state === 'sent') return <p className="muted text-sm" role="status">If {email} has a staff account, a reset link is on its way. It works for one hour. No email? An owner can also reset your password under Staff.</p>;
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    setState('busy');
+    setError('');
+    try {
+      await api('/password/forgot', { method: 'POST', json: { email } });
+      setState('sent');
+    } catch (err) {
+      setError((err as Error).message);
+      setState('idle');
+    }
+  };
+  return (
+    <form onSubmit={send} className="stack ad-forgot-form">
+      <p className="muted text-sm">Enter your staff email and we’ll send you a link to choose a new password.</p>
+      <Field label="Staff email"><input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" /></Field>
+      {error && <p className="error" role="alert">{error}</p>}
+      <button className="btn btn-outline btn-block" disabled={state === 'busy'}>{state === 'busy' ? 'Sending…' : 'Email me a reset link'}</button>
+    </form>
+  );
+}
+
+function ResetForm() {
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  const token = new URLSearchParams(useLocation().search).get('token') ?? '';
+  const [valid, setValid] = useState<boolean | undefined>(token ? undefined : false);
+  const [form, setForm] = useState({ password: '', confirm: '' });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    if (!token) return;
+    api<{ valid: boolean }>(`/password/reset/${encodeURIComponent(token)}`).then((r) => setValid(r.valid), () => setValid(false));
+  }, [token]);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (form.password !== form.confirm) { setError('The two passwords don’t match.'); return; }
+    setBusy(true);
+    setError('');
+    try {
+      await api('/password/reset', { method: 'POST', json: { token, password: form.password } });
+      await qc.invalidateQueries({ queryKey: ['admin', 'session'] });
+      toast.success('Password changed. You’re signed in.');
+      navigate('/admin', { replace: true });
+    } catch (err) {
+      setError((err as Error).message);
+      setBusy(false);
+    }
+  };
+  if (valid === undefined) return <div className="page-loading" role="status" aria-label="Loading" />;
+  if (!valid) {
+    return (
+      <Centered>
+        <h1>This link has expired</h1>
+        <p className="muted">Reset links work once, for one hour. Ask for a new one from the sign-in page.</p>
+        <Link className="btn btn-primary btn-block" to="/admin">Go to sign in</Link>
+      </Centered>
+    );
+  }
+  return (
+    <Centered>
+      <h1>Choose a new password</h1>
+      <form onSubmit={submit} className="stack">
+        <Field label="New password" hint="At least 10 characters."><input required type="password" minLength={10} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="new-password" /></Field>
+        <Field label="New password again"><input required type="password" value={form.confirm} onChange={(e) => setForm({ ...form, confirm: e.target.value })} autoComplete="new-password" /></Field>
+        {error && <p className="error" role="alert">{error}</p>}
+        <button className="btn btn-primary btn-lg btn-block" disabled={busy}>{busy ? 'Saving…' : 'Save and sign in'}</button>
+      </form>
     </Centered>
   );
 }

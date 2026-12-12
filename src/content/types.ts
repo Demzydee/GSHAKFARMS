@@ -10,6 +10,18 @@ export interface Settings {
   contact: { phone: string; whatsapp: string; email: string; address: string; hours: string };
   cities: string[];
   delivery: { freeThreshold: number; windows: { label: string; time: string; fee: number }[] };
+  /** Which payment methods checkout offers, and the account shoppers pay into by bank transfer. */
+  payments: PaymentSettings;
+}
+
+export interface PaymentSettings {
+  /** Card, bank and USSD payments through Paystack. Only offered when the server has Paystack keys. */
+  card: boolean;
+  transfer: boolean;
+  payOnDelivery: boolean;
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
 }
 
 export interface HeaderContent {

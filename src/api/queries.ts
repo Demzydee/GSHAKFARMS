@@ -5,7 +5,8 @@ import { defaultContent } from '../content/defaults';
 import type { SiteContent } from '../content/types';
 import { getCategories, getProduct, getProducts, type ProductQuery } from './catalog';
 import { getContent } from './content';
-import { getOrder } from './orders';
+import { getOrder, getPaymentMethods } from './orders';
+import { myOrders } from './auth';
 
 export const useCategories = () => useQuery({ queryKey: ['categories'], queryFn: getCategories, staleTime: 60_000 });
 
@@ -27,3 +28,7 @@ export function useContent<K extends keyof SiteContent>(key: K): SiteContent[K] 
   const { data } = useSiteContent();
   return data?.[key] ?? defaultContent[key];
 }
+
+export const usePaymentMethods = () => useQuery({ queryKey: ['payment-methods'], queryFn: getPaymentMethods, staleTime: 60_000 });
+
+export const useMyOrders = (enabled: boolean) => useQuery({ queryKey: ['my-orders'], queryFn: myOrders, enabled });

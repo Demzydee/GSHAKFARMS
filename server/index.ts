@@ -1,6 +1,7 @@
 // Goldenshak Farms server: the API, uploaded photos and (in production) the built storefront, all from one process.
 //   npm run dev     -> API on :8787, Vite on :5173 proxies /api to it
 //   npm run build && npm start   -> everything on :8787 (set PORT to change)
+import { env, paystackEnabled } from './env.ts'; // first: loads .env before anything reads process.env
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { serve } from '@hono/node-server';
@@ -34,5 +35,10 @@ if (existsSync(join(dist, 'index.html'))) {
   app.get('*', (c) => c.html(indexHtml)); // client-side routes such as /shop and /admin
 }
 
-const port = Number(process.env.PORT ?? 8787);
-serve({ fetch: app.fetch, port }, () => console.log(`Goldenshak server on http://localhost:${port}`));
+const port = env.port;
+serve({ fetch: app.fetch, port }, () => {
+  console.log(`Goldenshak server on http://localhost:${port}`);
+  console.log(`  Card payments (Paystack): ${paystackEnabled() ? `on, ${env.paystack.secretKey!.startsWith('sk_live_') ? 'LIVE' : 'test'} mode` : 'off (no PAYSTACK_SECRET_KEY set)'}`);
+  console.log(`  Email: ${env.mail.host ? `via ${env.mail.host}` : 'off (SMTP_HOST not set): emails are printed here instead'}`);
+  if (env.production && !env.siteUrl) console.warn('  PUBLIC_SITE_URL is not set: reset links and Paystack returns will use the request address.');
+});

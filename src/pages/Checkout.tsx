@@ -3,19 +3,19 @@ import { Field } from '../ui';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBasket } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { useContent } from '../api/queries';
+import { useContent, usePaymentMethods } from '../api/queries';
 import { checkCoupon } from '../api/content';
 import { deliveryFee, windowId } from '../content/pricing';
 import { useAuth } from '../context/AuthContext';
-import { placeOrder } from '../api/orders';
+import { placeOrder, startPayment } from '../api/orders';
 import { money } from '../utils/format';
 import type { CheckoutPayload, DeliveryWindow } from '../types';
 import { FreeDelivery } from '../components/FreeDelivery';
 
 // Prices shown here are for display. The server recomputes fees and discounts when the order is placed.
 const PAYMENTS: { id: CheckoutPayload['paymentMethod']; label: string; hint: string }[] = [
-  { id: 'card', label: 'Card', hint: 'Pay online (gateway to be connected)' },
-  { id: 'transfer', label: 'Bank transfer', hint: 'Account details sent after ordering' },
+  { id: 'card', label: 'Pay online', hint: 'Card, bank account, transfer or USSD, secured by Paystack' },
+  { id: 'transfer', label: 'Bank transfer', hint: 'Our account details are shown after you order' },
   { id: 'pay_on_delivery', label: 'Pay on delivery', hint: 'Cash or POS at your door' },
 ];
 
@@ -38,7 +38,11 @@ export function Checkout() {
   });
   const [deliveryDate, setDeliveryDate] = useState(tomorrow());
   const [deliveryWindow, setWindow] = useState<DeliveryWindow>(() => WINDOWS[0]?.id ?? '');
-  const [paymentMethod, setPayment] = useState<CheckoutPayload['paymentMethod']>('card');
+  const methods = usePaymentMethods();
+  const offered = PAYMENTS.filter((p) => methods.data?.[p.id]);
+  const [chosenPayment, setPayment] = useState<CheckoutPayload['paymentMethod']>();
+  // Default to the first method on offer (card when Paystack is set up).
+  const paymentMethod = chosenPayment && offered.some((p) => p.id === chosenPayment) ? chosenPayment : offered[0]?.id;
   const [couponInput, setCouponInput] = useState('');
   const [coupon, setCoupon] = useState<{ code: string; description: string; discount: number }>();
   const [checking, setChecking] = useState(false);
@@ -86,6 +90,7 @@ export function Checkout() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!paymentMethod) { setError('Choose a payment method.'); return; }
     setSubmitting(true);
     setError('');
     try {
@@ -99,6 +104,14 @@ export function Checkout() {
         total,
       );
       clear();
+      if (paymentMethod === 'card') {
+        // Off to Paystack. If that can't start, the order page offers "Pay now" again.
+        try {
+          const { authorizationUrl } = await startPayment(order.id);
+          window.location.assign(authorizationUrl);
+          return;
+        } catch { /* fall through to the order page */ }
+      }
       navigate(`/order/${order.id}`);
     } catch (err) {
       setError((err as Error).message);
@@ -146,8 +159,11 @@ export function Checkout() {
           </div>
           <div className="card">
             <h2>Payment</h2>
+            {methods.isPending && <p className="muted">Loading payment options…</p>}
+            {methods.isError && <p className="error">Couldn’t load payment options. Please refresh the page.</p>}
+            {methods.data && !offered.length && <p className="error">Online ordering is paused right now. Please contact us to order.</p>}
             <div className="choice-grid">
-              {PAYMENTS.map((p) => (
+              {offered.map((p) => (
                 <label key={p.id} className={`choice ${paymentMethod === p.id ? 'on' : ''}`}>
                   <input type="radio" name="payment" checked={paymentMethod === p.id} onChange={() => setPayment(p.id)} />
                   <strong>{p.label}</strong>
@@ -178,10 +194,14 @@ export function Checkout() {
           <div className="sum-row"><span>Delivery</span><span>{freeDelivery ? <span className="success">Free</span> : money(fee)}</span></div>
           <div className="sum-row total"><span>Total</span><span>{money(total)}</span></div>
           {error && <p className="error">{error}</p>}
-          <button className="btn btn-primary btn-lg btn-block" disabled={submitting}>
-            {submitting ? 'Placing order…' : `Place order · ${money(total)}`}
+          <button className="btn btn-primary btn-lg btn-block" disabled={submitting || !paymentMethod}>
+            {submitting ? (paymentMethod === 'card' ? 'Opening Paystack…' : 'Placing order…') : paymentMethod === 'card' ? `Pay ${money(total)}` : `Place order · ${money(total)}`}
           </button>
-          <p className="note">No payment is taken on this page yet. We confirm every order by phone or email before delivery.</p>
+          <p className="note">
+            {paymentMethod === 'card'
+              ? 'You’ll pay on Paystack’s secure page, then come straight back here. We never see your card details.'
+              : 'We confirm every order by phone or email before delivery.'}
+          </p>
         </div>
       </form>
     </>
