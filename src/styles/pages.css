@@ -256,9 +256,17 @@ ol.how-steps { list-style: none; padding: 0; margin: 0; }
 .faq-list details.faq:last-child { border-bottom: none; }
 details.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
 details.faq summary::-webkit-details-marker { display: none; }
-details.faq summary::after { content: '+'; flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; border: var(--border-strong);
-  border-radius: 50%; color: var(--color-primary); font-weight: var(--fw-bold); transition: transform var(--dur-base); }
-details.faq[open] summary::after { transform: rotate(45deg); border-color: var(--color-primary); }
+/* Open/close indicator: a plus drawn from two bars, so it stays crisp and centred at any size.
+   Opening folds the vertical bar away, leaving a minus in the same circle. */
+details.faq summary::after { content: ''; flex-shrink: 0; width: 32px; height: 32px; border: var(--border-strong); border-radius: 50%;
+  background-color: var(--color-surface);
+  background-image: linear-gradient(var(--color-primary), var(--color-primary)), linear-gradient(var(--color-primary), var(--color-primary));
+  background-repeat: no-repeat; background-position: center;
+  background-size: 12px 2px, 2px 12px;
+  transition: background-size var(--dur-base) var(--ease-out), background-color var(--dur-fast), border-color var(--dur-fast); }
+details.faq summary:hover::after { border-color: var(--color-primary); }
+details.faq[open] summary::after { background-size: 12px 2px, 2px 0; background-color: var(--color-primary-soft); border-color: var(--color-primary-line); }
+details.faq summary:focus-visible { outline-offset: 4px; }
 
 .cta-band { position: relative; overflow: hidden; border-radius: var(--radius-xl); border: var(--border-width) solid var(--color-deep); background: var(--color-deep); color: #fff; }
 .cta-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; }
