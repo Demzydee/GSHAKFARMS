@@ -80,7 +80,18 @@
 .muted-row .af-thumb { opacity: .55; }
 .ad-prod { display: flex; align-items: center; gap: var(--space-3); background: none; border: none; padding: 0; text-align: left; color: inherit; }
 .ad-prod > span { display: grid; gap: 2px; justify-items: start; }
-.ad-prod:hover strong { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.ad-prod a:hover strong, .ad-prod-name:hover strong { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.ad-prod a, .ad-prod-name { display: grid; gap: 2px; justify-items: start; color: inherit; background: none; border: none; padding: 0; text-align: left; }
+.ad-photo-btn { position: relative; padding: 0; background: none; border: none; border-radius: var(--radius-md); cursor: pointer; flex-shrink: 0; }
+.ad-photo-btn:focus-visible { box-shadow: var(--focus-ring); }
+.ad-photo-cam { position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--color-primary); color: var(--color-primary-contrast); border: 2px solid var(--color-surface); opacity: .85; transition: opacity var(--dur-fast); }
+.ad-photo-btn:hover .ad-photo-cam { opacity: 1; }
+.ad-prices { display: grid; gap: var(--space-1); }
+.ad-price { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--fs-xs); white-space: nowrap; }
+.ad-price-box { display: inline-flex; align-items: center; gap: 2px; padding: 0 var(--space-2); height: var(--control-sm); border: var(--border-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text-muted); }
+.ad-price-box:focus-within { border-color: var(--color-border-focus); box-shadow: var(--focus-ring); }
+.ad-price-box input { width: 84px; border: none; outline: none; background: none; font: inherit; font-size: var(--fs-sm); color: var(--color-text); font-variant-numeric: tabular-nums; }
 .ad-row-actions { display: flex; gap: var(--space-2); justify-content: flex-end; align-items: center; }
 td.ad-row-actions { display: table-cell; text-align: right; }
 td.ad-row-actions > * + * { margin-left: var(--space-2); }

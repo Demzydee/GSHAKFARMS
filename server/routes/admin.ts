@@ -116,11 +116,14 @@ function cleanProduct(raw: unknown, id: string): StoredProduct {
   const clash = getProductBy('slug', slug);
   if (clash && clash.id !== id) throw new ValidationError('Web address', `“${slug}” is already used by ${clash.name}`);
   if (!listCategories(true).some((x) => x.id === v.categoryId)) throw new ValidationError('Category', 'does not exist');
-  const variants: Variant[] = v.variants.map((x) => ({ ...x, id: x.id || `${slug}-${rid(3)}` }));
+  const variants: Variant[] = v.variants.map(({ compareAt, ...x }) => ({
+    ...x, id: x.id || `${slug}-${rid(3)}`, ...(compareAt && compareAt > x.price ? { compareAt } : {}),
+  }));
+  const gallery = (v.gallery ?? []).filter((g) => g.image);
   const reviews: Review[] = v.reviews.map((r) => ({ ...r, id: r.id || `r-${rid(4)}`, rating: Math.round(r.rating) }));
   const rating = reviews.length ? Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10 : undefined;
   return {
-    ...v, id, slug, variants, reviews, rating,
+    ...v, id, slug, variants, reviews, rating, gallery: gallery.length ? gallery : undefined,
     icon: (v.icon || 'package') as StoredProduct['icon'],
     badge: (v.badge || undefined) as StoredProduct['badge'],
     image: v.image || undefined,

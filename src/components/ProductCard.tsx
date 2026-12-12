@@ -7,7 +7,7 @@ import { ChevronDown, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Product } from '../types';
 import { useCart, useQtyInCart } from '../context/CartContext';
-import { money, priceRange } from '../utils/format';
+import { money, priceRange, wasPrice } from '../utils/format';
 import { Placeholder } from './Placeholder';
 import { Stars } from './Stars';
 
@@ -35,7 +35,7 @@ function VariantMenu({ product, onPick }: { product: Product; onPick: (id: strin
           <Popover.Close asChild key={v.id}>
             <button onClick={() => onPick(v.id)}>
               <span>{v.label}</span>
-              <strong>{money(v.price)}</strong>
+              <strong>{wasPrice(v) && <s className="was">{wasPrice(v)}</s>} {money(v.price)}</strong>
             </button>
           </Popover.Close>
         ))}
@@ -88,7 +88,11 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </div>
       <h3 className="pc-name"><Link to={`/products/${product.slug}`}>{product.name}</Link></h3>
-      <div className="pc-price">{priceRange(product.variants.map((v) => v.price))}</div>
+      <div className="pc-price">
+        {priceRange(product.variants.map((v) => v.price))}
+        {single && wasPrice(product.variants[0]) && <s className="was">{wasPrice(product.variants[0])}</s>}
+        {!single && product.variants.some((v) => wasPrice(v)) && <span className="sale-tag">Sale</span>}
+      </div>
       {product.inStock && !single ? (
         <Popover.Root open={openOpts} onOpenChange={setOpenOpts}>
           <Popover.Trigger className="options-trigger">

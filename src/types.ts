@@ -21,6 +21,8 @@ export interface Variant {
   id: string;
   label: string; // e.g. "1 kg", "25 kg bag"
   price: number; // in Naira (kobo-free for now)
+  /** Optional "was" price shown crossed out when it is higher than price (a sale). */
+  compareAt?: number;
 }
 
 export interface Review {
@@ -40,6 +42,8 @@ export interface Product {
   icon: IconName;
   /** Optional photo: stem under public/images exported at 400w and 800w (see utils/img.ts). */
   image?: string;
+  /** Extra photos shown on the product page after the main photo. */
+  gallery?: { image: string; alt: string }[];
   badge?: Badge;
   rating?: number;
   reviews: Review[];

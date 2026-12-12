@@ -18,8 +18,8 @@ Locked out? On the server, run `npm run admin:create -- --email you@example.com`
 
 | Menu | What it changes |
 | --- | --- |
-| Products | Name, web address, category, photo, icon, badge, description, sizes and prices, home-page tags, in stock, shown or hidden, reviews |
-| Categories | Name, short description, photo, icon, card colour, order, shown or hidden |
+| Products | Name, web address, category, main photo and extra photos, icon, badge, description, sizes and prices, sale ("was") prices, home-page tags, in stock, shown or hidden, reviews. Prices and the main photo can also be changed straight from the product list. |
+| Categories | Name, short description, photo (also changeable straight from the list), icon, card colour, order, shown or hidden |
 | Coupons | Codes, % or ₦ off, minimum order, start and end dates, usage limits |
 | Orders | Every order placed on the site, with status (new, confirmed, out for delivery, delivered, cancelled) |
 | Messages | Contact-form messages and newsletter sign-ups (download as a spreadsheet) |

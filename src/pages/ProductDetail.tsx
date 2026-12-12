@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { CalendarClock, Check, SearchX, ShieldCheck, Star, Truck, Wallet } from 'lucide-react';
 import { useCategories, useProduct, useProducts } from '../api/queries';
 import { useCart, useQtyInCart } from '../context/CartContext';
-import { money, priceRange } from '../utils/format';
+import { money, priceRange, wasPrice } from '../utils/format';
 import { Placeholder } from '../components/Placeholder';
 import { Stepper } from '../components/Stepper';
 import { badgeClass, useAddToCart } from '../components/ProductCard';
@@ -18,12 +18,13 @@ export function ProductDetail() {
   const { data: categories = [] } = useCategories();
   const [variantId, setVariantId] = useState('');
   const [qty, setQty] = useState(1);
+  const [photo, setPhoto] = useState(0);
   const addToCart = useAddToCart();
   const { setDrawerOpen } = useCart();
 
   // Preselect the first size so the buy button is ready immediately.
   useEffect(() => {
-    if (product) { setVariantId(product.variants[0].id); setQty(1); }
+    if (product) { setVariantId(product.variants[0].id); setQty(1); setPhoto(0); }
   }, [product]);
 
   const variant = product?.variants.find((v) => v.id === variantId);
@@ -41,6 +42,8 @@ export function ProductDetail() {
   }
 
   const cat = categories.find((c) => c.id === product.categoryId);
+  const photos = [...(product.image ? [{ image: product.image, alt: product.name }] : []), ...(product.gallery ?? [])];
+  const shown = photos[photo] ?? photos[0];
   const dist = [5, 4, 3, 2, 1].map((s) => ({
     s,
     pct: product.reviews.length ? Math.round((product.reviews.filter((r) => r.rating === s).length / product.reviews.length) * 100) : 0,
@@ -54,8 +57,17 @@ export function ProductDetail() {
         <div>
           <div className="pd-media">
             {product.badge && <span className={`badge ${badgeClass(product.badge)}`}>{product.badge}</span>}
-            <Placeholder icon={product.icon} categoryId={product.categoryId} image={product.image} alt={product.name} sizes="(max-width: 1024px) 100vw, 640px" eager />
+            <Placeholder icon={product.icon} categoryId={product.categoryId} image={shown?.image} alt={shown?.alt || product.name} sizes="(max-width: 1024px) 100vw, 640px" eager />
           </div>
+          {photos.length > 1 && (
+            <div className="pd-thumbs" role="list" aria-label="Product photos">
+              {photos.map((ph, i) => (
+                <button key={ph.image + i} type="button" role="listitem" className={i === photo ? 'on' : ''} aria-label={`Show photo ${i + 1}`} aria-pressed={i === photo} onClick={() => setPhoto(i)}>
+                  <Placeholder icon={product.icon} categoryId={product.categoryId} image={ph.image} alt="" sizes="96px" />
+                </button>
+              ))}
+            </div>
+          )}
           {photoCredits[product.slug] && (
             <p className="photo-credit">Photo: <a href={photoCredits[product.slug].url} target="_blank" rel="noopener noreferrer">{photoCredits[product.slug].photographer} on Pexels</a></p>
           )}
@@ -66,7 +78,10 @@ export function ProductDetail() {
           {product.rating != null && (
             <a href="#reviews" className="pd-rating"><Star size={16} /> {product.rating.toFixed(1)} · {product.reviews.length} {product.reviews.length === 1 ? "review" : "reviews"}</a>
           )}
-          <div className="pd-price">{variant ? money(variant.price) : priceRange(product.variants.map((v) => v.price))}</div>
+          <div className="pd-price">
+            {variant ? money(variant.price) : priceRange(product.variants.map((v) => v.price))}
+            {variant && wasPrice(variant) && <s className="was">{wasPrice(variant)}</s>}
+          </div>
           {product.inStock ? (
             <>
               <fieldset className="sizes">
@@ -76,7 +91,7 @@ export function ProductDetail() {
                     <label key={v.id} className={`size ${variantId === v.id ? 'on' : ''}`}>
                       <input type="radio" name="size" checked={variantId === v.id} onChange={() => setVariantId(v.id)} />
                       <span>{v.label}</span>
-                      <strong>{money(v.price)}</strong>
+                      <strong>{wasPrice(v) && <s className="was">{wasPrice(v)}</s>} {money(v.price)}</strong>
                     </label>
                   ))}
                 </div>

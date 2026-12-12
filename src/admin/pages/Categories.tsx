@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Camera, Pencil, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { categorySchema } from '../../content/editors';
 import { emptyOf } from '../../content/schema';
 import { CatalogIcon } from '../../ui/icons';
 import { api, useAdminCategories, useAdminProducts, useSave, type AdminCategory } from '../api';
-import { Thumb } from '../form/ImagePicker';
+import { ImagePicker, Thumb } from '../form/ImagePicker';
 import { EditDialog } from './EditDialog';
 import { Loading, PageHead } from './common';
 
@@ -13,6 +13,7 @@ export function Categories() {
   const { data = [], isPending } = useAdminCategories();
   const { data: products = [] } = useAdminProducts();
   const [editing, setEditing] = useState<{ cat?: AdminCategory } | null>(null);
+  const [photoFor, setPhotoFor] = useState<AdminCategory | null>(null);
   const save = useSave((v: { id?: string; body: unknown }) =>
     api(v.id ? `/categories/${v.id}` : '/categories', { method: v.id ? 'PUT' : 'POST', json: v.body }), ['admin', 'categories']);
   const order = useSave((ids: string[]) => api('/categories/order', { method: 'POST', json: { ids } }), ['admin', 'categories']);
@@ -44,10 +45,15 @@ export function Categories() {
                     <button className="icon-btn sm" disabled={i === data.length - 1 || order.isPending} onClick={() => move(i, i + 1)} aria-label={`Move ${c.name} down`}><ArrowDown size={16} /></button>
                   </td>
                   <td>
-                    <button className="ad-prod" onClick={() => { save.reset(); setEditing({ cat: c }); }}>
-                      {c.image ? <Thumb image={c.image} size={48} /> : <span className="af-thumb empty" style={{ background: `var(--tint-${c.tint})` }}><CatalogIcon name={c.icon} size={20} /></span>}
-                      <span><strong>{c.name}</strong><span className="muted text-sm">{c.blurb}</span></span>
-                    </button>
+                    <div className="ad-prod">
+                      <button type="button" className="ad-photo-btn" onClick={() => setPhotoFor(c)} aria-label={`Change the photo of ${c.name}`} title="Change photo">
+                        {c.image ? <Thumb image={c.image} size={48} /> : <span className="af-thumb empty" style={{ background: `var(--tint-${c.tint})` }}><CatalogIcon name={c.icon} size={20} /></span>}
+                        <span className="ad-photo-cam" aria-hidden><Camera size={14} /></span>
+                      </button>
+                      <button type="button" className="ad-prod-name" onClick={() => { save.reset(); setEditing({ cat: c }); }}>
+                        <strong>{c.name}</strong><span className="muted text-sm">{c.blurb}</span>
+                      </button>
+                    </div>
                   </td>
                   <td>{products.filter((p) => p.categoryId === c.id).length}</td>
                   <td>{c.visible === false ? 'Hidden' : 'Shown'}</td>
@@ -61,6 +67,9 @@ export function Categories() {
           </table>
         </div>
       )}
+      <ImagePicker open={!!photoFor} onOpenChange={(o) => !o && setPhotoFor(null)} current={photoFor?.image}
+        onPick={(image) => photoFor && save.mutate({ id: photoFor.id, body: { ...photoFor, image } },
+          { onSuccess: () => toast.success(`${photoFor.name}: photo saved`), onError: (e) => toast.error(e.message) })} />
       {editing && (
         <EditDialog title={editing.cat ? `Edit ${editing.cat.name}` : 'New category'} schema={categorySchema}
           initial={(editing.cat as unknown as Record<string, unknown>) ?? { ...emptyOf(categorySchema), icon: 'package', tint: 'green', visible: true }} lock={editing.cat ? ['id'] : undefined}
