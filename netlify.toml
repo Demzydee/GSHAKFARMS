@@ -1,0 +1,13 @@
+# Netlify build settings for the Goldenshak Farms storefront.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Send every page URL to the React app so links like /shop or /product/... work on refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
