@@ -62,3 +62,13 @@ Tokens live in `src/theme/tokens.css`, styles are split into `src/styles/` (base
 The palette in `src/theme/tokens.css` is derived from the Goldenshak logo (red #9B1C1F, harvest gold #D9A21B). Logo files live in `public/brand/`. Product images are emoji placeholders
 (`components/Placeholder.tsx`); swap them for real photos by adding an `imageUrl` to `Product`.
 The site logo is the vector mark in `components/Logo.tsx`.
+
+## Hosting
+
+The storefront builds to a static site, so it can be hosted for free on Netlify (recommended; its free plan allows commercial sites).
+
+1. Sign in at https://app.netlify.com with GitHub and choose **Add new project → Import an existing project → GitHub**.
+2. Pick this repository. Netlify reads `netlify.toml`, so the build command (`npm run build`) and folder (`dist`) are filled in already.
+3. Click **Deploy**. Every push to `main` redeploys the site.
+
+`public/_redirects` makes the same setup work on Cloudflare Pages. Both files send every URL to the React app so deep links such as `/shop` work on refresh.
