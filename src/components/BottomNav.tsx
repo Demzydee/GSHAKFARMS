@@ -15,7 +15,7 @@ export function BottomNav() {
         <span className="bn-icon"><ShoppingBasket size={22} />{count > 0 && <span className="cart-count">{count}</span>}</span>
         Cart
       </button>
-      <NavLink to={user ? '/' : '/login'}><User size={22} />{user ? 'Account' : 'Log in'}</NavLink>
+      <NavLink to={user ? '/account' : '/login'}><User size={22} />{user ? 'Account' : 'Log in'}</NavLink>
     </nav>
   );
 }

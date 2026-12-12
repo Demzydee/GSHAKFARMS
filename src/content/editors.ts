@@ -31,7 +31,7 @@ export const productSchema: Schema = [
   { key: 'variants', label: 'Sizes and prices', type: 'list', itemName: 'size', titleKey: 'label', required: true, wide: true, fields: [
     { key: 'id', label: 'Code', type: 'text', max: 100, hidden: true },
     { key: 'label', label: 'Size name', type: 'text', required: true, placeholder: 'e.g. 1 kg, 25 kg bag' },
-    { key: 'price', label: 'Price (₦)', type: 'number', min: 0, max: 100_000_000, money: true, required: true },
+    { key: 'price', label: 'Price (₦)', type: 'number', min: 1, max: 100_000_000, money: true, required: true },
     { key: 'compareAt', label: 'Was price (₦)', type: 'number', min: 0, max: 100_000_000, money: true,
       hint: 'Optional. For a sale, put the old price here: it shows crossed out next to the price. Leave 0 for no sale.' },
   ] },
@@ -192,6 +192,14 @@ const settingsSchema: Schema = [
       { key: 'time', label: 'Times', type: 'text', placeholder: '7am – 10am' },
       { key: 'fee', label: 'Fee (₦)', type: 'number', min: 0, money: true },
     ] },
+  ] },
+  { key: 'payments', label: 'Payment methods', type: 'group', hint: 'What shoppers can choose at checkout.', fields: [
+    { key: 'card', label: 'Card, bank and USSD payments (Paystack)', type: 'boolean', hint: 'Needs the Paystack keys in the server settings. Paid orders are marked Paid automatically.' },
+    { key: 'transfer', label: 'Bank transfer', type: 'boolean', hint: 'Shoppers see the account below after ordering. Mark the order Paid once the money arrives.' },
+    { key: 'payOnDelivery', label: 'Pay on delivery', type: 'boolean' },
+    { key: 'bankName', label: 'Bank name (for transfers)', type: 'text', max: 80 },
+    { key: 'accountName', label: 'Account name', type: 'text', max: 120 },
+    { key: 'accountNumber', label: 'Account number', type: 'text', max: 20 },
   ] },
 ];
 

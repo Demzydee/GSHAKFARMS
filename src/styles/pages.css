@@ -324,3 +324,23 @@ details.faq[open] summary::after { transform: rotate(45deg); border-color: var(-
   .promo-inner { flex-direction: column; align-items: flex-start; padding: var(--space-8) var(--space-5); }
   .promo-photo { width: 100%; aspect-ratio: 16 / 9; }
 }
+
+/* Account, password reset and payment status */
+.auth-title { font-size: var(--fs-2xl); margin-bottom: var(--space-2); }
+.account-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+.account-head .page-title { margin-bottom: var(--space-1); }
+.account-grid { align-items: start; }
+.order-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.order-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) 0; border-top: var(--border-subtle); }
+.order-item > div:first-child { display: grid; gap: 2px; }
+.order-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.status-pill { display: inline-flex; align-items: center; padding: 2px var(--space-3); border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: var(--fw-semibold);
+  background: var(--color-surface-muted); color: var(--color-text-muted); white-space: nowrap; }
+.status-pill.p-paid, .status-pill.s-delivered, .status-pill.s-confirmed { background: var(--color-success-soft); color: var(--color-success); }
+.status-pill.p-failed, .status-pill.s-cancelled { background: var(--color-danger-soft); color: var(--color-danger); }
+.status-pill.p-unpaid, .status-pill.s-out_for_delivery { background: color-mix(in srgb, var(--color-accent-soft) 55%, #fff); color: var(--color-accent-ink); }
+.pay-now { display: inline-grid; gap: var(--space-2); justify-items: center; }
+.bank-box { width: 100%; text-align: left; background: var(--color-surface-muted); border-radius: var(--radius-md); padding: var(--space-4); display: grid; gap: var(--space-2); }
+.bank-box dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; }
+.bank-box dt { color: var(--color-text-muted); }
+.bank-box dd { margin: 0; font-weight: var(--fw-semibold); }

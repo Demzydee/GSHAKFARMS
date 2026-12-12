@@ -5,11 +5,14 @@ import { bodyLimit } from 'hono/body-limit';
 import { contentSchemas, categorySchema, couponSchema, productSchema } from '../../src/content/editors.ts';
 import { slugify, validate, ValidationError } from '../../src/content/schema.ts';
 import type { ContentKey, Coupon, Policy } from '../../src/content/types.ts';
-import type { OrderStatus, Review, Variant } from '../../src/types.ts';
+import type { OrderStatus, PaymentStatus, Review, Variant } from '../../src/types.ts';
 import {
-  checkPassword, clearFailures, clientIp, currentAdmin, endAdminSession, endAllSessionsFor, hashPassword, passwordProblem,
-  recordFailure, requireAdmin, requireOwner, startAdminSession, tooManyAttempts, type AdminEnv, type Role,
+  checkPassword, clearFailures, clientIp, consumeResetToken, createResetToken, currentAdmin, endAdminSession, endAllSessionsFor,
+  hashPassword, passwordProblem, recordFailure, requireAdmin, requireOwner, resetTokenValid, siteUrl, startAdminSession, tooManyAttempts,
+  type AdminEnv, type Role,
 } from '../auth.ts';
+import { sendMail } from '../mail.ts';
+import { loadOrder, saveOrder } from '../paystack.ts';
 import {
   contentMeta, db, getContent, getCoupon, getProductBy, listCategories, listCoupons, listProducts, logActivity, now,
   saveCategory, saveCoupon, saveProduct, setContent, type StoredCategory, type StoredProduct,
@@ -69,6 +72,38 @@ adminApi.post('/logout', (c) => {
   return c.json({ ok: true });
 });
 
+// Forgotten password: emails a one-hour reset link. Answers the same whether or not the email has an account.
+adminApi.post('/password/forgot', async (c) => {
+  const email = String((await body(c)).email ?? '').trim().toLowerCase();
+  const key = `af:${clientIp(c)}`;
+  if (tooManyAttempts(key)) return c.json(err('Too many requests. Try again in 15 minutes.'), 429);
+  recordFailure(key);
+  if (!EMAIL.test(email)) return c.json(err('Enter a valid email address.'), 400);
+  const row = db.prepare('SELECT id, name FROM admins WHERE email = ?').get(email) as { id: number; name: string } | undefined;
+  if (row) {
+    const link = `${siteUrl(c)}/admin/reset-password?token=${createResetToken('admin', row.id)}`;
+    void sendMail(email, 'Reset your Goldenshak admin password',
+      `Hello ${row.name},\n\nUse this link to choose a new password for the Goldenshak Farms admin panel. It works for one hour:\n${link}\n\nIf you didn't ask for this, you can ignore this email; your password has not changed.`);
+  }
+  return c.json({ ok: true });
+});
+
+adminApi.get('/password/reset/:token', (c) => c.json({ valid: resetTokenValid('admin', c.req.param('token')) }));
+
+adminApi.post('/password/reset', async (c) => {
+  const b = await body(c);
+  const problem = passwordProblem(b.password);
+  if (problem) return c.json(err(problem), 400);
+  const id = consumeResetToken('admin', String(b.token ?? ''));
+  if (!id) return c.json(err('That reset link has expired or was already used. Ask for a new one.'), 400);
+  db.prepare('UPDATE admins SET password_hash = ? WHERE id = ?').run(hashPassword(String(b.password)), id);
+  endAllSessionsFor(id);
+  startAdminSession(c, id);
+  const who = db.prepare('SELECT name FROM admins WHERE id = ?').get(id) as { name: string };
+  logActivity(who.name, 'reset their password', 'by email link');
+  return c.json({ ok: true });
+});
+
 /* ---------- Everything below needs a signed-in staff member ---------- */
 
 adminApi.use('*', requireAdmin);
@@ -95,6 +130,8 @@ adminApi.get('/overview', (c) => {
     categories: n('SELECT COUNT(*) n FROM categories'),
     orders: n('SELECT COUNT(*) n FROM orders'),
     pendingOrders: n("SELECT COUNT(*) n FROM orders WHERE status = 'pending'"),
+    paidOrders: n("SELECT COUNT(*) n FROM orders WHERE json_extract(data, '$.payment.status') = 'paid'"),
+    revenue: n("SELECT COALESCE(SUM(total), 0) n FROM orders WHERE json_extract(data, '$.payment.status') = 'paid'"),
     newMessages: n('SELECT COUNT(*) n FROM enquiries WHERE handled = 0'),
     subscribers: n('SELECT COUNT(*) n FROM subscribers'),
     activity: db.prepare('SELECT at, who, action, target FROM activity ORDER BY id DESC LIMIT 12').all(),
@@ -294,14 +331,28 @@ const STATUSES: OrderStatus[] = ['pending', 'confirmed', 'out_for_delivery', 'de
 adminApi.get('/orders', (c) => c.json(
   (db.prepare('SELECT data FROM orders ORDER BY created_at DESC LIMIT 500').all() as { data: string }[]).map((r) => JSON.parse(r.data)),
 ));
+const PAYMENT_STATUSES: PaymentStatus[] = ['unpaid', 'paid', 'failed', 'refunded'];
+// Change an order's delivery status and/or its payment status (e.g. mark a bank transfer as paid).
 adminApi.patch('/orders/:id', async (c) => {
-  const status = (await body(c)).status as OrderStatus;
-  if (!STATUSES.includes(status)) return c.json(err('Unknown status'), 400);
-  const row = db.prepare('SELECT data FROM orders WHERE id = ?').get(c.req.param('id')) as { data: string } | undefined;
-  if (!row) return c.json(err('Order not found'), 404);
-  const order = { ...JSON.parse(row.data), status };
-  db.prepare('UPDATE orders SET status = ?, data = ? WHERE id = ?').run(status, JSON.stringify(order), order.id);
-  logActivity(c.get('admin').name, `marked ${status.replace(/_/g, ' ')}`, `order ${order.id}`);
+  const b = await body(c);
+  const status = b.status as OrderStatus | undefined, paymentStatus = b.paymentStatus as PaymentStatus | undefined;
+  if (status !== undefined && !STATUSES.includes(status)) return c.json(err('Unknown status'), 400);
+  if (paymentStatus !== undefined && !PAYMENT_STATUSES.includes(paymentStatus)) return c.json(err('Unknown payment status'), 400);
+  const order = loadOrder(c.req.param('id'));
+  if (!order) return c.json(err('Order not found'), 404);
+  const me = c.get('admin').name;
+  if (status) {
+    order.status = status;
+    logActivity(me, `marked ${status.replace(/_/g, ' ')}`, `order ${order.id}`);
+  }
+  if (paymentStatus) {
+    const was = order.payment ?? { status: 'unpaid' };
+    order.payment = paymentStatus === 'paid' && was.status !== 'paid'
+      ? { ...was, status: 'paid', provider: was.provider ?? 'manual', paidAt: now(), markedBy: me }
+      : { ...was, status: paymentStatus };
+    logActivity(me, `marked ${paymentStatus}`, `order ${order.id}`);
+  }
+  saveOrder(order);
   return c.json(order);
 });
 

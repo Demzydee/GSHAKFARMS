@@ -13,6 +13,7 @@ export interface Enquiry { id: string; createdAt: string; handled: boolean; name
 export interface Activity { at: string; who: string; action: string; target: string }
 export interface Overview {
   products: number; hiddenProducts: number; outOfStock: number; categories: number; orders: number; pendingOrders: number;
+  paidOrders: number; revenue: number;
   newMessages: number; subscribers: number; activity: Activity[];
 }
 export interface Staff { id: number; email: string; name: string; role: Role; created_at: string }

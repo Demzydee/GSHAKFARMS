@@ -12,10 +12,83 @@ npm run dev        # storefront on http://localhost:5173, admin panel at /admin,
 npm run build      # production build in dist/
 npm start          # serves the built site, the API and uploaded photos together on :8787
 npm run dev:mock   # storefront only, on built-in sample data with no server (the admin panel is off)
+npm run paystack:mock  # fake Paystack for trying card payments locally (see Payments below)
 ```
 
 The first time you open http://localhost:5173/admin you create the owner account. See
 [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md) for what staff can edit and how to put the site online.
+
+## Settings and keys (.env)
+
+All secrets and server settings live in a `.env` file in the project folder, which git never commits.
+
+```bash
+cp .env.example .env   # then open .env and replace every placeholder
+```
+
+A fresh copy works on a laptop as it is: anything still set to a placeholder (`replace_me`, `your-domain`…) counts as
+"not set", so card payments are hidden, and emails are printed in the server log instead of being sent.
+On a hosting service, type the same names and values into its environment-variables page instead.
+
+| Setting | What it is | Where to get it |
+|---|---|---|
+| `PUBLIC_SITE_URL` | The shop's public address, e.g. `https://www.goldenshakfarms.com` (no slash at the end). Used in password-reset emails and as the page Paystack returns shoppers to. | Your domain |
+| `PAYSTACK_SECRET_KEY` | Paystack secret key: `sk_test_…` while testing, `sk_live_…` when you go live. Card payments switch on as soon as this is set. **Never share it or put it in front-end code.** | [Paystack dashboard](https://dashboard.paystack.com/#/settings/developers) → Settings → API Keys & Webhooks |
+| `PAYSTACK_PUBLIC_KEY` | Paystack public key (`pk_test_…` / `pk_live_…`). Not needed by the current checkout, kept with the secret key. | Same page |
+| `PAYSTACK_BASE_URL` | Local testing only: `http://localhost:8790` points the server at the fake Paystack (see below). Leave unset in production. | — |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Your email provider's SMTP details, for password-reset emails and order receipts. `SMTP_SECURE=true` for port 465, `false` for 587. | Your email provider (Zoho, Google Workspace, Brevo, Mailgun, SES…) |
+| `MAIL_FROM` | Sender shown on emails, e.g. `Goldenshak Farms <orders@goldenshakfarms.com>` | An address your provider lets you send from |
+| `PORT` | Port the server listens on (default 8787). Most hosts set it for you. | — |
+| `DATA_DIR` | Folder for the database and uploaded photos (default `server/data`). On a host, use a persistent disk and back it up. | — |
+| `COOKIE_SECURE` | `true` forces https-only sign-in cookies. They already are whenever the site is reached over https. | — |
+| `TRUST_PROXY` | `true` when running behind a proxy or load balancer (most hosts), so sign-in rate limits see real visitor addresses. | — |
+| `VITE_API_URL` | Leave empty. Only set if the API is on a different address from the shop. Read at build time. | — |
+| `VITE_MOCK` | `true` builds a static preview on sample data with no server (no admin, no payments). | — |
+| `ADMIN_PASSWORD` | Optional, for `npm run admin:create` only. | — |
+
+When the server starts it prints whether card payments and email are on, so you can check your settings took effect.
+
+## Payments (Paystack)
+
+Checkout offers up to three ways to pay; choose which in **Admin → Store settings → Payment methods**, where you also
+enter the bank account shown to shoppers who pick bank transfer.
+
+- **Pay online (Paystack)**: card, bank account, transfer or USSD. The shopper places the order, goes to Paystack's
+  secure page, and comes back to `/order/<id>`. The server then asks Paystack for the result and marks the order
+  **Paid** (and Confirmed) only if Paystack reports success for exactly the order's amount in naira. If the shopper
+  closes the tab before coming back, the webhook does the same thing. A declined or cancelled payment leaves the order
+  saved with a **Pay now** button, on the order page and in the shopper's account.
+- **Bank transfer** and **Pay on delivery**: the order is placed unpaid; staff mark it Paid in Admin → Orders.
+
+Prices, delivery fees and discounts are always recomputed on the server; the amount sent to Paystack comes from the
+server, never the browser.
+
+**Going live with Paystack**
+
+1. Put your test keys in `.env` (`PAYSTACK_SECRET_KEY=sk_test_…`), restart, and place a test order with Paystack's
+   [test cards](https://paystack.com/docs/payments/test-payments/) (e.g. 4084 0840 8408 4081, any future date, CVV 408, PIN 0000, OTP 123456).
+2. In the Paystack dashboard, Settings → API Keys & Webhooks, set **Webhook URL** to
+   `https://<your-domain>/api/payments/paystack/webhook`. (Paystack can't reach `localhost`; the return page covers local testing.)
+3. When your Paystack business is activated, swap in the live keys (`sk_live_…`, `pk_live_…`), set the Live Webhook URL, and restart.
+
+**Trying payments with no keys and no internet**: `scripts/paystack-mock.mjs` is a small fake Paystack for local testing.
+
+```bash
+# in .env:  PAYSTACK_SECRET_KEY=sk_test_local_mock   PAYSTACK_BASE_URL=http://localhost:8790
+npm run paystack:mock   # terminal 1: fake Paystack with Pay / Decline / Cancel buttons, sends signed webhooks
+npm run dev             # terminal 2
+```
+
+## Accounts and sign-in
+
+- **Staff (admin panel, /admin)**: the first visit creates the owner. Sessions are httpOnly cookies that last 12 hours.
+  Owners add staff under Staff. A forgotten password can be reset by email from the sign-in page (link valid one hour),
+  by an owner under Staff, or from the command line with `npm run admin:create -- --email you@example.com`.
+  Sign-in is limited to 8 failed attempts per 15 minutes.
+- **Shoppers**: register, log in and log out from the header. `/account` shows their orders (with Pay now for unpaid
+  card orders), lets them change their name and password, and needs them to be logged in. "Forgot your password?"
+  emails a one-hour reset link. Changing or resetting a password signs out every other device.
+  Guests can still check out without an account.
 
 ## Project layout
 
@@ -23,8 +96,11 @@ The first time you open http://localhost:5173/admin you create the owner account
 server/                Node server: Hono + SQLite (built into Node) + sharp for photo resizing
   index.ts             Starts the API, serves /api/media photos, and serves dist/ in production
   db.ts                Database tables, first-run seeding from src/data and src/content/defaults.ts
-  auth.ts              Password hashing (scrypt), staff sessions (httpOnly cookie), customer tokens
-  routes/public.ts     Storefront API: content, catalogue, coupons, orders, accounts, forms
+  env.ts               Reads .env and every server setting (see "Settings and keys" above)
+  auth.ts              Password hashing (scrypt), staff sessions (httpOnly cookie), customer tokens, reset links
+  paystack.ts          Paystack: start a payment, verify it, apply it to the order, check webhook signatures
+  mail.ts              Sends email over SMTP, or prints it in the log when SMTP isn't set up
+  routes/public.ts     Storefront API: content, catalogue, coupons, orders, payments, webhook, accounts, forms
   routes/admin.ts      Admin API: products, categories, coupons, site content, photos, orders, staff
   create-admin.ts      npm run admin:create -- --email … : create an account or reset a password
   data/                Database and uploaded photos (not in git: back this folder up)
@@ -79,6 +155,10 @@ The palette in `src/theme/tokens.css` is derived from the Goldenshak logo (red #
 The site logo is the vector mark in `components/Logo.tsx`.
 
 ## Hosting
+
+**Note:** accounts, orders, payments and the admin panel need the Node server (`npm start`) running on a host with a
+persistent disk. A static host such as Netlify can only serve the `VITE_MOCK=true` preview: no logins, no saved orders,
+no payments. The steps below are for that preview.
 
 The storefront builds to a static site, so it can be hosted for free on Netlify (recommended; its free plan allows commercial sites).
 

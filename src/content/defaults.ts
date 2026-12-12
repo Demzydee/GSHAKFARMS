@@ -16,6 +16,7 @@ export const defaultContent: SiteContent = {
         { label: 'Evening', time: '4pm – 7pm', fee: 2500 },
       ],
     },
+    payments: { card: true, transfer: true, payOnDelivery: true, bankName: '', accountName: '', accountNumber: '' },
   },
 
   header: {

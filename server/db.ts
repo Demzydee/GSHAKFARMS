@@ -36,7 +36,17 @@ CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, created_at TEXT NOT NULL
 CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, handled INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY COLLATE NOCASE, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY, at TEXT NOT NULL, who TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash TEXT PRIMARY KEY, kind TEXT NOT NULL, user_id INTEGER NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS payments (
+  reference TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE, provider TEXT NOT NULL,
+  amount INTEGER NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, raw TEXT);
 `);
+// Columns added after the first release: add them to databases created before then.
+const hasColumn = (table: string, col: string) =>
+  (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === col);
+if (!hasColumn('orders', 'customer_id')) db.exec('ALTER TABLE orders ADD COLUMN customer_id INTEGER');
+db.exec('CREATE INDEX IF NOT EXISTS orders_customer ON orders(customer_id)');
 
 export const now = () => new Date().toISOString();
 const parse = <T>(row: unknown) => JSON.parse((row as { data: string }).data) as T;
@@ -45,12 +55,18 @@ const parse = <T>(row: unknown) => JSON.parse((row as { data: string }).data) as
 
 export function getContent<K extends ContentKey>(key: K): SiteContent[K] {
   const row = db.prepare('SELECT data FROM content WHERE key = ?').get(key);
-  return row ? parse<SiteContent[K]>(row) : defaultContent[key];
+  return row ? withDefaults(key, parse<SiteContent[K]>(row)) : defaultContent[key];
+}
+// Content saved before a new setting existed (e.g. settings.payments) gets that setting's default.
+function withDefaults<K extends ContentKey>(key: K, stored: SiteContent[K]): SiteContent[K] {
+  const def = defaultContent[key];
+  if (!def || typeof def !== 'object' || Array.isArray(def)) return stored;
+  return { ...def, ...stored };
 }
 export function getAllContent(): SiteContent {
   const out = { ...defaultContent };
   for (const row of db.prepare('SELECT key, data FROM content').all() as { key: ContentKey; data: string }[]) {
-    (out as Record<string, unknown>)[row.key] = JSON.parse(row.data);
+    (out as Record<string, unknown>)[row.key] = withDefaults(row.key, JSON.parse(row.data));
   }
   return out;
 }

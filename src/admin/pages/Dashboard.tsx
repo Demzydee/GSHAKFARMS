@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FileText, Home, Images, Inbox, Package, ReceiptText, Settings, Tag } from 'lucide-react';
 import { useOverview } from '../api';
+import { money } from '../../utils/format';
 import { Loading, PageHead, when } from './common';
 
 const SHORTCUTS = [
@@ -17,7 +18,7 @@ export function Dashboard() {
   if (isPending || !data) return <Loading />;
   const stats = [
     { label: 'Products', value: data.products, note: `${data.outOfStock} out of stock · ${data.hiddenProducts} hidden`, to: '/admin/products' },
-    { label: 'Orders waiting', value: data.pendingOrders, note: `${data.orders} orders in total`, to: '/admin/orders', icon: ReceiptText },
+    { label: 'Orders waiting', value: data.pendingOrders, note: `${data.orders} orders in total · ${data.paidOrders} paid (${money(data.revenue)})`, to: '/admin/orders', icon: ReceiptText },
     { label: 'New messages', value: data.newMessages, note: `${data.subscribers} newsletter subscribers`, to: '/admin/messages', icon: Inbox },
     { label: 'Categories', value: data.categories, note: 'Shown in the menu and shop', to: '/admin/categories' },
   ];

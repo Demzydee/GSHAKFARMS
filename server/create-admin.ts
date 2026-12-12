@@ -1,6 +1,7 @@
 // Creates a staff account or resets its password from the command line, e.g. if everyone is locked out.
 //   npm run admin:create -- --email you@example.com --name "Your Name" [--role owner|editor]
 // The password is read from the ADMIN_PASSWORD environment variable, or a strong one is generated and printed.
+import './env.ts';
 import { randomBytes } from 'node:crypto';
 import { parseArgs } from 'node:util';
 import { hashPassword, passwordProblem } from './auth.ts';
