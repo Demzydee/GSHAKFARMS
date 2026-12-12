@@ -37,8 +37,8 @@
 
 /* ---------- Home: feature blocks ---------- */
 .value-props { display: grid; grid-template-columns: repeat(4, 1fr); padding: var(--space-6) var(--space-2);
-  background: var(--tint-yellow); border: var(--border-width) solid var(--tint-yellow-border); border-radius: var(--radius-xl); }
-.vp { display: flex; gap: var(--space-3); padding: 0 var(--space-4); border-right: var(--border-width) solid var(--tint-yellow-border); }
+  background: var(--tint-teal); border: var(--border-width) solid var(--tint-teal-border); border-radius: var(--radius-xl); }
+.vp { display: flex; gap: var(--space-3); padding: 0 var(--space-4); border-right: var(--border-width) solid var(--tint-teal-border); }
 .vp:last-child { border-right: none; }
 .vp-icon { flex-shrink: 0; width: var(--control-md); height: var(--control-md); display: grid; place-items: center; border-radius: var(--radius-md);
   background: var(--color-accent); color: var(--color-accent-ink); }

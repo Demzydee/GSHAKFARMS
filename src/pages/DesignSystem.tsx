@@ -10,7 +10,7 @@ import { products } from '../data/catalog';
 
 const colors: [string, string][] = [
   ['--color-primary', 'Primary (Goldenshak red)'], ['--color-primary-hover', 'Primary hover'], ['--color-primary-soft', 'Primary soft'],
-  ['--color-accent', 'Accent (harvest gold)'], ['--color-accent-soft', 'Accent soft'], ['--color-deep', 'Deep maroon'],
+  ['--color-accent', 'Accent (coral)'], ['--color-accent-soft', 'Accent soft'], ['--color-deep', 'Deep maroon'],
   ['--color-success', 'Success'], ['--color-warning', 'Warning'], ['--color-danger', 'Danger'],
   ['--color-bg', 'Page background'], ['--color-surface', 'Surface'], ['--color-surface-muted', 'Surface muted'],
   ['--color-text', 'Text'], ['--color-text-muted', 'Text muted'], ['--color-text-subtle', 'Text subtle'],
@@ -18,7 +18,7 @@ const colors: [string, string][] = [
 const borders: [string, string][] = [
   ['--color-border-subtle', 'Subtle: image wells, list dividers'], ['--color-border', 'Default: cards, panels, header'],
   ['--color-border-strong', 'Strong: inputs, outlined icon buttons'], ['--color-primary-line', 'Primary line: red tinted panels'],
-  ['--color-accent-line', 'Accent line: gold tinted panels'],
+  ['--color-accent-line', 'Accent line: coral tinted panels'],
 ];
 const type: [string, string, string][] = [
   ['--fs-display', 'Display', 'Hero headline'], ['--fs-h1', 'H1', 'Page titles'], ['--fs-3xl', '3XL 30', 'Feature headings'],

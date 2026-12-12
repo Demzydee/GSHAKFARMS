@@ -5,14 +5,14 @@ import type { IconName } from '../ui/icons';
 
 export const categories: Category[] = [
   { id: 'vegetables', name: 'Vegetables', blurb: 'ugwu, waterleaf, okra, carrots…', icon: 'greens', tint: 'green' },
-  { id: 'fruits', name: 'Fruits', blurb: 'pineapple, pawpaw, oranges…', icon: 'citrus', tint: 'yellow' },
+  { id: 'fruits', name: 'Fruits', blurb: 'pineapple, pawpaw, oranges…', icon: 'citrus', tint: 'teal' },
   { id: 'grains-tubers', name: 'Grains & Tubers', blurb: 'rice, maize, yam, cassava…', icon: 'wheat', tint: 'orange' },
   { id: 'poultry-eggs', name: 'Poultry & Eggs', blurb: 'crates of eggs, broilers…', icon: 'egg', tint: 'coral' },
   { id: 'meat-livestock', name: 'Meat & Livestock', blurb: 'goat, beef, live animals…', icon: 'beef', tint: 'rose' },
   { id: 'fish', name: 'Fish & Aquaculture', blurb: 'catfish, tilapia, fingerlings…', icon: 'fish', tint: 'blue' },
   { id: 'seeds', name: 'Seeds & Seedlings', blurb: 'maize seed, pepper seedlings…', icon: 'sprout', tint: 'green' },
   { id: 'fertilizers', name: 'Fertilizers & Agrochem', blurb: 'NPK, urea, organic manure…', icon: 'flask', tint: 'lilac' },
-  { id: 'feeds', name: 'Animal Feed', blurb: 'layer mash, fish feed…', icon: 'package-open', tint: 'yellow' },
+  { id: 'feeds', name: 'Animal Feed', blurb: 'layer mash, fish feed…', icon: 'package-open', tint: 'teal' },
   { id: 'tools', name: 'Farm Tools & Equipment', blurb: 'cutlasses, sprayers, hoes…', icon: 'shovel', tint: 'slate' },
   { id: 'kits', name: 'Starter Kits', blurb: 'poultry, garden, fish pond…', icon: 'basket', tint: 'orange' },
 ];

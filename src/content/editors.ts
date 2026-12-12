@@ -15,7 +15,7 @@ const images = (key: string, label: string, itemName = 'photo'): FieldDef => ({
 
 /* ---------- Catalogue ---------- */
 
-export const tintOptions = opts(['green', 'Green'], ['yellow', 'Yellow'], ['orange', 'Orange'], ['coral', 'Coral'], ['rose', 'Rose'],
+export const tintOptions = opts(['green', 'Green'], ['teal', 'Teal'], ['orange', 'Orange'], ['coral', 'Coral'], ['rose', 'Rose'],
   ['blue', 'Blue'], ['lilac', 'Lilac'], ['slate', 'Slate']);
 export const badgeOptions = opts(['In Season', 'In Season'], ['Off Season', 'Off Season'], ['New', 'New'], ['Bestseller', 'Bestseller']);
 
@@ -72,7 +72,7 @@ export const couponSchema: Schema = [
 
 /* ---------- Site content ---------- */
 
-const slideStyles = opts(['maroon', 'Deep maroon, white button'], ['maroon-gold', 'Deep maroon, gold button'], ['gold', 'Harvest gold'],
+const slideStyles = opts(['maroon', 'Deep maroon, white button'], ['maroon-coral', 'Deep maroon, coral button'], ['coral', 'Coral'],
   ['red', 'Goldenshak red'], ['green', 'Farm green']);
 
 const homeSchema: Schema = [
@@ -127,7 +127,7 @@ const homeSchema: Schema = [
         { key: 'title', label: 'Heading', type: 'text', required: true },
         { key: 'body', label: 'Text', type: 'textarea', rows: 2 },
         { key: 'image', label: 'Photo', type: 'image' },
-        { key: 'tone', label: 'Style', type: 'select', options: opts(['dark', 'Dark, with the photo behind'], ['light', 'Light gold panel']) },
+        { key: 'tone', label: 'Style', type: 'select', options: opts(['dark', 'Dark, with the photo behind'], ['light', 'Light coral panel']) },
         { key: 'ctaLabel', label: 'Button text', type: 'text' },
         link('ctaLink', 'Button link', LINK_HINT),
       ] },
@@ -172,7 +172,7 @@ const homeSchema: Schema = [
 
 const settingsSchema: Schema = [
   { key: 'storeName', label: 'Store name', type: 'text', required: true },
-  { key: 'announcement', label: 'Announcement bar', type: 'group', hint: 'The thin gold bar at the very top of every page.', fields: [
+  { key: 'announcement', label: 'Announcement bar', type: 'group', hint: 'The thin coral bar at the very top of every page.', fields: [
     { key: 'enabled', label: 'Show the announcement bar', type: 'boolean' },
     { key: 'text', label: 'Message', type: 'text', max: 160 },
     { key: 'code', label: 'Coupon code to show (optional)', type: 'text', max: 40, hint: 'Create the code under Coupons so it works at checkout.' },

@@ -139,9 +139,11 @@ export function seedIfEmpty() {
     if (!has('products')) seedProducts.forEach((p) => saveProduct({ ...p, published: true }));
     if (!has('coupons')) defaultCoupons.forEach(saveCoupon);
     // The sand and cream tints were retired from the design system: move existing categories to their replacements.
-    for (const [from, to] of [['sand', 'orange'], ['cream', 'coral']]) {
+    for (const [from, to] of [['sand', 'orange'], ['cream', 'coral'], ['yellow', 'teal']]) {
       db.prepare("UPDATE categories SET data = json_set(data, '$.tint', ?) WHERE json_extract(data, '$.tint') = ?").run(to, from);
     }
+    // Yellow and gold were retired too: move saved hero slides off the old gold styles.
+    db.prepare(`UPDATE content SET data = replace(replace(data, '"style":"maroon-gold"', '"style":"maroon-coral"'), '"style":"gold"', '"style":"coral"') WHERE key = 'home'`).run();
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');

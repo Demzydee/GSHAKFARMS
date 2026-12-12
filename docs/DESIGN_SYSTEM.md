@@ -34,15 +34,15 @@ The structure follows the reference storefront's design rules: a hairline border
 | `--color-primary` | `#9b1c1f` | Goldenshak red: primary buttons, links, active states |
 | `--color-primary-hover` | `#7e1518` | Hover and pressed states |
 | `--color-primary-soft` / `--color-primary-line` | `#fbeeee` / `#e9c4c5` | Selected states and red-tinted panels (fill and border) |
-| `--color-accent` | `#d9a21b` | Harvest gold: promos, "New" pills, coupon |
-| `--color-accent-soft` / `--color-accent-line` | `#ffdf73` / `#ebb92b` | Announcement bar, "Our farm" panel (fill and border) |
+| `--color-accent` | `#f07a5c` | Coral: promos, "New" pills, coupon, stars |
+| `--color-accent-soft` / `--color-accent-line` | `#ffd9cf` / `#f0a08b` | Announcement bar, "Our farm" panel (fill and border) |
 | `--color-deep` | `#3d0c0e` | Footer, deal card |
 | `--color-success` / `--color-warning` / `--color-danger` | `#2f7a45` / `#d9822b` / `#c0392b` | Status |
 | `--color-bg` / `--color-surface` / `--color-surface-muted` | `#fafafa` / `#fff` / `#f2f2f2` | Page, cards, image wells |
 | `--color-text` / `--color-text-muted` / `--color-text-subtle` | `#231a18` / `#6f6460` / `#9a8f8a` | Text levels |
-| `--color-text-on-tint` | `#4a3530` | Secondary text on gold panels and category tints |
+| `--color-text-on-tint` | `#4a3530` | Secondary text on coral panels and category tints |
 
-No cream, beige, sand or tan tones: neutrals are clean greys and tinted surfaces use saturated, lively fills.
+No yellow or gold, and no cream, beige, sand or tan tones: neutrals are clean greys and tinted surfaces use saturated, lively fills.
 
 ### Borders
 

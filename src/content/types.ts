@@ -38,7 +38,7 @@ export interface FooterContent {
   tagline: string;
 }
 
-export type SlideStyle = 'maroon' | 'maroon-gold' | 'gold' | 'red' | 'green';
+export type SlideStyle = 'maroon' | 'maroon-coral' | 'coral' | 'red' | 'green';
 export interface Slide {
   title: string;
   kicker: string;

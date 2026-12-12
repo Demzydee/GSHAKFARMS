@@ -16,10 +16,10 @@
   --color-primary-contrast: #ffffff;
   --color-primary-soft: #fbeeee;     /* selected / hover wash */
   --color-primary-line: #e9c4c5;     /* border for primary-soft surfaces */
-  --color-accent: #d9a21b;           /* harvest gold: highlights, promo */
-  --color-accent-ink: #3d0c0e;       /* text on gold */
-  --color-accent-soft: #ffdf73;     /* sunflower: announcement bar, "Our farm" panel */
-  --color-accent-line: #ebb92b;      /* border for accent-soft surfaces */
+  --color-accent: #f07a5c;           /* coral: highlights, promo, "New" pills, coupon */
+  --color-accent-ink: #3d0c0e;       /* text on coral */
+  --color-accent-soft: #ffd9cf;     /* soft coral: announcement bar, "Our farm" panel */
+  --color-accent-line: #f0a08b;      /* border for accent-soft surfaces */
   --color-deep: #3d0c0e;             /* deep maroon: footer, deal card */
 
   /* ---------- Colour: status ---------- */
@@ -30,7 +30,7 @@
   --color-danger-soft: #fbecea;
   --badge-in-season: #2f7a45;
   --badge-off-season: #d9822b;
-  --badge-new: #c2860f;
+  --badge-new: #b8452f;
   --badge-bestseller: #9b1c1f;
 
   /* ---------- Colour: neutrals ---------- */
@@ -40,8 +40,8 @@
   --color-text: #231a18;
   --color-text-muted: #6f6460;
   --color-text-subtle: #9a8f8a;
-  --color-text-on-tint: #4a3530;     /* secondary text on gold and category tints (AA on every tint) */
-  --color-star: #e0a21b;
+  --color-text-on-tint: #4a3530;     /* secondary text on coral panels and category tints (AA on every tint) */
+  --color-star: #f07a5c;
   --color-overlay: rgb(20 8 8 / 0.45);
 
   /* ---------- Borders ---------- */
@@ -58,8 +58,8 @@
 
   /* ---------- Category tints (fill + matching border) ---------- */
   --tint-green: #dcf2d3;   --tint-green-border: #8fcd7c;
-  --tint-yellow: #ffeca0;  --tint-yellow-border: #ebc23c;
-  --tint-orange: #ffdcb5;  --tint-orange-border: #f2a35a;
+  --tint-teal: #c9efe6;    --tint-teal-border: #4fb8a0;
+  --tint-orange: #ffcaa8;  --tint-orange-border: #f08a4b;
   --tint-coral: #ffd6cc;   --tint-coral-border: #ef8f78;
   --tint-rose: #fbdada;    --tint-rose-border: #e39a9b;
   --tint-blue: #d6eaf8;    --tint-blue-border: #8bbde0;
@@ -138,7 +138,7 @@
 
   /* ---------- Hero fields ---------- */
   --color-hero-1: #9b1c1f;
-  --color-hero-2: #e8b33a;
+  --color-hero-2: #f07a5c;
   --color-hero-3: #2f5a3c;
 }
 
