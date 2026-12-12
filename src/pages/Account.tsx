@@ -37,7 +37,7 @@ export function Account() {
       </div>
       <div className="two-col account-grid">
         <section className="card">
-          <h2>Your orders</h2>
+          <h2 id="orders">Your orders</h2>
           {orders.isPending ? <p className="muted">Loading your orders…</p> : orders.error ? <p className="error">{orders.error.message}</p> : !orders.data?.length ? (
             <div className="empty">
               <div className="empty-icon"><Package size={30} strokeWidth={1.6} /></div>

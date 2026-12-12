@@ -2,7 +2,8 @@ import { CatalogIcon } from '../ui/icons';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import { ChevronDown, LayoutGrid, LogOut, MapPin, Search, ShoppingBasket, User } from 'lucide-react';
+import { ChevronDown, LayoutGrid, LogOut, MapPin, Package, Search, ShoppingBasket, User } from 'lucide-react';
+import * as Popover from '@radix-ui/react-popover';
 import { useCategories, useContent } from '../api/queries';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -12,6 +13,7 @@ import * as m from 'motion/react-m';
 export function Header() {
   const { count, setDrawerOpen } = useCart();
   const { user, logout } = useAuth();
+  const [accountOpen, setAccountOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const [params] = useSearchParams();
@@ -69,9 +71,9 @@ export function Header() {
           <button className="search-btn" aria-label="Search"><Search size={18} /></button>
         </form>
         <div className="header-actions">
-          <button className="cart-btn" onClick={() => setDrawerOpen(true)} aria-label={`Cart, ${count} items`}>
-            <ShoppingBasket size={24} />
-            Cart
+          <button className="hdr-item cart-btn" onClick={() => setDrawerOpen(true)} aria-label={`Cart, ${count} items`}>
+            <ShoppingBasket size={24} strokeWidth={1.75} />
+            <span className="hdr-label">Cart</span>
             {count > 0 && (
               <m.span key={count} className="cart-count" initial={{ scale: 1.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 15 }}>
                 {count}
@@ -79,10 +81,22 @@ export function Header() {
             )}
           </button>
           {user ? (
-            <div className="user-chip">
-              <Link to="/account" className="user-chip-link" title="Your account and orders"><User size={18} /> <span>Hi, {user.name.split(' ')[0]}</span></Link>
-              <button className="btn-ghost btn" onClick={() => logout().then(() => toast.success('You’re logged out'))} aria-label="Log out" title="Log out"><LogOut size={16} /></button>
-            </div>
+            <Popover.Root open={accountOpen} onOpenChange={setAccountOpen}>
+              <Popover.Trigger className="hdr-item account-btn" aria-label={`Account menu for ${user.name}`}>
+                <User size={24} strokeWidth={1.75} />
+                <span className="hdr-label">Hi, {user.name.split(' ')[0]} <ChevronDown size={12} aria-hidden /></span>
+              </Popover.Trigger>
+              <Popover.Portal>
+                <Popover.Content className="options-pop account-menu" align="end" sideOffset={8} collisionPadding={12}>
+                  <p className="account-menu-who"><strong>{user.name}</strong><span>{user.email}</span></p>
+                  <Popover.Close asChild><Link to="/account"><User size={16} /> Your account</Link></Popover.Close>
+                  <Popover.Close asChild><Link to="/account#orders"><Package size={16} /> Your orders</Link></Popover.Close>
+                  <Popover.Close asChild>
+                    <button type="button" className="account-menu-logout" onClick={() => logout().then(() => toast.success('You’re logged out'))}><LogOut size={16} /> Log out</button>
+                  </Popover.Close>
+                </Popover.Content>
+              </Popover.Portal>
+            </Popover.Root>
           ) : (
             <>
               <Link to="/register" className="btn btn-primary">Register</Link>

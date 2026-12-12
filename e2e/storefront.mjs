@@ -188,7 +188,8 @@ await step(page, 'Register with the same email is refused', async () => {
 
 await step(page, 'Header shows the shopper and links to the account', async () => {
   await go('/');
-  await page.getByRole('link', { name: /Hi, Ada/ }).click();
+  await page.getByRole('button', { name: /Account menu for Ada/ }).click();
+  await page.getByRole('link', { name: 'Your account' }).click();
   await page.waitForURL((u) => u.pathname === '/account');
 });
 
@@ -376,6 +377,7 @@ await step(page, 'Account lists the orders with payment status and Pay now', asy
 });
 
 await step(page, 'Checkout as a guest (signed out), empty-cart guard', async () => {
+  await page.getByRole('button', { name: /Account menu for/ }).click();
   await page.getByRole('button', { name: 'Log out' }).first().click();
   await go('/checkout');
   await page.getByText(/cart is empty/).waitFor();
