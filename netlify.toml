@@ -5,6 +5,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Netlify serves only the storefront, with no Goldenshak server behind it, so build it on the built-in
+  # sample data (orders, sign-in and the admin panel need the server). Remove this line once the API is
+  # hosted and VITE_API_URL points at it.
+  VITE_MOCK = "true"
 
 # Send every page URL to the React app so links like /shop or /product/... work on refresh.
 [[redirects]]
