@@ -225,6 +225,26 @@ export function seedIfEmpty() {
       }
       db.exec('PRAGMA user_version = 2');
     }
+    // Version 3 lists Box Deals & Hampers before Others (category order and header links). Once, only if the two are
+    // still in the order version 1 put them.
+    if (version < 3) {
+      const sortOf = (id: string) => (db.prepare('SELECT sort FROM categories WHERE id = ?').get(id) as { sort: number } | undefined)?.sort;
+      const o = sortOf('others'), h = sortOf('hampers');
+      if (o !== undefined && h !== undefined && o < h) {
+        db.prepare('UPDATE categories SET sort = ? WHERE id = ?').run(h, 'others');
+        db.prepare('UPDATE categories SET sort = ? WHERE id = ?').run(o, 'hampers');
+      }
+      const headerRow = db.prepare("SELECT data FROM content WHERE key = 'header'").get() as { data: string } | undefined;
+      if (headerRow) {
+        const hd = JSON.parse(headerRow.data) as SiteContent['header'];
+        const oi = hd.links.findIndex((l) => l.to === '/shop?category=others'), hi = hd.links.findIndex((l) => l.to === '/shop?category=hampers');
+        if (oi >= 0 && hi >= 0 && oi < hi) {
+          [hd.links[oi], hd.links[hi]] = [hd.links[hi], hd.links[oi]];
+          db.prepare("UPDATE content SET data = ? WHERE key = 'header'").run(JSON.stringify(hd));
+        }
+      }
+      db.exec('PRAGMA user_version = 3');
+    }
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');

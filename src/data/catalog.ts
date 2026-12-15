@@ -20,14 +20,14 @@ export const categories: Category[] = [
   { id: 'livestock', name: 'Chicks & Fingerlings', blurb: 'day-old chicks, fingerlings, goats…', icon: 'bird', tint: 'orange', parentId: 'farm-supplies' },
   { id: 'tools', name: 'Tools & Equipment', blurb: 'cutlasses, sprayers, hoes…', icon: 'shovel', tint: 'slate', parentId: 'farm-supplies' },
   { id: 'kits', name: 'Starter Kits', blurb: 'poultry, garden, fish pond…', icon: 'basket', tint: 'orange', parentId: 'farm-supplies' },
+  // Gift hampers and money-saving boxes.
+  { id: 'hampers', name: 'Box Deals & Hampers', blurb: 'gift hampers and food boxes that save you money', icon: 'gift', tint: 'rose' },
   // Branded groceries from other food companies that we resell.
   { id: 'others', name: 'Others', blurb: 'spaghetti, butter, cooking oil, drinks…', icon: 'store', tint: 'blue' },
   { id: 'pasta-noodles', name: 'Pasta & Noodles', blurb: 'spaghetti, macaroni, noodles…', icon: 'wheat', tint: 'orange', parentId: 'others' },
   { id: 'oils-spreads', name: 'Oils & Spreads', blurb: 'vegetable oil, Blue Band…', icon: 'droplets', tint: 'teal', parentId: 'others' },
   { id: 'drinks-breakfast', name: 'Drinks & Breakfast', blurb: 'Milo, Peak milk, tea, oats…', icon: 'sun', tint: 'coral', parentId: 'others' },
   { id: 'cooking-essentials', name: 'Cooking Essentials', blurb: 'seasoning, tomato paste, sugar, Semovita…', icon: 'flame', tint: 'rose', parentId: 'others' },
-  // Gift hampers and money-saving boxes.
-  { id: 'hampers', name: 'Box Deals & Hampers', blurb: 'gift hampers and food boxes that save you money', icon: 'gift', tint: 'rose' },
 ];
 
 const names = ['Adaeze O.', 'Tunde A.', 'Halima B.', 'Chinedu E.', 'Folake M.', 'Ibrahim S.'];

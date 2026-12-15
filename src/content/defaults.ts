@@ -24,8 +24,8 @@ export const defaultContent: SiteContent = {
     links: [
       { label: 'Fresh Farm Produce', to: '/shop?category=fresh-produce', icon: 'greens', badge: '' },
       { label: 'Farm Supplies', to: '/shop?category=farm-supplies', icon: 'sprout', badge: '' },
-      { label: 'Others', to: '/shop?category=others', icon: 'store', badge: '' },
       { label: 'Box Deals & Hampers', to: '/shop?category=hampers', icon: 'gift', badge: 'New' },
+      { label: 'Others', to: '/shop?category=others', icon: 'store', badge: '' },
     ],
   },
 
