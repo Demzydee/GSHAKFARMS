@@ -101,23 +101,31 @@ function Hero() {
 }
 
 /** The main categories as two big photo cards, each followed by a row of its subcategories. */
-function CategoryCards({ s }: { s: Section<'categories'> }) {
+function CategoryCards({ s, all }: { s: Section<'categories'>; all: Product[] }) {
   const { data: cats = [] } = useCategories();
   const tops = topLevel(cats);
   if (!tops.length) return null;
+  const countIn = (id: string) => { const ids = withChildren(cats, id); return all.filter((p) => ids.has(p.categoryId)).length; };
   return (
     <section className="section shop-groups" aria-labelledby={`cats-${s.id}`}>
       <h2 id={`cats-${s.id}`} className="section-title">{s.title}</h2>
       <div className="group-cards">
-        {tops.map((t) => (
-          <Link key={t.id} to={`/shop?category=${t.id}`} className="group-card" style={{ background: `var(--tint-${t.tint})`, borderColor: `var(--tint-${t.tint}-border)` }}>
-            <span className="group-photo">
-              {t.image ? <img {...srcSet(t.image, [400, 800])} sizes="(max-width: 720px) 45vw, 320px" alt="" loading="lazy" decoding="async" />
-                : <CatalogIcon name={t.icon} size={40} strokeWidth={1.6} />}
-            </span>
-            <span className="group-name">{t.name} <ChevronRight size={16} aria-hidden /></span>
-          </Link>
-        ))}
+        {tops.map((t) => {
+          const n = countIn(t.id);
+          return (
+            <Link key={t.id} to={`/shop?category=${t.id}`} className="group-card" style={{ background: `var(--tint-${t.tint})`, borderColor: `var(--tint-${t.tint}-border)` }}>
+              <span className="group-photo">
+                {t.image ? <img {...srcSet(t.image, [800, 1600])} sizes="(max-width: 720px) 46vw, (max-width: 1400px) 48vw, 660px" alt=""
+                  width={800} height={350} decoding="async" fetchPriority="high" />
+                  : <CatalogIcon name={t.icon} size={40} strokeWidth={1.6} />}
+              </span>
+              <span className="group-name">
+                <span>{t.name}{n > 0 && <small>{n} products</small>}</span>
+                <span className="group-go" aria-hidden><ChevronRight size={18} /></span>
+              </span>
+            </Link>
+          );
+        })}
       </div>
       {tops.map((t) => {
         const subs = childrenOf(cats, t.id);
@@ -376,7 +384,7 @@ function Newsletter({ s }: { s: Section<'newsletter'> }) {
 
 function renderSection(s: HomeSection, all: Product[]) {
   switch (s.kind) {
-    case 'categories': return <CategoryCards s={s} />;
+    case 'categories': return <CategoryCards s={s} all={all} />;
     case 'productGrid': return null; // rendered directly in Home, it needs the loading state
     case 'collection': return <Collection s={s} all={all} />;
     case 'ourFarm': return <OurFarm s={s} />;
@@ -407,7 +415,7 @@ export function Home() {
             </section>
           ) : null;
         }
-        return s.kind === 'categories' ? <CategoryCards key={s.id} s={s} /> : <Reveal key={s.id}>{renderSection(s, all)}</Reveal>;
+        return s.kind === 'categories' ? <CategoryCards key={s.id} s={s} all={all} /> : <Reveal key={s.id}>{renderSection(s, all)}</Reveal>;
       })}
     </>
   );

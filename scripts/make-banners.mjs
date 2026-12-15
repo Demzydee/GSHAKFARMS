@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 const dir = resolve(import.meta.dirname, '../public/images');
 const banners = {
   'banners/farm-inputs-wide': ['pepper-seedlings-tray', 'drip-irrigation-kit-small', 'npk-15-15-15-fertilizer', 'layer-mash-feed', 'knapsack-sprayer-16-l'],
+  'banners/fresh-produce-wide': ['red-bell-pepper-tatashe', 'fresh-tomatoes', 'ugwu-fluted-pumpkin-leaves', 'local-rice-parboiled', 'farm-eggs'],
   'banners/bulk-wide': ['local-rice-parboiled', 'brown-beans', 'cassava-fresh', 'yam-tubers', 'broiler-starter-feed'],
 };
 const W = 1600, H = 700, GAP = 6;
