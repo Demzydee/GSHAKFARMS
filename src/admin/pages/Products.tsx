@@ -6,6 +6,7 @@ import { productSchema } from '../../content/editors';
 import { emptyOf } from '../../content/schema';
 import { CatalogIcon } from '../../ui/icons';
 import { money } from '../../utils/format';
+import { treeOrder, withChildren } from '../../utils/categories';
 import { api, useAdminCategories, useAdminProducts, useSave, type AdminProduct } from '../api';
 import { SchemaForm } from '../form/SchemaForm';
 import { ImagePicker, Thumb } from '../form/ImagePicker';
@@ -22,9 +23,10 @@ export function Products() {
 
   const list = useMemo(() => {
     const ql = q.trim().toLowerCase();
-    return data.filter((p) => (!ql || p.name.toLowerCase().includes(ql)) && (!cat || p.categoryId === cat) &&
+    const ids = cat ? withChildren(cats, cat) : undefined;
+    return data.filter((p) => (!ql || p.name.toLowerCase().includes(ql)) && (!ids || ids.has(p.categoryId)) &&
       (show === 'all' || (show === 'hidden' ? !p.published : !p.inStock)));
-  }, [data, q, cat, show]);
+  }, [data, q, cat, cats, show]);
   const catName = (id: string) => cats.find((c) => c.id === id)?.name ?? id;
 
   const flip = (p: AdminProduct, k: 'inStock' | 'published') =>
@@ -43,7 +45,7 @@ export function Products() {
         <label className="af-search"><Search size={16} /><input placeholder="Search products" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" /></label>
         <select className="input" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category">
           <option value="">All categories</option>
-          {cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          {treeOrder(cats).map((c) => <option key={c.id} value={c.id}>{c.parentId ? `\u00a0\u00a0– ${c.name}` : c.name}</option>)}
         </select>
         <select className="input" value={show} onChange={(e) => setShow(e.target.value as typeof show)} aria-label="Show">
           <option value="all">All products</option>

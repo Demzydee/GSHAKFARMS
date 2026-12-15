@@ -8,7 +8,7 @@
 
 export type Option = { value: string; label: string };
 /** Options that come from live data rather than a fixed list. */
-export type OptionSource = 'categories' | 'icons' | 'tints' | 'policies';
+export type OptionSource = 'categories' | 'topCategories' | 'icons' | 'tints' | 'policies';
 
 interface Base {
   key: string;

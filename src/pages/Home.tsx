@@ -1,5 +1,5 @@
 import { CatalogIcon } from '../ui/icons';
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleCheck, Mail } from 'lucide-react';
@@ -8,8 +8,10 @@ import { isEmail, subscribe } from '../api/forms';
 import { useCategories, useContent, useProducts } from '../api/queries';
 import type { HomeSection, SlideStyle } from '../content/types';
 import type { Product } from '../types';
-import { ProductRow, ScrollControls } from '../components/ProductRow';
-import { CardSkeleton } from '../components/Skeleton';
+import { ProductRow } from '../components/ProductRow';
+import { ProductCard } from '../components/ProductCard';
+import { CardSkeleton, GridSkeleton } from '../components/Skeleton';
+import { childrenOf, topLevel, withChildren } from '../utils/categories';
 import { Reveal } from '../components/Reveal';
 import { srcSet } from '../utils/img';
 import { Countdown, endOfWeek } from '../components/Countdown';
@@ -98,34 +100,86 @@ function Hero() {
   );
 }
 
-function CategoryStrip({ s }: { s: Section<'categories'> }) {
+/** The main categories as two big photo cards, each followed by a row of its subcategories. */
+function CategoryCards({ s }: { s: Section<'categories'> }) {
   const { data: cats = [] } = useCategories();
-  const ref = useRef<HTMLDivElement>(null);
+  const tops = topLevel(cats);
+  if (!tops.length) return null;
   return (
-    <section className="section">
-      <div className="section-head">
-        <h2>{s.title}</h2>
-        <div className="row-controls">
-          <Link to="/shop" className="link">View all ({cats.length}) <ChevronRight size={16} /></Link>
-          <ScrollControls target={ref} />
-        </div>
-      </div>
-      <div className="scroller" ref={ref}>
-        {cats.map((c) => (
-          <Link key={c.id} to={`/shop?category=${c.id}`} className="cat-card"
-            style={{ background: `var(--tint-${c.tint})`, borderColor: `var(--tint-${c.tint}-border)`, ['--tint-line' as string]: `var(--tint-${c.tint}-border)` }}>
-            <div className="cat-emoji">{c.image ? <img {...srcSet(c.image, [400, 800])} sizes="88px" alt="" loading="lazy" decoding="async" /> : <CatalogIcon name={c.icon} size={34} strokeWidth={1.6} />}</div>
-            <h3>{c.name}</h3>
-            <p>{c.blurb}</p>
+    <section className="section shop-groups" aria-labelledby={`cats-${s.id}`}>
+      <h2 id={`cats-${s.id}`} className="section-title">{s.title}</h2>
+      <div className="group-cards">
+        {tops.map((t) => (
+          <Link key={t.id} to={`/shop?category=${t.id}`} className="group-card" style={{ background: `var(--tint-${t.tint})`, borderColor: `var(--tint-${t.tint}-border)` }}>
+            <span className="group-photo">
+              {t.image ? <img {...srcSet(t.image, [400, 800])} sizes="(max-width: 720px) 45vw, 320px" alt="" loading="lazy" decoding="async" />
+                : <CatalogIcon name={t.icon} size={40} strokeWidth={1.6} />}
+            </span>
+            <span className="group-name">{t.name} <ChevronRight size={16} aria-hidden /></span>
           </Link>
         ))}
       </div>
+      {tops.map((t) => {
+        const subs = childrenOf(cats, t.id);
+        return subs.length > 0 && (
+          <nav key={t.id} className="subcat-row" aria-label={`${t.name} categories`}>
+            <span className="subcat-label">{t.name}</span>
+            <div className="subcat-chips">
+              {subs.map((c) => (
+                <Link key={c.id} to={`/shop?category=${c.id}`} className="subcat-chip">
+                  {c.image ? <img {...srcSet(c.image, [400, 800])} sizes="28px" alt="" loading="lazy" decoding="async" /> : <CatalogIcon name={c.icon} size={16} />}
+                  {c.name}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        );
+      })}
+    </section>
+  );
+}
+
+/** A plain grid of products with a tab for each main category, like a simple shop front. */
+function ProductGrid({ s, all, pending }: { s: Section<'productGrid'>; all: Product[]; pending: boolean }) {
+  const { data: cats = [] } = useCategories();
+  const tops = topLevel(cats);
+  const [tab, setTab] = useState('');
+  const ids = tab ? withChildren(cats, tab) : undefined;
+  const list = ids ? all.filter((p) => ids.has(p.categoryId)) : all;
+  const count = Math.max(4, s.count || 12);
+  const id = `grid-${s.id}`;
+  return (
+    <section className="section" aria-labelledby={id}>
+      <h2 id={id} className="section-title">{s.title}</h2>
+      {tops.length > 1 && (
+        <div className="grid-tabs" role="group" aria-label="Show products from">
+          <button type="button" className={!tab ? 'on' : ''} aria-pressed={!tab} onClick={() => setTab('')}>All</button>
+          {tops.map((t) => (
+            <button type="button" key={t.id} className={tab === t.id ? 'on' : ''} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.name}</button>
+          ))}
+        </div>
+      )}
+      {pending ? <GridSkeleton n={Math.min(count, 8)} /> : (
+        <div className="product-grid">
+          {list.slice(0, count).map((p) => <ProductCard key={p.id} product={p} />)}
+        </div>
+      )}
+      {!pending && (
+        <div className="grid-more">
+          <Link to={tab ? `/shop?category=${tab}` : '/shop'} className="btn btn-outline btn-lg">
+            See all {list.length} products <ArrowRight size={18} />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }
 
 function Collection({ s, all }: { s: Section<'collection'>; all: Product[] }) {
-  const items = s.tag ? all.filter((p) => p.tags.includes(s.tag)) : all.filter((p) => s.categories.includes(p.categoryId));
+  const { data: cats = [] } = useCategories();
+  // A main category in the list also brings in its subcategories.
+  const ids = new Set(s.categories.flatMap((id) => [...withChildren(cats, id)]));
+  const items = s.tag ? all.filter((p) => p.tags.includes(s.tag)) : all.filter((p) => ids.has(p.categoryId));
   const viewAll = s.tag ? `/shop?tag=${encodeURIComponent(s.tag)}` : s.categories[0] ? `/shop?category=${s.categories[0]}` : '/shop';
   if (!items.length && !s.showDeal) return null;
   return <ProductRow title={s.title} subtitle={s.subtitle} products={items} viewAll={viewAll} isNew={s.isNew} lead={s.showDeal ? <DealCard /> : undefined} />;
@@ -322,7 +376,8 @@ function Newsletter({ s }: { s: Section<'newsletter'> }) {
 
 function renderSection(s: HomeSection, all: Product[]) {
   switch (s.kind) {
-    case 'categories': return <CategoryStrip s={s} />;
+    case 'categories': return <CategoryCards s={s} />;
+    case 'productGrid': return null; // rendered directly in Home, it needs the loading state
     case 'collection': return <Collection s={s} all={all} />;
     case 'ourFarm': return <OurFarm s={s} />;
     case 'wholesale': return <WholesaleStrip s={s} />;
@@ -344,6 +399,7 @@ export function Home() {
     <>
       <Hero />
       {visible.map((s, idx) => {
+        if (s.kind === 'productGrid') return <ProductGrid key={s.id} s={s} all={all} pending={isPending} />;
         if (s.kind === 'collection' && isPending) {
           return idx === firstRow ? (
             <section className="section" key={s.id}>
@@ -351,7 +407,7 @@ export function Home() {
             </section>
           ) : null;
         }
-        return s.kind === 'categories' ? <CategoryStrip key={s.id} s={s} /> : <Reveal key={s.id}>{renderSection(s, all)}</Reveal>;
+        return s.kind === 'categories' ? <CategoryCards key={s.id} s={s} /> : <Reveal key={s.id}>{renderSection(s, all)}</Reveal>;
       })}
     </>
   );

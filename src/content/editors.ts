@@ -51,6 +51,8 @@ export const productSchema: Schema = [
 export const categorySchema: Schema = [
   { key: 'name', label: 'Category name', type: 'text', required: true, max: 80 },
   { key: 'id', label: 'Web address', type: 'text', max: 60, hint: 'Used in links like /shop?category=fruits. Leave blank to make one from the name. Changing it later breaks old links.' },
+  { key: 'parentId', label: 'Sits under', type: 'select', source: 'topCategories', allowEmpty: true,
+    hint: 'Leave empty for a main category (like Fresh Farm Produce). Pick one to make this a subcategory under it (like Peppers).' },
   { key: 'blurb', label: 'Short description', type: 'text', max: 120, placeholder: 'pineapple, pawpaw, oranges…' },
   { key: 'image', label: 'Photo', type: 'image' },
   { key: 'icon', label: 'Icon', type: 'select', source: 'icons' },
@@ -95,14 +97,18 @@ const homeSchema: Schema = [
   ] },
   { key: 'sections', label: 'Home page sections', type: 'blocks', itemName: 'section',
     hint: 'Sections appear on the home page in this order. Move them up or down, hide them, or add new ones.', kinds: {
-      categories: { label: 'Category strip', description: 'A scrolling row of category cards.', fields: [
+      categories: { label: 'Category cards', description: 'The main categories as big cards, with their subcategories as buttons underneath.', fields: [
         { key: 'title', label: 'Heading', type: 'text', required: true },
+      ] },
+      productGrid: { label: 'Product grid', description: 'A simple grid of products with tabs for each main category, and a button to see them all.', fields: [
+        { key: 'title', label: 'Heading', type: 'text', required: true },
+        { key: 'count', label: 'How many products to show', type: 'number', min: 4, max: 48 },
       ] },
       collection: { label: 'Product row', description: 'A row of products picked by tag or category.', fields: [
         { key: 'title', label: 'Heading', type: 'text', required: true },
         { key: 'subtitle', label: 'Subheading', type: 'text' },
         { key: 'tag', label: 'Show products with this tag', type: 'text', hint: 'e.g. fresh, bulk, restock, kit. Leave empty to pick categories instead.' },
-        { key: 'categories', label: '…or from these categories', type: 'multiselect', source: 'categories' },
+        { key: 'categories', label: '…or from these categories', type: 'multiselect', source: 'categories', hint: 'A main category includes its subcategories.' },
         { key: 'isNew', label: 'Mark the row as “New”', type: 'boolean' },
         { key: 'showDeal', label: 'Show the deal card', type: 'boolean' },
       ] },

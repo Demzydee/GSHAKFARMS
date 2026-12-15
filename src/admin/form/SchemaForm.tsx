@@ -8,6 +8,7 @@ import { ArrowDown, ArrowUp, ChevronDown, Copy, Eye, EyeOff, Plus, Trash2, X } f
 import { emptyOf, type FieldDef, type Option, type Schema } from '../../content/schema';
 import { CatalogIcon, iconNames, type IconName } from '../../ui/icons';
 import { useAdminCategories } from '../api';
+import { topLevel, treeOrder } from '../../utils/categories';
 import { ImageField } from './ImagePicker';
 
 type Obj = Record<string, unknown>;
@@ -26,7 +27,11 @@ export function SchemaForm({ schema, value, onChange }: { schema: Schema; value:
 function useOptions(f: { options?: Option[]; source?: string }): Option[] {
   const cats = useAdminCategories();
   if (f.options) return f.options;
-  if (f.source === 'categories') return (cats.data ?? []).map((c) => ({ value: c.id, label: c.name }));
+  if (f.source === 'categories') {
+    const all = cats.data ?? [];
+    return treeOrder(all).map((c) => ({ value: c.id, label: c.parentId ? `${all.find((t) => t.id === c.parentId)?.name ?? ''} › ${c.name}` : c.name }));
+  }
+  if (f.source === 'topCategories') return topLevel(cats.data ?? []).map((c) => ({ value: c.id, label: c.name }));
   if (f.source === 'icons') return iconNames.map((n) => ({ value: n, label: n.replace(/-/g, ' ') }));
   return [];
 }

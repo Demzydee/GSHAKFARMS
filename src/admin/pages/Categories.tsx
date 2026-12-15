@@ -31,7 +31,7 @@ export function Categories() {
 
   return (
     <>
-      <PageHead title="Categories" intro="Categories appear in the menu, the home-page strip, the shop filters and the footer, in this order."
+      <PageHead title="Categories" intro="Main categories (like Fresh Farm Produce) group subcategories (like Peppers). They appear in the menu, the home page, the shop filters and the footer, in this order."
         actions={<button className="btn btn-primary" onClick={() => { save.reset(); setEditing({}); }}><Plus size={16} /> Add category</button>} />
       {isPending ? <Loading /> : (
         <div className="card ad-table-card">
@@ -51,7 +51,8 @@ export function Categories() {
                         <span className="ad-photo-cam" aria-hidden><Camera size={14} /></span>
                       </button>
                       <button type="button" className="ad-prod-name" onClick={() => { save.reset(); setEditing({ cat: c }); }}>
-                        <strong>{c.name}</strong><span className="muted text-sm">{c.blurb}</span>
+                        <strong>{c.name}</strong>
+                        <span className="muted text-sm">{c.parentId ? `Under ${data.find((t) => t.id === c.parentId)?.name ?? c.parentId} · ` : 'Main category · '}{c.blurb}</span>
                       </button>
                     </div>
                   </td>

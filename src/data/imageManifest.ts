@@ -38,6 +38,7 @@ export const bundledImages: Record<string, number[]> = {
   'products/pawpaw': [400, 800],
   'products/pepper-seedlings-tray': [400, 800],
   'products/pineapple': [400, 800],
+  'products/red-bell-pepper-tatashe': [400, 800],
   'products/red-onions': [400, 800],
   'products/scotch-bonnet-pepper': [400, 800],
   'products/smoked-catfish': [400, 800],
@@ -48,5 +49,6 @@ export const bundledImages: Record<string, number[]> = {
   'products/vegetable-garden-starter-kit': [400, 800],
   'products/watermelon': [400, 800],
   'products/yam-tubers': [400, 800],
+  'products/yellow-bell-pepper': [400, 800],
   'products/yellow-maize': [400, 800],
 };

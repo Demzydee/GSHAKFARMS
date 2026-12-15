@@ -55,6 +55,8 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
 .mega { position: absolute; top: 100%; left: 0; z-index: 40; display: grid; grid-template-columns: repeat(2, 240px); gap: 2px; }
 .mega a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm); font-size: var(--fs-sm); }
 .mega a:hover { background: var(--color-primary-soft); }
+.mega-group { display: grid; align-content: start; gap: 2px; }
+.mega a.mega-top { font-weight: var(--fw-semibold); color: var(--color-primary); }
 
 /* Footer */
 .footer { margin-top: var(--space-12); padding: var(--space-12) 0 var(--space-6); background: var(--color-deep); color: rgb(255 255 255 / .85); }
@@ -88,7 +90,7 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
   .logo .logo-mark { width: 32px; height: 32px; }
   .navbar { gap: var(--space-5); overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: var(--fs-sm); }
   .navbar a, .navbar button.nav-item { flex-shrink: 0; }
-  .mega { position: fixed; top: 150px; left: var(--space-4); right: var(--space-4); grid-template-columns: 1fr 1fr; }
+  .mega { position: fixed; top: 150px; left: var(--space-4); right: var(--space-4); grid-template-columns: 1fr 1fr; max-height: calc(100dvh - 230px); overflow-y: auto; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 64px;
     background: rgb(255 255 255 / .94); backdrop-filter: blur(12px); border-top: var(--border); padding-bottom: env(safe-area-inset-bottom); }

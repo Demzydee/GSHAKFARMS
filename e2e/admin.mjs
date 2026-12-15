@@ -388,7 +388,7 @@ for (const [key, field, value, check] of [
 
 await step(page, 'Content: home page sections hide, reorder, duplicate, save', async () => {
   await go('/admin/content/home');
-  const card = page.locator('.af-item').nth(1);
+  const card = page.locator('.af-item').first();
   await card.getByRole('button', { name: 'Move down' }).first().click();
   await saveBar().getByText('You have unsaved changes.').waitFor();
   await saveBar().getByRole('button', { name: 'Discard' }).click();

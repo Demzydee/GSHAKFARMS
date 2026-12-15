@@ -19,7 +19,7 @@ Locked out? On the server, run `npm run admin:create -- --email you@example.com`
 | Menu | What it changes |
 | --- | --- |
 | Products | Name, web address, category, main photo and extra photos, icon, badge, description, sizes and prices, sale ("was") prices, home-page tags, in stock, shown or hidden, reviews. Prices and the main photo can also be changed straight from the product list. |
-| Categories | Name, short description, photo (also changeable straight from the list), icon, card colour, order, shown or hidden |
+| Categories | Name, which main category it sits under, short description, photo (also changeable straight from the list), icon, card colour, order, shown or hidden. There are two levels: main categories (Fresh Farm Produce, Farm Supplies) and subcategories under them (Peppers, Vegetables, Seeds…). Choosing a main category in the shop also shows everything in its subcategories. |
 | Coupons | Codes, % or ₦ off, minimum order, start and end dates, usage limits |
 | Orders | Every order placed on the site, with status (new, confirmed, out for delivery, delivered, cancelled) |
 | Messages | Contact-form messages and newsletter sign-ups (download as a spreadsheet) |
@@ -33,6 +33,7 @@ Locked out? On the server, run `npm run admin:create -- --email you@example.com`
 Tips:
 - Links can be a page on the site (`/shop?category=fruits`, `/about`, `/policies/delivery`) or a full web address.
 - To take a product off sale for a while, turn off **Show on the website** instead of deleting it.
+- The home page is kept simple on purpose: hero, category cards and a product grid. The older sections (product rows, our farm, how it works, FAQ, newsletter…) are still there but switched off; turn any back on in Content › Home page.
 - Product rows on the home page pick products by **tag** (e.g. `fresh`, `bulk`) or by category. Add the tag to a product to put it in that row.
 
 ## Putting it online

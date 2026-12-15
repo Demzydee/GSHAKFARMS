@@ -8,6 +8,7 @@ import { useCategories, useContent } from '../api/queries';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { Logo } from './Logo';
+import { childrenOf, topLevel } from '../utils/categories';
 import * as m from 'motion/react-m';
 
 export function Header() {
@@ -117,10 +118,17 @@ export function Header() {
         ))}
         {megaOpen && (
           <div className="mega">
-            {categories.map((c) => (
-              <Link key={c.id} to={`/shop?category=${c.id}`}>
-                <CatalogIcon name={c.icon} size={18} className="menu-icon" /> {c.name}
-              </Link>
+            {topLevel(categories).map((t) => (
+              <div key={t.id} className="mega-group">
+                <Link to={`/shop?category=${t.id}`} className="mega-top">
+                  <CatalogIcon name={t.icon} size={18} className="menu-icon" /> {t.name}
+                </Link>
+                {childrenOf(categories, t.id).map((c) => (
+                  <Link key={c.id} to={`/shop?category=${c.id}`}>
+                    <CatalogIcon name={c.icon} size={18} className="menu-icon" /> {c.name}
+                  </Link>
+                ))}
+              </div>
             ))}
           </div>
         )}

@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useCategories, useContent } from '../api/queries';
+import { topLevel } from '../utils/categories';
 import { Logo } from './Logo';
 
 export function Footer() {
   const f = useContent('footer');
   const { data: categories = [] } = useCategories();
-  const shop = categories.slice(0, f.shopColumnCount);
+  // Main categories first, then subcategories, so the column always shows both groups.
+  const shop = [...topLevel(categories), ...categories.filter((c) => !topLevel(categories).includes(c))].slice(0, f.shopColumnCount);
   return (
     <footer className="footer">
       <div className="container">

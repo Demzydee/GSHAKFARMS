@@ -1,10 +1,11 @@
 import type { Category, Product } from '../types';
 import { categories, products } from '../data/catalog';
 import { delay, http, useMock } from './client';
+import { withChildren } from '../utils/categories';
 
 // Expected backend endpoints:
 //   GET /categories                       -> Category[]
-//   GET /products?category=&q=&tag=       -> Product[]
+//   GET /products?category=&q=&tag=       -> Product[] (category includes its subcategories)
 //   GET /products/:slug                   -> Product
 
 export interface ProductQuery {
@@ -23,10 +24,12 @@ export function getProducts(query: ProductQuery = {}): Promise<Product[]> {
     return http(`/products?${params}`);
   }
   const q = query.q?.trim().toLowerCase();
+  // A top-level category also shows the products in its subcategories.
+  const inCategory = query.category ? withChildren(categories, query.category) : undefined;
   return delay(
     products.filter(
       (p) =>
-        (!query.category || p.categoryId === query.category) &&
+        (!inCategory || inCategory.has(p.categoryId)) &&
         (!query.tag || p.tags.includes(query.tag)) &&
         (!q || p.name.toLowerCase().includes(q) || p.categoryId.includes(q)),
     ),
