@@ -47,9 +47,32 @@ All other product photos (`public/images/products/`) come from [Pexels](https://
 | catfish-pond-starter-kit | Mark Stebnicki | https://www.pexels.com/photo/7509417/ |
 | family-food-box | Cup of Couple | https://www.pexels.com/photo/7657072/ |
 | drip-irrigation-kit-small | Anil Sharma | https://www.pexels.com/photo/10606633/ |
+| golden-penny-spaghetti | Ylanite Koppens | https://www.pexels.com/photo/18114360/ |
+| dangote-spaghetti | Kaboompics | https://www.pexels.com/photo/4039704/ |
+| golden-penny-macaroni | Klaus Nielsen | https://www.pexels.com/photo/6287344/ |
+| indomie-instant-noodles-chicken | Polina Tankilevitch | https://www.pexels.com/photo/4518665/ |
+| kings-vegetable-oil | Towfiqu Barbhuiya | https://www.pexels.com/photo/12284682/ |
+| blue-band-spread-for-bread | Kaboompics | https://www.pexels.com/photo/6957153/ |
+| peak-full-cream-milk-powder | Towfiqu Barbhuiya | https://www.pexels.com/photo/10994727/ |
+| milo-chocolate-malt-drink | A J | https://www.pexels.com/photo/926361/ |
+| lipton-yellow-label-tea | Karen Laårk Boshoff | https://www.pexels.com/photo/7565516/ |
+| maggi-star-seasoning-cubes | Aditya Moses | https://www.pexels.com/photo/2632292/ |
+| gino-tomato-paste | Greta Hoffman | https://www.pexels.com/photo/9475275/ |
+| semovita | Klaus Nielsen | https://www.pexels.com/photo/6287219/ |
+| quaker-oats | Samuel Walker | https://www.pexels.com/photo/14454428/ |
+| dangote-granulated-sugar | Suzy Hazelwood | https://www.pexels.com/photo/2523650/ |
+| christmas-celebration-hamper | Romario Steven | https://www.pexels.com/photo/41239806/ |
+| classic-gift-hamper | Any Lane | https://www.pexels.com/photo/5728316/ |
+| breakfast-hamper | Adil Khan Marwat | https://www.pexels.com/photo/17878238/ |
+| pantry-essentials-box | Sarah Chai | https://www.pexels.com/photo/7262795/ |
+| fresh-fruit-hamper | Mikhail Nilov | https://www.pexels.com/photo/6707512/ |
 
 ## Home-page banners
 
 `public/images/banners/` holds wide banner photos built from the product photos above by `scripts/make-banners.mjs`
 (farm inputs: pepper seedlings, young crops, fertilizer, laying hens, knapsack sprayer; bulk: rice, brown beans,
 cassava, yam, poultry feed). The same Pexels credits apply. Re-run the script after changing which photos it uses.
+
+`groceries-wide` (the Others category card) and `hampers-wide` (the Box Deals & Hampers card) are built the same way from the grocery and hamper photos.
+
+The grocery photos show the kind of product, not the brand's own packaging. Replace them with photos of the real packs when you have them (Admin › Products › photo).

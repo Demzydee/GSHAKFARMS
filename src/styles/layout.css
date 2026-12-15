@@ -52,7 +52,7 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
 .navbar { position: relative; display: flex; align-items: center; gap: var(--space-8); padding-bottom: var(--space-3); font-weight: var(--fw-medium); }
 .navbar a, .navbar button.nav-item { display: inline-flex; align-items: center; gap: 6px; padding: var(--space-1) 0; background: none; border: none; }
 .navbar a:hover, .navbar button.nav-item:hover, .navbar a.active { color: var(--color-primary); }
-.mega { position: absolute; top: 100%; left: 0; z-index: 40; display: grid; grid-template-columns: repeat(2, 240px); gap: 2px; }
+.mega { position: absolute; top: 100%; left: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 2px; }
 .mega a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm); font-size: var(--fs-sm); }
 .mega a:hover { background: var(--color-primary-soft); }
 .mega-group { display: grid; align-content: start; gap: 2px; }
@@ -90,7 +90,7 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
   .logo .logo-mark { width: 32px; height: 32px; }
   .navbar { gap: var(--space-5); overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: var(--fs-sm); }
   .navbar a, .navbar button.nav-item { flex-shrink: 0; }
-  .mega { position: fixed; top: 150px; left: var(--space-4); right: var(--space-4); grid-template-columns: 1fr 1fr; max-height: calc(100dvh - 230px); overflow-y: auto; }
+  .mega { position: fixed; top: 150px; left: var(--space-4); right: var(--space-4); grid-template-columns: 1fr 1fr; grid-auto-flow: row; max-height: calc(100dvh - 230px); overflow-y: auto; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 64px;
     background: rgb(255 255 255 / .94); backdrop-filter: blur(12px); border-top: var(--border); padding-bottom: env(safe-area-inset-bottom); }

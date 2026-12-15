@@ -35,6 +35,8 @@ Tips:
 - To take a product off sale for a while, turn off **Show on the website** instead of deleting it.
 - The home page is kept simple on purpose: hero, category cards and a product grid. The older sections (product rows, our farm, how it works, FAQ, newsletter…) are still there but switched off; turn any back on in Content › Home page.
 - Product rows on the home page pick products by **tag** (e.g. `fresh`, `bulk`) or by category. Add the tag to a product to put it in that row.
+  The home page's **Best Sellers** row shows products tagged `bestseller`, and **Box Deals & Hampers** shows products tagged `hamper`.
+  For a box deal, put the price of the items bought separately in **Was price** so the saving shows.
 
 ## Putting it online
 
