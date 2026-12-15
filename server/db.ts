@@ -194,7 +194,9 @@ export function seedIfEmpty() {
       if (homeRow) {
         const h = JSON.parse(homeRow.data) as SiteContent['home'];
         const add = defaultContent.home.sections.filter((s) => ['bestsellers', 'hampers'].includes(s.id) && !h.sections.some((x) => x.id === s.id));
-        const at = h.sections.findIndex((s) => s.kind === 'categories') + 1;
+        // After the product grid (or the category cards if there is no grid).
+        const grid = h.sections.findIndex((s) => s.kind === 'productGrid');
+        const at = (grid >= 0 ? grid : h.sections.findIndex((s) => s.kind === 'categories')) + 1;
         h.sections.splice(at, 0, ...add);
         db.prepare("UPDATE content SET data = ? WHERE key = 'home'").run(JSON.stringify(h));
       }
@@ -205,6 +207,23 @@ export function seedIfEmpty() {
         db.prepare("UPDATE content SET data = ? WHERE key = 'header'").run(JSON.stringify(hd));
       }
       db.exec('PRAGMA user_version = 1');
+    }
+    // Version 2 moved the Best Sellers and Box Deals rows below the product grid. Once: move them if they still sit
+    // where version 1 put them (before the grid). A row staff have moved somewhere else stays put.
+    if (version < 2) {
+      const homeRow = db.prepare("SELECT data FROM content WHERE key = 'home'").get() as { data: string } | undefined;
+      if (homeRow) {
+        const h = JSON.parse(homeRow.data) as SiteContent['home'];
+        const grid = h.sections.findIndex((s) => s.kind === 'productGrid');
+        const rows = h.sections.filter((s, i) => ['bestsellers', 'hampers'].includes(s.id) && i < grid);
+        if (rows.length) {
+          const rest = h.sections.filter((s) => !rows.includes(s));
+          rest.splice(rest.findIndex((s) => s.kind === 'productGrid') + 1, 0, ...rows);
+          h.sections = rest;
+          db.prepare("UPDATE content SET data = ? WHERE key = 'home'").run(JSON.stringify(h));
+        }
+      }
+      db.exec('PRAGMA user_version = 2');
     }
     db.exec('COMMIT');
   } catch (e) {
