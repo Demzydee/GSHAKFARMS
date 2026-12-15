@@ -2,6 +2,7 @@ import type { Category, Product } from '../types';
 import { categories, products } from '../data/catalog';
 import { delay, http, useMock } from './client';
 import { withChildren } from '../utils/categories';
+import { matchesSearch } from '../utils/search';
 
 // Expected backend endpoints:
 //   GET /categories                       -> Category[]
@@ -31,7 +32,7 @@ export function getProducts(query: ProductQuery = {}): Promise<Product[]> {
       (p) =>
         (!inCategory || inCategory.has(p.categoryId)) &&
         (!query.tag || p.tags.includes(query.tag)) &&
-        (!q || p.name.toLowerCase().includes(q) || p.categoryId.includes(q)),
+        (!q || matchesSearch(p, q)),
     ),
   );
 }

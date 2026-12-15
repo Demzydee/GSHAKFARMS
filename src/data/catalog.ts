@@ -20,6 +20,14 @@ export const categories: Category[] = [
   { id: 'livestock', name: 'Chicks & Fingerlings', blurb: 'day-old chicks, fingerlings, goats…', icon: 'bird', tint: 'orange', parentId: 'farm-supplies' },
   { id: 'tools', name: 'Tools & Equipment', blurb: 'cutlasses, sprayers, hoes…', icon: 'shovel', tint: 'slate', parentId: 'farm-supplies' },
   { id: 'kits', name: 'Starter Kits', blurb: 'poultry, garden, fish pond…', icon: 'basket', tint: 'orange', parentId: 'farm-supplies' },
+  // Branded groceries from other food companies that we resell.
+  { id: 'others', name: 'Others', blurb: 'spaghetti, butter, cooking oil, drinks…', icon: 'store', tint: 'blue' },
+  { id: 'pasta-noodles', name: 'Pasta & Noodles', blurb: 'spaghetti, macaroni, noodles…', icon: 'wheat', tint: 'orange', parentId: 'others' },
+  { id: 'oils-spreads', name: 'Oils & Spreads', blurb: 'vegetable oil, Blue Band…', icon: 'droplets', tint: 'teal', parentId: 'others' },
+  { id: 'drinks-breakfast', name: 'Drinks & Breakfast', blurb: 'Milo, Peak milk, tea, oats…', icon: 'sun', tint: 'coral', parentId: 'others' },
+  { id: 'cooking-essentials', name: 'Cooking Essentials', blurb: 'seasoning, tomato paste, sugar, Semovita…', icon: 'flame', tint: 'rose', parentId: 'others' },
+  // Gift hampers and money-saving boxes.
+  { id: 'hampers', name: 'Box Deals & Hampers', blurb: 'gift hampers and food boxes that save you money', icon: 'gift', tint: 'rose' },
 ];
 
 const names = ['Adaeze O.', 'Tunde A.', 'Halima B.', 'Chinedu E.', 'Folake M.', 'Ibrahim S.'];
@@ -45,7 +53,8 @@ type Seed = [
   name: string,
   categoryId: string,
   icon: IconName,
-  variants: [string, number][],
+  /** [label, price] or [label, price, was-price] for a box deal shown at a saving. */
+  variants: [string, number, number?][],
   tags: string[],
   badge?: Product['badge'],
   inStock?: boolean,
@@ -92,12 +101,65 @@ const seeds: Seed[] = [
   ['Backyard Poultry Starter Kit', 'kits', 'bird', [['25 birds', 68000], ['50 birds', 125000]], ['kit'], 'New'],
   ['Vegetable Garden Starter Kit', 'kits', 'greens', [['Balcony', 18500], ['Backyard', 39000]], ['kit'], 'New'],
   ['Catfish Pond Starter Kit', 'kits', 'fish', [['500 fingerlings', 95000], ['1,000 fingerlings', 178000]], ['kit']],
-  ['Family Food Box', 'vegetables', 'basket', [['Small (2–3 people)', 24500], ['Large (5–6 people)', 46000]], ['kit', 'fresh'], 'Bestseller'],
+  ['Family Food Box', 'hampers', 'basket', [['Small (2–3 people)', 24500, 27500], ['Large (5–6 people)', 46000, 52000]], ['kit', 'fresh', 'hamper', 'bestseller'], 'Bestseller'],
   ['Drip Irrigation Kit (Small)', 'tools', 'droplets', [['Up to 100 m²', 55000], ['Up to 500 m²', 180000]], ['restock']],
   // Added for the two-level catalogue: more peppers from the Goldenshak greenhouses.
   ['Red Bell Pepper (Tatashe)', 'peppers', 'flame', [['1 kg', 4800], ['5 kg', 22500], ['Crate (~15 kg)', 62000]], ['fresh'], 'In Season'],
   ['Yellow Bell Pepper', 'peppers', 'flame', [['1 kg', 5000], ['5 kg', 23500]], ['fresh'], 'New'],
+  // Others: branded groceries from other food companies.
+  ['Golden Penny Spaghetti', 'pasta-noodles', 'wheat', [['500 g pack', 1300], ['Carton (20 packs)', 25000]], ['grocery', 'bestseller'], 'Bestseller'],
+  ['Dangote Spaghetti', 'pasta-noodles', 'wheat', [['500 g pack', 1150], ['Carton (20 packs)', 22000]], ['grocery']],
+  ['Golden Penny Macaroni', 'pasta-noodles', 'wheat', [['500 g pack', 1300], ['Carton (20 packs)', 25000]], ['grocery']],
+  ['Indomie Instant Noodles (Chicken)', 'pasta-noodles', 'package', [['Pack of 10 (70 g)', 3200], ['Carton (40 packs)', 12000]], ['grocery']],
+  ['Kings Vegetable Oil', 'oils-spreads', 'droplets', [['1 litre', 3800], ['3 litres', 10500], ['5 litres', 17000]], ['grocery', 'bestseller'], 'Bestseller'],
+  ['Blue Band Spread for Bread', 'oils-spreads', 'package', [['250 g', 1800], ['450 g', 3200], ['900 g', 6000]], ['grocery', 'bestseller'], 'Bestseller'],
+  ['Peak Full Cream Milk Powder', 'drinks-breakfast', 'package', [['400 g refill', 4500], ['900 g tin', 11000]], ['grocery']],
+  ['Milo Chocolate Malt Drink', 'drinks-breakfast', 'package', [['400 g refill', 4200], ['800 g refill', 8000]], ['grocery']],
+  ['Lipton Yellow Label Tea', 'drinks-breakfast', 'leaf', [['25 tea bags', 1500], ['100 tea bags', 5000]], ['grocery']],
+  ['Quaker Oats', 'drinks-breakfast', 'wheat', [['500 g', 3500], ['1 kg', 6500]], ['grocery'], 'New'],
+  ['Maggi Star Seasoning Cubes', 'cooking-essentials', 'package', [['50 cubes', 1200], ['100 cubes', 2300]], ['grocery']],
+  ['Gino Tomato Paste', 'cooking-essentials', 'cherry', [['210 g tin', 900], ['Pack of 12 tins', 10200]], ['grocery']],
+  ['Semovita', 'cooking-essentials', 'wheat', [['1 kg', 2200], ['2 kg', 4200], ['10 kg', 20000]], ['grocery']],
+  ['Dangote Granulated Sugar', 'cooking-essentials', 'package', [['500 g', 1100], ['1 kg', 2100]], ['grocery']],
+  // Box deals and hampers: beautifully packed gift boxes, priced below the items bought one by one.
+  ['Christmas Celebration Hamper', 'hampers', 'gift', [['Standard', 45000, 52000], ['Deluxe', 85000, 98000]], ['hamper', 'bestseller'], 'Bestseller'],
+  ['Classic Gift Hamper', 'hampers', 'gift', [['Small', 25000, 29000], ['Large', 48000, 55000]], ['hamper'], 'New'],
+  ['Breakfast Hamper', 'hampers', 'gift', [['One box', 32000, 36500]], ['hamper']],
+  ['Pantry Essentials Box', 'hampers', 'basket', [['Small', 38000, 43000], ['Family', 72000, 82000]], ['hamper']],
+  ['Fresh Fruit Hamper', 'hampers', 'basket', [['Medium', 22000, 25000], ['Large', 35000, 40000]], ['hamper', 'fresh'], 'In Season'],
 ];
+
+/** Written descriptions for the products that need more than the standard text. */
+const descriptions: Record<string, string> = {
+  'Christmas Celebration Hamper':
+    'A festive gift box, wrapped with ribbon and a gift card for your message. Perfect for family, friends, staff and clients this season.\n\n' +
+    'Standard: 5 kg local rice, Golden Penny spaghetti, Kings vegetable oil (1 litre), Peak milk powder, Milo, Lipton tea, Blue Band and a crate of farm eggs. ' +
+    'Deluxe adds a dressed broiler chicken, a basket of fresh fruit and more of everything. Costs less than buying each item on its own.',
+  'Classic Gift Hamper':
+    'A neatly wrapped gift box of everyday favourites, finished with ribbon and a gift tag. A thoughtful present for birthdays, thank-yous and visits.\n\n' +
+    'Small: spaghetti, vegetable oil, Milo, Peak milk, tea and seasoning. Large: double the groceries plus rice and fresh fruit.',
+  'Breakfast Hamper':
+    'Everything for easy breakfasts in one pretty box: Milo, Peak milk powder, Lipton tea, Quaker oats, Blue Band, sugar and a crate of farm eggs. ' +
+    'A lovely gift for new parents, newlyweds or anyone starting a new home.',
+  'Pantry Essentials Box':
+    'Stock up the kitchen in one order and save: local rice, spaghetti, vegetable oil, tomato paste, seasoning cubes, Semovita, sugar and beans.\n\n' +
+    'Small suits 2–3 people for about two weeks. Family suits 5–6 people.',
+  'Fresh Fruit Hamper':
+    'A woven basket of the season\'s best fruit from our farm and partner growers: pineapple, pawpaw, sweet oranges, watermelon and more, wrapped and ready to give.',
+  'Blue Band Spread for Bread':
+    'Blue Band (Blueband) spread: the soft, creamy butter-style spread for bread, toast and baking. Buy one tub for the house or the big 900 g tub for the family.\n\n' +
+    'Placeholder description: confirm the pack sizes and prices with the supplier.',
+  'Kings Vegetable Oil':
+    'Kings pure vegetable oil for frying, stews and baking. Light, clear and cholesterol-free, in bottles for the home and 5 litre kegs for bigger kitchens.\n\n' +
+    'Placeholder description: confirm the pack sizes and prices with the supplier.',
+  'Family Food Box':
+    'Fresh vegetables, peppers, tomatoes, onions, eggs and fruit for the week, packed in one box and delivered to your door. Cheaper than buying each item separately.',
+};
+
+/** Branded groceries are made by other companies: describe them as items we stock, not grow. */
+const groceryText = (name: string) =>
+  `${name}, the brand you know, sold in the sizes below. Buy a single pack for the house or a carton for your shop or kitchen, and get it delivered with your farm produce.\n\n` +
+  `Placeholder description: replace with the pack size details and current price list once confirmed with the supplier.`;
 
 function slugify(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -105,7 +167,7 @@ function slugify(s: string) {
 
 export const products: Product[] = seeds.map(([name, categoryId, icon, vs, tags, badge, inStock = true], i) => {
   const slug = slugify(name);
-  const variants: Variant[] = vs.map(([label, price], j) => ({ id: `${slug}-v${j}`, label, price }));
+  const variants: Variant[] = vs.map(([label, price, compareAt], j) => ({ id: `${slug}-v${j}`, label, price, ...(compareAt ? { compareAt } : {}) }));
   const reviews = reviewsFor(i, (i % 4) + 1);
   const rating = reviews.length
     ? Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10
@@ -123,12 +185,12 @@ export const products: Product[] = seeds.map(([name, categoryId, icon, vs, tags,
     variants,
     reviews,
     rating,
-    description: name.startsWith('Bell Peppers')
+    description: descriptions[name] ?? (tags.includes('grocery') ? groceryText(name) : null) ?? (name.startsWith('Bell Peppers')
       ? 'Red, yellow and green bell peppers grown in our own greenhouses and shade-net houses, hand-picked at the right ripeness and packed in crates straight from the farm.\n\n' +
         'Sweet, crunchy and thick-walled: great for stir-fries, stews, salads and grilling. Sold by weight or by the crate for restaurants and resellers.'
       : `${name} from Goldenshak Farms and our partner growers. Sorted, cleaned and packed to order so it reaches you in good condition. ` +
       `Pick the size that fits your kitchen, shop or farm. Part of our ${catName} range.\n\n` +
-      `Placeholder description: replace with real product details, storage tips and sourcing notes once the catalogue is finalised.`,
+      `Placeholder description: replace with real product details, storage tips and sourcing notes once the catalogue is finalised.`),
   };
 });
 
@@ -146,7 +208,10 @@ const categoryPhotos: Record<string, string> = {
   vegetables: 'products/ugwu-fluted-pumpkin-leaves', fruits: 'products/pineapple', 'grains-tubers': 'products/local-rice-parboiled',
   'poultry-eggs': 'products/farm-eggs', 'meat-livestock': 'products/beef-boneless', fish: 'products/fresh-tilapia',
   seeds: 'products/pepper-seedlings-tray', fertilizers: 'products/npk-15-15-15-fertilizer', feeds: 'products/layer-mash-feed',
-  tools: 'products/garden-hoe', kits: 'products/family-food-box',
+  tools: 'products/garden-hoe', kits: 'products/backyard-poultry-starter-kit',
+  others: 'banners/groceries-wide', hampers: 'banners/hampers-wide',
+  'pasta-noodles': 'products/golden-penny-spaghetti', 'oils-spreads': 'products/kings-vegetable-oil',
+  'drinks-breakfast': 'products/milo-chocolate-malt-drink', 'cooking-essentials': 'products/maggi-star-seasoning-cubes',
 };
 for (const c of categories) c.image = categoryPhotos[c.id];
 
@@ -163,6 +228,8 @@ export interface Collection {
 }
 
 export const collections: Collection[] = [
+  { id: 'bestsellers', title: 'Best Sellers', subtitle: 'What our customers order most.', tag: 'bestseller' },
+  { id: 'hampers', title: 'Box Deals & Hampers', subtitle: 'Beautifully packed gift boxes that cost less than buying each item.', tag: 'hamper' },
   { id: 'kit', title: 'Starter Kits & Food Boxes', subtitle: 'Everything you need in one box, for your kitchen or your new farm project.', tag: 'kit', isNew: true },
   { id: 'fresh', title: 'Fresh From the Farm', subtitle: 'Harvested this week: vegetables, fruit, eggs and meat.', tag: 'fresh', promo: true },
   { id: 'bulk', title: 'Buy in Bulk, Save More', subtitle: 'Grains, feed and fertilizer in bigger bags at a better price per kilo.', tag: 'bulk' },

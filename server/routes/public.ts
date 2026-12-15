@@ -5,6 +5,7 @@ import { Readable } from 'node:stream';
 import { Hono } from 'hono';
 import { applyCoupon, deliveryFee, lagosToday } from '../../src/content/pricing.ts';
 import type { CheckoutPayload, Order } from '../../src/types.ts';
+import { matchesSearch } from '../../src/utils/search.ts';
 import {
   checkPassword, clearFailures, clientIp, consumeResetToken, createResetToken, currentCustomer, endAllCustomerSessions, endCustomerSession,
   hashPassword, passwordProblem, recordFailure, resetTokenValid, siteUrl, startCustomerSession, tooManyAttempts,
@@ -56,7 +57,7 @@ publicApi.get('/products', (c) => {
     visibleCats.has(p.categoryId) &&
     (!inCategory || inCategory.has(p.categoryId)) &&
     (!tag || p.tags.includes(tag)) &&
-    (!q || p.name.toLowerCase().includes(q) || p.categoryId.includes(q)));
+    (!q || matchesSearch(p, q)));
   return c.json(list.map(publicProduct));
 });
 

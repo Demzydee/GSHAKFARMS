@@ -174,6 +174,38 @@ export function seedIfEmpty() {
       if (h.deal && !h.deal.photos?.length) { h.deal.photos = defaultContent.home.deal.photos; delete h.deal.icons; changed = true; }
       if (changed) db.prepare("UPDATE content SET data = ? WHERE key = 'home'").run(JSON.stringify(h));
     }
+    // Version 1 added the "Others" groceries and "Box Deals & Hampers" categories, a Best Sellers row and a Box Deals row.
+    // Once, for a database made before that: add whatever is missing, so items staff delete later stay deleted.
+    const version = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
+    if (version < 1) {
+      const NEW_GROUPS = ['others', 'hampers'];
+      const isNew = (id: string | undefined) => !!id && (NEW_GROUPS.includes(id) || NEW_GROUPS.includes(seedCategories.find((c) => c.id === id)?.parentId ?? ''));
+      const haveCats = new Set(listCategories(true).map((c) => c.id));
+      for (const c of seedCategories) if (isNew(c.id) && !haveCats.has(c.id)) saveCategory({ ...c, visible: true });
+      const haveProducts = listProducts(true);
+      for (const p of seedProducts) {
+        if (!isNew(p.categoryId) || haveProducts.some((x) => x.id === p.id || x.slug === p.slug)) continue;
+        saveProduct({ ...p, published: true });
+      }
+      // The Family Food Box moves to the hampers from where it started (Vegetables or Starter Kits), if staff haven't moved it since.
+      const box = haveProducts.find((x) => x.slug === 'family-food-box');
+      if (box && ['vegetables', 'kits'].includes(box.categoryId)) saveProduct({ ...box, categoryId: 'hampers', tags: [...new Set([...box.tags, 'hamper'])] });
+      const homeRow = db.prepare("SELECT data FROM content WHERE key = 'home'").get() as { data: string } | undefined;
+      if (homeRow) {
+        const h = JSON.parse(homeRow.data) as SiteContent['home'];
+        const add = defaultContent.home.sections.filter((s) => ['bestsellers', 'hampers'].includes(s.id) && !h.sections.some((x) => x.id === s.id));
+        const at = h.sections.findIndex((s) => s.kind === 'categories') + 1;
+        h.sections.splice(at, 0, ...add);
+        db.prepare("UPDATE content SET data = ? WHERE key = 'home'").run(JSON.stringify(h));
+      }
+      const headerRow = db.prepare("SELECT data FROM content WHERE key = 'header'").get() as { data: string } | undefined;
+      if (headerRow) {
+        const hd = JSON.parse(headerRow.data) as SiteContent['header'];
+        for (const l of defaultContent.header.links) if (/category=(others|hampers)$/.test(l.to) && !hd.links.some((x) => x.to === l.to)) hd.links.push(l);
+        db.prepare("UPDATE content SET data = ? WHERE key = 'header'").run(JSON.stringify(hd));
+      }
+      db.exec('PRAGMA user_version = 1');
+    }
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');
