@@ -59,14 +59,14 @@ export const defaultContent: SiteContent = {
     deal: { title: 'Up to 15% off fresh produce', subtitle: 'Ends Sunday night', link: '/shop?tag=fresh', countdown: true,
       photos: [{ image: 'products/farm-eggs', alt: 'Farm eggs' }, { image: 'products/fresh-tomatoes', alt: 'Fresh tomatoes' }, { image: 'products/ugwu-fluted-pumpkin-leaves', alt: 'Ugwu leaves' }] },
     sections: [
-      // Kept simple on purpose: categories, best sellers, box deals, then all products. The other sections are switched off; staff can turn them
+      // Kept simple on purpose: categories, all products, then best sellers and box deals. The other sections are switched off; staff can turn them
       // back on in Admin › Content › Home page.
       { id: 'categories', kind: 'categories', enabled: true, title: 'Shop by category' },
+      { id: 'products', kind: 'productGrid', enabled: true, title: 'Our products', count: 12 },
       { id: 'bestsellers', kind: 'collection', enabled: true, title: 'Best Sellers', subtitle: 'What our customers order most.',
         tag: 'bestseller', categories: [], isNew: false, showDeal: false },
       { id: 'hampers', kind: 'collection', enabled: true, title: 'Box Deals & Hampers', subtitle: 'Beautifully packed gift boxes that cost less than buying each item.',
         tag: 'hamper', categories: [], isNew: true, showDeal: false },
-      { id: 'products', kind: 'productGrid', enabled: true, title: 'Our products', count: 12 },
       { id: 'kit', kind: 'collection', enabled: false, title: 'Starter Kits & Food Boxes', subtitle: 'Everything you need in one box, for your kitchen or your new farm project.',
         tag: 'kit', categories: [], isNew: true, showDeal: false },
       { id: 'our-farm', kind: 'ourFarm', enabled: false, eyebrow: 'Our farm', title: 'Grown by us, not just sold by us.',
