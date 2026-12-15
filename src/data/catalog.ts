@@ -141,7 +141,7 @@ for (const p of products) p.image = farmPhotos[p.slug] ?? `products/${p.slug}`;
 
 // Category card photos (reuse product photos so each category shows real produce).
 const categoryPhotos: Record<string, string> = {
-  'fresh-produce': 'farm/peppers-square', 'farm-supplies': 'products/pepper-seedlings-tray',
+  'fresh-produce': 'banners/fresh-produce-wide', 'farm-supplies': 'banners/farm-inputs-wide',
   peppers: 'products/red-bell-pepper-tatashe', livestock: 'products/day-old-chicks',
   vegetables: 'products/ugwu-fluted-pumpkin-leaves', fruits: 'products/pineapple', 'grains-tubers': 'products/local-rice-parboiled',
   'poultry-eggs': 'products/farm-eggs', 'meat-livestock': 'products/beef-boneless', fish: 'products/fresh-tilapia',

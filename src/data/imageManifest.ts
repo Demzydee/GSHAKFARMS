@@ -2,6 +2,7 @@
 export const bundledImages: Record<string, number[]> = {
   'banners/bulk-wide': [800, 1600],
   'banners/farm-inputs-wide': [800, 1600],
+  'banners/fresh-produce-wide': [800, 1600],
   'farm/net-portrait': [600, 1000],
   'farm/net-wide': [800, 1600],
   'farm/peppers-square': [400, 800],
