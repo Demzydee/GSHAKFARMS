@@ -56,6 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="product-card">
       <div className="pc-media">
         {product.badge && <span className={`badge ${badgeClass(product.badge)}`}>{product.badge}</span>}
+        {!single && product.variants.some((v) => wasPrice(v)) && <span className="sale-tag on-media">Sale</span>}
         <Link to={`/products/${product.slug}`} tabIndex={-1} aria-hidden>
           <Placeholder icon={product.icon} categoryId={product.categoryId} image={product.image} alt={product.name} />
         </Link>
@@ -91,7 +92,6 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="pc-price">
         {priceRange(product.variants.map((v) => v.price))}
         {single && wasPrice(product.variants[0]) && <s className="was">{wasPrice(product.variants[0])}</s>}
-        {!single && product.variants.some((v) => wasPrice(v)) && <span className="sale-tag">Sale</span>}
       </div>
       {product.inStock && !single ? (
         <Popover.Root open={openOpts} onOpenChange={setOpenOpts}>

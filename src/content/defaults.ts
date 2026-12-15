@@ -30,22 +30,26 @@ export const defaultContent: SiteContent = {
   },
 
   footer: {
-    blurb: 'Fresh farm produce for your home and reliable inputs for your farm, delivered to your door.',
+    blurb: 'From our greenhouses to your table. Goldenshak Farms grows and hand-picks fresh produce, curates trusted pantry brands and gift hampers, and supplies quality inputs to growers across Nigeria.',
     shopColumnTitle: 'Shop',
-    shopColumnCount: 6,
+    shopColumnCount: 4,
     columns: [
-      { title: 'Company', links: [{ label: 'About Us', to: '/about' }, { label: 'Contact Us', to: '/contact' }, { label: 'FAQ', to: '/faq' }] },
-      { title: 'Policies', links: [
-        { label: 'Returns & Refunds', to: '/policies/returns' }, { label: 'Delivery', to: '/policies/delivery' },
-        { label: 'Privacy', to: '/policies/privacy' }, { label: 'Terms & Conditions', to: '/policies/terms' },
+      { title: 'Company', links: [
+        { label: 'Our story', to: '/about' }, { label: 'Wholesale & bulk supply', to: '/contact?topic=wholesale' },
+        { label: 'Corporate gifting', to: '/contact?topic=partnership' }, { label: 'Farm input advisory', to: '/contact?topic=farm-inputs' },
+        { label: 'Contact us', to: '/contact' },
       ] },
-      { title: 'Help', links: [
-        { label: 'Order help', to: '/contact?topic=order' }, { label: 'Wholesale & bulk', to: '/contact?topic=wholesale' },
-        { label: 'Farm inputs advice', to: '/contact?topic=farm-inputs' }, { label: 'Create an account', to: '/register' },
+      { title: 'Customer care', links: [
+        { label: 'Order support', to: '/contact?topic=order' }, { label: 'Delivery information', to: '/policies/delivery' },
+        { label: 'Returns & refunds', to: '/policies/returns' }, { label: 'Frequently asked questions', to: '/faq' },
+        { label: 'Create an account', to: '/register' },
+      ] },
+      { title: 'Legal', links: [
+        { label: 'Privacy policy', to: '/policies/privacy' }, { label: 'Terms & conditions', to: '/policies/terms' },
       ] },
     ],
     copyright: '© {year} Goldenshak Farms. All rights reserved.',
-    tagline: 'Made in Nigeria 🇳🇬',
+    tagline: 'Proudly grown in Nigeria 🇳🇬',
   },
 
   home: {
