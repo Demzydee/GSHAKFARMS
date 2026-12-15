@@ -85,13 +85,22 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
   .account-btn .hdr-label { display: none; }
   .hdr-item { min-width: 0; }
   .header .cart-btn { display: none; }
-  .announce p { display: none; }
+  /* Announcement: short message, code and copy icon on one line, clear of the close button. */
+  .announce .container { justify-content: flex-start; gap: var(--space-3); padding-right: calc(var(--gutter) + 28px); }
+  .announce p { font-size: var(--fs-xs); line-height: 1.3; min-width: 0; }
+  .announce .coupon { flex-shrink: 0; font-size: var(--fs-xs); }
+  .announce .copy-label { display: none; }
   .logo-word { font-size: 21px; }
   .logo .logo-mark { width: 32px; height: 32px; }
   .navbar { gap: var(--space-5); overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: var(--fs-sm); }
   .navbar a, .navbar button.nav-item { flex-shrink: 0; }
   .mega { position: fixed; top: 150px; left: var(--space-4); right: var(--space-4); grid-template-columns: 1fr 1fr; grid-auto-flow: row; max-height: calc(100dvh - 230px); overflow-y: auto; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  /* Footer: brand on its own row, then the link columns two by two, all on one left edge. */
+  .footer { padding-top: var(--space-10); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-6); }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+  .footer-blurb { max-width: 46ch; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 64px;
     background: rgb(255 255 255 / .94); backdrop-filter: blur(12px); border-top: var(--border); padding-bottom: env(safe-area-inset-bottom); }
   .bottom-nav a, .bottom-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;

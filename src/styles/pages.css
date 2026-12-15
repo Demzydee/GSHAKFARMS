@@ -250,6 +250,7 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
   .card { padding: var(--space-5); }
   .about-grid { grid-template-columns: 1fr 1fr; }
   .about-grid img:last-child { display: none; }
+  .field-narrow { max-width: none; }
 }
 
 /* ---------- Design system reference page (/design-system) ---------- */

@@ -15,8 +15,8 @@ export function AnnouncementBar() {
         <p>{announcement.text}</p>
         {code && <div className="coupon">
           <span>{code}</span>
-          <button onClick={() => copyText(code).then((ok) => (ok ? toast.success('Code copied', { description: 'Paste it at checkout.' }) : toast(`Your code is ${code}`, { description: 'Enter it at checkout.' })))}>
-            <Copy size={14} /> Copy
+          <button aria-label={`Copy code ${code}`} onClick={() => copyText(code).then((ok) => (ok ? toast.success('Code copied', { description: 'Paste it at checkout.' }) : toast(`Your code is ${code}`, { description: 'Enter it at checkout.' })))}>
+            <Copy size={14} /> <span className="copy-label">Copy</span>
           </button>
         </div>}
         <button
