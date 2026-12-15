@@ -15,6 +15,7 @@ import { sendMail } from '../mail.ts';
 import { mediaPath } from '../media.ts';
 import { applyTransaction, initializePayment, loadOrder, PaystackError, validSignature, verifyTransaction, type PaystackTransaction } from '../paystack.ts';
 import { money } from '../../src/utils/format.ts';
+import { withChildren } from '../../src/utils/categories.ts';
 
 export const publicApi = new Hono();
 
@@ -36,15 +37,24 @@ publicApi.get('/content', (c) => {
   return c.json(getAllContent());
 });
 
-publicApi.get('/categories', (c) => c.json(listCategories().map(({ visible: _v, ...rest }) => rest)));
+/** Shown categories, leaving out subcategories whose top-level category is hidden. */
+function shownCategories() {
+  const hidden = new Set(listCategories(true).filter((x) => x.visible === false).map((x) => x.id));
+  return listCategories().filter((x) => !x.parentId || !hidden.has(x.parentId));
+}
+
+publicApi.get('/categories', (c) => c.json(shownCategories().map(({ visible: _v, ...rest }) => rest)));
 
 publicApi.get('/products', (c) => {
   const { category, tag } = c.req.query();
   const q = c.req.query('q')?.trim().toLowerCase();
-  const visibleCats = new Set(listCategories().map((x) => x.id));
+  const cats = shownCategories();
+  const visibleCats = new Set(cats.map((x) => x.id));
+  // A top-level category also shows the products in its subcategories.
+  const inCategory = category ? withChildren(cats, category) : undefined;
   const list = listProducts().filter((p) =>
     visibleCats.has(p.categoryId) &&
-    (!category || p.categoryId === category) &&
+    (!inCategory || inCategory.has(p.categoryId)) &&
     (!tag || p.tags.includes(tag)) &&
     (!q || p.name.toLowerCase().includes(q) || p.categoryId.includes(q)));
   return c.json(list.map(publicProduct));

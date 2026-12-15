@@ -9,6 +9,7 @@ import { ProductCard } from '../components/ProductCard';
 import { GridSkeleton } from '../components/Skeleton';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { money } from '../utils/format';
+import { childrenOf, rootOf, topLevel, treeOrder } from '../utils/categories';
 
 type Sort = 'featured' | 'price-asc' | 'price-desc' | 'rating';
 const PRICE_BANDS = [
@@ -51,7 +52,19 @@ export function Shop() {
     return out;
   }, [data, band, inStockOnly, minRating, sort]);
 
-  const catName = categories.find((c) => c.id === category)?.name;
+  const cat = categories.find((c) => c.id === category);
+  const catName = cat?.name;
+  const parent = cat?.parentId ? categories.find((c) => c.id === cat.parentId) : undefined;
+  // Chips: the main categories, then the subcategories of whichever one is chosen.
+  const group = rootOf(categories, category);
+  const subs = group ? childrenOf(categories, group.id) : [];
+  const keep = (extra: Record<string, string>) => {
+    const next = new URLSearchParams(params);
+    next.delete('category');
+    for (const [k, v] of Object.entries(extra)) next.set(k, v);
+    const qs = next.toString();
+    return qs ? `/shop?${qs}` : '/shop';
+  };
   const heading = q ? `Results for “${q}”` : tag ? sections.flatMap((c) => (c.kind === 'collection' && c.tag === tag ? [c.title] : []))[0] ?? `Tagged “${tag}”` : catName ?? 'All products';
   const chips = [
     band && { k: 'price', label: PRICE_BANDS.find((b) => b.id === band)?.label },
@@ -64,8 +77,8 @@ export function Shop() {
       <fieldset>
         <legend>Category</legend>
         <Link to="/shop" className={!category ? 'on' : ''}>All categories</Link>
-        {categories.map((c) => (
-          <Link key={c.id} to={`/shop?category=${c.id}`} className={category === c.id ? 'on' : ''}>
+        {treeOrder(categories).map((c) => (
+          <Link key={c.id} to={`/shop?category=${c.id}`} className={`${category === c.id ? 'on' : ''} ${c.parentId ? 'sub-link' : ''}`}>
             <CatalogIcon name={c.icon} size={16} className="menu-icon" /> {c.name}
           </Link>
         ))}
@@ -98,7 +111,8 @@ export function Shop() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Shop', to: category || q || tag ? '/shop' : undefined }, ...(category || q || tag ? [{ label: heading ?? '' }] : [])]} />
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Shop', to: category || q || tag ? '/shop' : undefined },
+        ...(parent ? [{ label: parent.name, to: `/shop?category=${parent.id}` }] : []), ...(category || q || tag ? [{ label: heading ?? '' }] : [])]} />
       <div className="shop-head">
         <div>
           <h1 className="page-title">{heading}</h1>
@@ -130,6 +144,24 @@ export function Shop() {
           </label>
         </div>
       </div>
+      {!q && !tag && topLevel(categories).length > 0 && (
+        <nav aria-label="Categories">
+          <div className="cat-chips">
+            <Link to={keep({})} className={!category ? 'on' : ''} aria-current={!category ? 'page' : undefined}>All</Link>
+            {topLevel(categories).map((t) => (
+              <Link key={t.id} to={keep({ category: t.id })} className={group?.id === t.id ? 'on' : ''} aria-current={category === t.id ? 'page' : undefined}>{t.name}</Link>
+            ))}
+          </div>
+          {subs.length > 0 && (
+            <div className="cat-chips sub">
+              <Link to={keep({ category: group!.id })} className={category === group!.id ? 'on' : ''}>All {group!.name.toLowerCase()}</Link>
+              {subs.map((c) => (
+                <Link key={c.id} to={keep({ category: c.id })} className={category === c.id ? 'on' : ''} aria-current={category === c.id ? 'page' : undefined}>{c.name}</Link>
+              ))}
+            </div>
+          )}
+        </nav>
+      )}
       {chips.length > 0 && (
         <div className="chips">
           {chips.map((c) => (

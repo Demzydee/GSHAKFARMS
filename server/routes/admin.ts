@@ -197,7 +197,17 @@ function cleanCategory(raw: unknown, fixedId?: string): StoredCategory {
   const v = validate<StoredCategory & { icon: string }>(categorySchema, raw);
   const id = fixedId ?? slugify(v.id || v.name);
   if (!id) throw new ValidationError('Web address', 'needs at least one letter or number');
-  return { ...v, id, icon: (v.icon || 'package') as StoredCategory['icon'], tint: v.tint || 'slate', image: v.image || undefined };
+  // Two levels only: a subcategory's parent must be an existing top-level category, and a category that has
+  // subcategories of its own can't be moved under another one.
+  const all = listCategories(true);
+  const parentId = v.parentId || undefined;
+  if (parentId) {
+    const parent = all.find((x) => x.id === parentId);
+    if (!parent || parent.id === id) throw new ValidationError('Sits under', 'must be another top-level category');
+    if (parent.parentId) throw new ValidationError('Sits under', `${parent.name} is itself a subcategory: pick a top-level category`);
+    if (all.some((x) => x.parentId === id)) throw new ValidationError('Sits under', 'this category has subcategories of its own, so it must stay top-level');
+  }
+  return { ...v, id, parentId, icon: (v.icon || 'package') as StoredCategory['icon'], tint: v.tint || 'slate', image: v.image || undefined };
 }
 adminApi.post('/categories', async (c) => {
   const cat = cleanCategory(await body(c));
@@ -218,6 +228,8 @@ adminApi.delete('/categories/:id', (c) => {
   const id = c.req.param('id');
   const used = (db.prepare('SELECT COUNT(*) n FROM products WHERE category_id = ?').get(id) as { n: number }).n;
   if (used) return c.json(err(`${used} product${used === 1 ? ' is' : 's are'} still in this category. Move or delete them first.`), 409);
+  const subs = listCategories(true).filter((x) => x.parentId === id).length;
+  if (subs) return c.json(err(`${subs} subcategor${subs === 1 ? 'y sits' : 'ies sit'} under this category. Move or delete them first.`), 409);
   const cat = listCategories(true).find((x) => x.id === id);
   db.prepare('DELETE FROM categories WHERE id = ?').run(id);
   logActivity(c.get('admin').name, 'deleted category', cat?.name ?? id);

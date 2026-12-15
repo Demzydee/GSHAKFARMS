@@ -4,17 +4,22 @@ import type { Category, Product, Review, Variant } from '../types';
 import type { IconName } from '../ui/icons';
 
 export const categories: Category[] = [
-  { id: 'vegetables', name: 'Vegetables', blurb: 'ugwu, waterleaf, okra, carrots…', icon: 'greens', tint: 'green' },
-  { id: 'fruits', name: 'Fruits', blurb: 'pineapple, pawpaw, oranges…', icon: 'citrus', tint: 'teal' },
-  { id: 'grains-tubers', name: 'Grains & Tubers', blurb: 'rice, maize, yam, cassava…', icon: 'wheat', tint: 'orange' },
-  { id: 'poultry-eggs', name: 'Poultry & Eggs', blurb: 'crates of eggs, broilers…', icon: 'egg', tint: 'coral' },
-  { id: 'meat-livestock', name: 'Meat & Livestock', blurb: 'goat, beef, live animals…', icon: 'beef', tint: 'rose' },
-  { id: 'fish', name: 'Fish & Aquaculture', blurb: 'catfish, tilapia, fingerlings…', icon: 'fish', tint: 'blue' },
-  { id: 'seeds', name: 'Seeds & Seedlings', blurb: 'maize seed, pepper seedlings…', icon: 'sprout', tint: 'green' },
-  { id: 'fertilizers', name: 'Fertilizers & Agrochem', blurb: 'NPK, urea, organic manure…', icon: 'flask', tint: 'lilac' },
-  { id: 'feeds', name: 'Animal Feed', blurb: 'layer mash, fish feed…', icon: 'package-open', tint: 'teal' },
-  { id: 'tools', name: 'Farm Tools & Equipment', blurb: 'cutlasses, sprayers, hoes…', icon: 'shovel', tint: 'slate' },
-  { id: 'kits', name: 'Starter Kits', blurb: 'poultry, garden, fish pond…', icon: 'basket', tint: 'orange' },
+  // Two top-level groups, each with its own subcategories (parentId).
+  { id: 'fresh-produce', name: 'Fresh Farm Produce', blurb: 'grains, peppers, vegetables, fruits…', icon: 'greens', tint: 'green' },
+  { id: 'grains-tubers', name: 'Grains & Tubers', blurb: 'rice, maize, beans, yam…', icon: 'wheat', tint: 'orange', parentId: 'fresh-produce' },
+  { id: 'peppers', name: 'Peppers', blurb: 'bell peppers, tatashe, scotch bonnet…', icon: 'flame', tint: 'coral', parentId: 'fresh-produce' },
+  { id: 'vegetables', name: 'Vegetables', blurb: 'ugwu, okra, tomatoes, onions…', icon: 'greens', tint: 'green', parentId: 'fresh-produce' },
+  { id: 'fruits', name: 'Fruits', blurb: 'pineapple, pawpaw, oranges…', icon: 'citrus', tint: 'teal', parentId: 'fresh-produce' },
+  { id: 'poultry-eggs', name: 'Poultry & Eggs', blurb: 'crates of eggs, broilers…', icon: 'egg', tint: 'coral', parentId: 'fresh-produce' },
+  { id: 'meat-livestock', name: 'Meat', blurb: 'goat meat, beef…', icon: 'beef', tint: 'rose', parentId: 'fresh-produce' },
+  { id: 'fish', name: 'Fish', blurb: 'catfish, tilapia…', icon: 'fish', tint: 'blue', parentId: 'fresh-produce' },
+  { id: 'farm-supplies', name: 'Farm Supplies', blurb: 'seeds, feed, fertilizer, tools…', icon: 'tractor', tint: 'lilac' },
+  { id: 'seeds', name: 'Seeds & Seedlings', blurb: 'maize seed, pepper seedlings…', icon: 'sprout', tint: 'green', parentId: 'farm-supplies' },
+  { id: 'fertilizers', name: 'Fertilizers', blurb: 'NPK, urea, organic manure…', icon: 'flask', tint: 'lilac', parentId: 'farm-supplies' },
+  { id: 'feeds', name: 'Animal Feed', blurb: 'layer mash, fish feed…', icon: 'package-open', tint: 'teal', parentId: 'farm-supplies' },
+  { id: 'livestock', name: 'Chicks & Fingerlings', blurb: 'day-old chicks, fingerlings, goats…', icon: 'bird', tint: 'orange', parentId: 'farm-supplies' },
+  { id: 'tools', name: 'Tools & Equipment', blurb: 'cutlasses, sprayers, hoes…', icon: 'shovel', tint: 'slate', parentId: 'farm-supplies' },
+  { id: 'kits', name: 'Starter Kits', blurb: 'poultry, garden, fish pond…', icon: 'basket', tint: 'orange', parentId: 'farm-supplies' },
 ];
 
 const names = ['Adaeze O.', 'Tunde A.', 'Halima B.', 'Chinedu E.', 'Folake M.', 'Ibrahim S.'];
@@ -49,9 +54,9 @@ type Seed = [
 const seeds: Seed[] = [
   ['Ugwu (Fluted Pumpkin Leaves)', 'vegetables', 'greens', [['Small bunch', 600], ['Large bunch', 1100], ['Bag', 9500]], ['fresh'], 'In Season'],
   ['Fresh Tomatoes', 'vegetables', 'cherry', [['1 kg', 1800], ['Small basket', 9500], ['Big basket', 42000]], ['fresh'], 'Off Season'],
-  ['Scotch Bonnet Pepper', 'vegetables', 'flame', [['500 g', 1400], ['1 kg', 2600], ['Paint bucket', 14000]], ['fresh'], 'In Season'],
+  ['Scotch Bonnet Pepper', 'peppers', 'flame', [['500 g', 1400], ['1 kg', 2600], ['Paint bucket', 14000]], ['fresh'], 'In Season'],
   ['Red Onions', 'vegetables', 'onion', [['1 kg', 1500], ['5 kg', 7000], ['Half bag', 52000]], ['fresh', 'bulk']],
-  ['Bell Peppers (Mixed Colours)', 'vegetables', 'flame', [['1 kg', 4500], ['5 kg', 21000], ['Crate (~15 kg)', 58000]], ['fresh', 'bestseller'], 'Bestseller'],
+  ['Bell Peppers (Mixed Colours)', 'peppers', 'flame', [['1 kg', 4500], ['5 kg', 21000], ['Crate (~15 kg)', 58000]], ['fresh', 'bestseller'], 'Bestseller'],
   ['Okra', 'vegetables', 'leaf', [['500 g', 900], ['1 kg', 1700]], ['fresh'], 'In Season'],
   ['Carrots', 'vegetables', 'carrot', [['1 kg', 1600], ['5 kg', 7500]], ['fresh']],
   ['Pineapple', 'fruits', 'palm', [['1 piece', 1200], ['5 pieces', 5500]], ['fresh'], 'In Season'],
@@ -65,13 +70,13 @@ const seeds: Seed[] = [
   ['Brown Beans', 'grains-tubers', 'bean', [['1 kg', 2200], ['10 kg', 21000], ['50 kg', 100000]], ['bulk']],
   ['Farm Eggs', 'poultry-eggs', 'egg', [['Half crate', 3000], ['1 crate', 5800], ['5 crates', 28000]], ['fresh', 'bestseller'], 'Bestseller'],
   ['Broiler Chicken (Dressed)', 'poultry-eggs', 'drumstick', [['1 bird (~1.8 kg)', 9500], ['3 birds', 27500]], ['fresh']],
-  ['Day-old Chicks', 'poultry-eggs', 'bird', [['10 chicks', 9000], ['50 chicks', 43000], ['100 chicks', 84000]], ['restock'], 'New'],
+  ['Day-old Chicks', 'livestock', 'bird', [['10 chicks', 9000], ['50 chicks', 43000], ['100 chicks', 84000]], ['restock'], 'New'],
   ['Goat Meat', 'meat-livestock', 'ham', [['1 kg', 8500], ['3 kg', 25000]], ['fresh']],
-  ['Live Goat', 'meat-livestock', 'paw', [['Medium', 65000], ['Large', 95000]], ['restock'], undefined, false],
+  ['Live Goat', 'livestock', 'paw', [['Medium', 65000], ['Large', 95000]], ['restock'], undefined, false],
   ['Beef (Boneless)', 'meat-livestock', 'beef', [['1 kg', 7800], ['5 kg', 38000]], ['fresh']],
   ['Smoked Catfish', 'fish', 'fish', [['2 pieces', 4500], ['10 pieces', 21000]], ['restock'], 'New'],
   ['Fresh Tilapia', 'fish', 'fish', [['1 kg', 4200], ['5 kg', 20000]], ['fresh']],
-  ['Catfish Fingerlings', 'fish', 'fish', [['100 pcs', 6000], ['500 pcs', 28000], ['1,000 pcs', 54000]], ['bulk']],
+  ['Catfish Fingerlings', 'livestock', 'fish', [['100 pcs', 6000], ['500 pcs', 28000], ['1,000 pcs', 54000]], ['bulk']],
   ['Hybrid Maize Seed', 'seeds', 'sprout', [['2 kg', 6500], ['10 kg', 30000]], ['restock']],
   ['Pepper Seedlings (Tray)', 'seeds', 'sprout', [['1 tray (72)', 3500], ['5 trays', 16500]], [], 'New'],
   ['Tomato Seed (Hybrid)', 'seeds', 'sprout', [['10 g', 4200], ['50 g', 19500]], []],
@@ -87,8 +92,11 @@ const seeds: Seed[] = [
   ['Backyard Poultry Starter Kit', 'kits', 'bird', [['25 birds', 68000], ['50 birds', 125000]], ['kit'], 'New'],
   ['Vegetable Garden Starter Kit', 'kits', 'greens', [['Balcony', 18500], ['Backyard', 39000]], ['kit'], 'New'],
   ['Catfish Pond Starter Kit', 'kits', 'fish', [['500 fingerlings', 95000], ['1,000 fingerlings', 178000]], ['kit']],
-  ['Family Food Box', 'kits', 'basket', [['Small (2–3 people)', 24500], ['Large (5–6 people)', 46000]], ['kit', 'fresh'], 'Bestseller'],
+  ['Family Food Box', 'vegetables', 'basket', [['Small (2–3 people)', 24500], ['Large (5–6 people)', 46000]], ['kit', 'fresh'], 'Bestseller'],
   ['Drip Irrigation Kit (Small)', 'tools', 'droplets', [['Up to 100 m²', 55000], ['Up to 500 m²', 180000]], ['restock']],
+  // Added for the two-level catalogue: more peppers from the Goldenshak greenhouses.
+  ['Red Bell Pepper (Tatashe)', 'peppers', 'flame', [['1 kg', 4800], ['5 kg', 22500], ['Crate (~15 kg)', 62000]], ['fresh'], 'In Season'],
+  ['Yellow Bell Pepper', 'peppers', 'flame', [['1 kg', 5000], ['5 kg', 23500]], ['fresh'], 'New'],
 ];
 
 function slugify(s: string) {
@@ -133,7 +141,9 @@ for (const p of products) p.image = farmPhotos[p.slug] ?? `products/${p.slug}`;
 
 // Category card photos (reuse product photos so each category shows real produce).
 const categoryPhotos: Record<string, string> = {
-  vegetables: 'farm/peppers-square', fruits: 'products/pineapple', 'grains-tubers': 'products/local-rice-parboiled',
+  'fresh-produce': 'farm/peppers-square', 'farm-supplies': 'products/pepper-seedlings-tray',
+  peppers: 'products/red-bell-pepper-tatashe', livestock: 'products/day-old-chicks',
+  vegetables: 'products/ugwu-fluted-pumpkin-leaves', fruits: 'products/pineapple', 'grains-tubers': 'products/local-rice-parboiled',
   'poultry-eggs': 'products/farm-eggs', 'meat-livestock': 'products/beef-boneless', fish: 'products/fresh-tilapia',
   seeds: 'products/pepper-seedlings-tray', fertilizers: 'products/npk-15-15-15-fertilizer', feeds: 'products/layer-mash-feed',
   tools: 'products/garden-hoe', kits: 'products/family-food-box',
@@ -157,5 +167,5 @@ export const collections: Collection[] = [
   { id: 'fresh', title: 'Fresh From the Farm', subtitle: 'Harvested this week: vegetables, fruit, eggs and meat.', tag: 'fresh', promo: true },
   { id: 'bulk', title: 'Buy in Bulk, Save More', subtitle: 'Grains, feed and fertilizer in bigger bags at a better price per kilo.', tag: 'bulk' },
   { id: 'restock', title: 'Just Restocked', subtitle: 'Popular items that are back on the shelf.', tag: 'restock' },
-  { id: 'inputs', title: 'Farm Inputs & Supplies', subtitle: 'Seeds, feed, fertilizer and tools for growers.', categories: ['seeds', 'fertilizers', 'feeds', 'tools'] },
+  { id: 'inputs', title: 'Farm Inputs & Supplies', subtitle: 'Seeds, feed, fertilizer and tools for growers.', categories: ['farm-supplies'] },
 ];

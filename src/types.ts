@@ -13,6 +13,8 @@ export interface Category {
   image?: string;
   /** Token name for the card tint, see theme/tokens.css (--tint-*) */
   tint: string;
+  /** Set on subcategories: the id of the top-level category they sit under (e.g. "fresh-produce"). */
+  parentId?: string;
   /** Admin only: false hides the category from the store. */
   visible?: boolean;
 }

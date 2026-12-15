@@ -42,6 +42,7 @@ export function ProductDetail() {
   }
 
   const cat = categories.find((c) => c.id === product.categoryId);
+  const parentCat = cat?.parentId ? categories.find((c) => c.id === cat.parentId) : undefined;
   const photos = [...(product.image ? [{ image: product.image, alt: product.name }] : []), ...(product.gallery ?? [])];
   const shown = photos[photo] ?? photos[0];
   const dist = [5, 4, 3, 2, 1].map((s) => ({
@@ -52,7 +53,8 @@ export function ProductDetail() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: cat?.name ?? 'Shop', to: `/shop?category=${product.categoryId}` }, { label: product.name }]} />
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, ...(parentCat ? [{ label: parentCat.name, to: `/shop?category=${parentCat.id}` }] : []),
+        { label: cat?.name ?? 'Shop', to: `/shop?category=${product.categoryId}` }, { label: product.name }]} />
       <div className="pd">
         <div>
           <div className="pd-media">

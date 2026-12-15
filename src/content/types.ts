@@ -52,6 +52,7 @@ export interface Slide {
 interface Block<K extends string> { id: string; kind: K; enabled: boolean }
 export type HomeSection =
   | (Block<'categories'> & { title: string })
+  | (Block<'productGrid'> & { title: string; count: number })
   | (Block<'collection'> & { title: string; subtitle: string; tag: string; categories: string[]; isNew: boolean; showDeal: boolean })
   | (Block<'ourFarm'> & { eyebrow: string; title: string; body: string; bullets: string[]; ctaLabel: string; ctaLink: string;
       photos: { image: string; alt: string }[] })

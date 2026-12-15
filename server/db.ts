@@ -138,6 +138,20 @@ export function seedIfEmpty() {
     if (!has('categories')) seedCategories.forEach((c, i) => saveCategory({ ...c, visible: true }, i));
     if (!has('products')) seedProducts.forEach((p) => saveProduct({ ...p, published: true }));
     if (!has('coupons')) defaultCoupons.forEach(saveCoupon);
+    // Categories became two-level (Fresh Farm Produce and Farm Supplies, with subcategories). Once, for a database
+    // made before that: add the new categories and put the starting ones under their group. Products stay put.
+    const stored = listCategories(true);
+    if (!stored.some((c) => c.parentId) && !stored.some((c) => c.id === 'fresh-produce')) {
+      for (const seed of seedCategories) {
+        const cur = stored.find((c) => c.id === seed.id);
+        if (!cur) saveCategory({ ...seed, visible: true });
+        else if (seed.parentId) saveCategory({ ...cur, parentId: seed.parentId });
+      }
+      const order = seedCategories.map((c) => c.id);
+      const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
+      listCategories(true).map((c) => c.id).sort((a, b) => rank(a) - rank(b))
+        .forEach((id, i) => db.prepare('UPDATE categories SET sort = ? WHERE id = ?').run(i, id));
+    }
     // The sand and cream tints were retired from the design system: move existing categories to their replacements.
     for (const [from, to] of [['sand', 'orange'], ['cream', 'coral'], ['yellow', 'teal']]) {
       db.prepare("UPDATE categories SET data = json_set(data, '$.tint', ?) WHERE json_extract(data, '$.tint') = ?").run(to, from);

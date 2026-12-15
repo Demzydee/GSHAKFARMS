@@ -1,6 +1,6 @@
 # Photo credits
 
-The farm photos (`public/images/farm/`) and the bell pepper product photo belong to Goldenshak Farms.
+The farm photos (`public/images/farm/`), the bell pepper product photo, and the red and yellow bell pepper photos (`red-bell-pepper-tatashe`, `yellow-bell-pepper`, cropped from the farm's own pepper harvest photo) belong to Goldenshak Farms.
 
 All other product photos (`public/images/products/`) come from [Pexels](https://www.pexels.com) and are used under the [Pexels License](https://www.pexels.com/license/). That license allows free commercial use without attribution, but we credit the photographers anyway. Swap any of them for your own farm photos whenever you can.
 
