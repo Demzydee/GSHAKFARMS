@@ -67,6 +67,11 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
 .footer h4 { color: #fff; font-family: var(--font-display); font-size: 0.9375rem; margin-bottom: var(--space-3); }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); font-size: var(--fs-sm); color: rgb(255 255 255 / .7); }
 .footer ul a:hover { color: #fff; }
+/* Updates sign-up strip at the top of the footer, on every page. */
+.footer-sub { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-8); align-items: center; padding-bottom: var(--space-10); margin-bottom: var(--space-10);
+  border-bottom: var(--border-width) solid rgb(255 255 255 / .14); }
+.footer-sub h3 { color: #fff; font-family: var(--font-display); font-size: var(--fs-2xl); margin-bottom: var(--space-2); }
+.footer-sub p { color: rgb(255 255 255 / .75); font-size: var(--fs-sm); max-width: 46ch; }
 .footer-bottom { display: flex; justify-content: space-between; margin-top: var(--space-8); padding-top: var(--space-4);
   border-top: var(--border-width) solid rgb(255 255 255 / .14); font-size: var(--fs-sm); color: rgb(255 255 255 / .6); }
 
@@ -75,6 +80,7 @@ h1.page-title { font-size: var(--fs-h1); margin-bottom: var(--space-5); }
 
 @media (max-width: 1024px) {
   .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .footer-sub { grid-template-columns: 1fr; gap: var(--space-5); }
 }
 @media (max-width: 720px) {
   body { padding-bottom: 68px; }

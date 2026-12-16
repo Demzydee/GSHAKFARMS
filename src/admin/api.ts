@@ -45,7 +45,8 @@ export const useCoupons = () => useQuery({ queryKey: ['admin', 'coupons'], query
 export const useMedia = () => useQuery({ queryKey: ['admin', 'media'], queryFn: () => api<{ uploads: MediaItem[]; bundled: string[] }>('/media') });
 export const useOrders = () => useQuery({ queryKey: ['admin', 'orders'], queryFn: () => api<Order[]>('/orders') });
 export const useEnquiries = () => useQuery({ queryKey: ['admin', 'enquiries'], queryFn: () => api<Enquiry[]>('/enquiries') });
-export const useSubscribers = () => useQuery({ queryKey: ['admin', 'subscribers'], queryFn: () => api<{ email: string; created_at: string }[]>('/subscribers') });
+export interface Subscriber { id: number; email: string | null; phone: string | null; interests: string[]; created_at: string }
+export const useSubscribers = () => useQuery({ queryKey: ['admin', 'subscribers'], queryFn: () => api<Subscriber[]>('/subscribers') });
 export const useOverview = () => useQuery({ queryKey: ['admin', 'overview'], queryFn: () => api<Overview>('/overview') });
 export const useStaff = () => useQuery({ queryKey: ['admin', 'staff'], queryFn: () => api<Staff[]>('/staff') });
 export const useContentSection = <K extends ContentKey>(key: K) =>

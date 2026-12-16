@@ -397,18 +397,29 @@ await step(page, 'Unknown order number shows a friendly message', async () => {
 
 /* ---------------- Forms and static pages ---------------- */
 
-await step(page, 'Newsletter: invalid email refused, valid accepted', async () => {
+await step(page, 'Updates sign-up: email and phone, on the home page and in the footer', async () => {
   await go('/');
-  // The newsletter section is off on the simplified home page by default; staff can switch it back on.
-  if (!(await page.locator('form.cta-form').count())) return;
-  const form = page.locator('form.cta-form').first();
+  const form = page.locator('#subscribe form.cta-form');
   await form.scrollIntoViewIfNeeded();
-  await form.locator('input').fill('not-an-email');
+  expect(!(await page.locator('.footer-sub').count()), 'no second form in the home footer');
+  await form.locator('input[type=email]').fill('not-an-email');
   await form.getByRole('button', { name: 'Subscribe' }).click();
   await page.locator('.cta-error').waitFor();
-  await form.locator('input').fill(`news.${stamp}@example.com`);
+  await form.locator('input[type=email]').fill(`news.${stamp}@example.com`);
   await form.getByRole('button', { name: 'Subscribe' }).click();
   await page.getByText('You’re subscribed.').waitFor();
+  // Footer strip on another page, by phone, slaughtering days only.
+  await go('/shop');
+  const foot = page.locator('.footer-sub form');
+  await foot.scrollIntoViewIfNeeded();
+  await foot.getByRole('radio', { name: /Phone/ }).click();
+  await foot.locator('input[type=tel]').fill('12');
+  await foot.getByRole('button', { name: 'Subscribe' }).click();
+  await foot.locator('.cta-error').waitFor();
+  await foot.getByLabel('Newsletter & offers').uncheck();
+  await foot.locator('input[type=tel]').fill(`0803 ${String(Date.now()).slice(-7)}`);
+  await foot.getByRole('button', { name: 'Subscribe' }).click();
+  await page.locator('.footer-sub').getByText('You’re subscribed.').waitFor();
 });
 
 await step(page, 'Contact form sends a message', async () => {

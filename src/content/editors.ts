@@ -167,7 +167,7 @@ const homeSchema: Schema = [
         { key: 'body', label: 'Text', type: 'text', max: 300 },
         { key: 'count', label: 'How many questions to show', type: 'number', min: 1, max: 12 },
       ] },
-      newsletter: { label: 'Newsletter sign-up', description: 'Email sign-up band with a background photo.', fields: [
+      newsletter: { label: 'Updates sign-up', description: 'Sign-up band for slaughtering-day updates and the newsletter, by email or phone, with a background photo.', fields: [
         { key: 'kicker', label: 'Small heading', type: 'text' },
         { key: 'title', label: 'Heading', type: 'text', required: true },
         { key: 'body', label: 'Text', type: 'textarea', rows: 3 },

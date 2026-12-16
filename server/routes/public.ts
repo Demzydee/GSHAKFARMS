@@ -308,11 +308,24 @@ publicApi.get('/account/orders', (c) => {
 
 /* ---------- Forms ---------- */
 
+// Sign-up for updates by email or phone (WhatsApp/SMS). `interests` says which updates: slaughter days, newsletter.
+const INTERESTS = ['slaughter', 'newsletter'];
 publicApi.post('/newsletter', async (c) => {
   const body = (await c.req.json().catch(() => ({}))) as Body;
   const email = s(body.email, 200).toLowerCase();
+  const rawPhone = s(body.phone, 40);
+  const phone = rawPhone.replace(/[\s().-]/g, '');
+  const picked = Array.isArray(body.interests) ? INTERESTS.filter((i) => body.interests.includes(i)) : ['newsletter'];
+  const interests = (picked.length ? picked : INTERESTS).join(',');
+  if (rawPhone && !email) {
+    if (!/^\+?\d{10,15}$/.test(phone)) return c.json(bad('Enter a valid phone number.'), 400);
+    db.prepare('INSERT INTO subscriptions (email, phone, interests, created_at) VALUES (NULL, ?, ?, ?) ON CONFLICT(phone) DO UPDATE SET interests = excluded.interests')
+      .run(phone, interests, now());
+    return c.json({ ok: true });
+  }
   if (!EMAIL.test(email)) return c.json(bad('Enter a valid email address.'), 400);
-  db.prepare('INSERT OR IGNORE INTO subscribers (email, created_at) VALUES (?, ?)').run(email, now());
+  db.prepare('INSERT INTO subscriptions (email, phone, interests, created_at) VALUES (?, NULL, ?, ?) ON CONFLICT(email) DO UPDATE SET interests = excluded.interests')
+    .run(email, interests, now());
   return c.json({ ok: true });
 });
 

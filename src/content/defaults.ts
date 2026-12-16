@@ -63,9 +63,12 @@ export const defaultContent: SiteContent = {
     deal: { title: 'Up to 15% off fresh produce', subtitle: 'Ends Sunday night', link: '/shop?tag=fresh', countdown: true,
       photos: [{ image: 'products/farm-eggs', alt: 'Farm eggs' }, { image: 'products/fresh-tomatoes', alt: 'Fresh tomatoes' }, { image: 'products/ugwu-fluted-pumpkin-leaves', alt: 'Ugwu leaves' }] },
     sections: [
-      // Kept simple on purpose: categories, all products, then best sellers and box deals. The other sections are switched off; staff can turn them
+      // Kept simple on purpose: categories, the updates sign-up, all products, then best sellers and box deals. The other sections are switched off; staff can turn them
       // back on in Admin › Content › Home page.
       { id: 'categories', kind: 'categories', enabled: true, title: 'Shop by category', showSubcategories: false },
+      { id: 'newsletter', kind: 'newsletter', enabled: true, kicker: 'Stay in the loop', title: 'Get slaughtering-day updates and our newsletter.',
+        body: 'Know first when we slaughter, when fresh harvests land and when deals go live. Subscribe with your email or phone number. New subscribers get 5% off their first order.',
+        photo: 'farm/peppers-wide', successText: 'Use code GOLDEN5 at checkout for 5% off.' },
       { id: 'products', kind: 'productGrid', enabled: true, title: 'Our products', count: 12 },
       { id: 'bestsellers', kind: 'collection', enabled: true, title: 'Best Sellers', subtitle: 'What our customers order most.',
         tag: 'bestseller', categories: [], isNew: false, showDeal: false },
@@ -106,9 +109,6 @@ export const defaultContent: SiteContent = {
         primaryLabel: 'Start shopping', primaryLink: '/shop', secondaryLabel: 'Create a free account', secondaryLink: '/register' },
       { id: 'faq', kind: 'faqPreview', enabled: false, eyebrow: 'Questions', title: 'Good to know before you order',
         body: 'Delivery, payment and refunds in short. Still unsure? Our team replies within one working day.', count: 4 },
-      { id: 'newsletter', kind: 'newsletter', enabled: false, kicker: 'Harvest alerts', title: 'Get first pick of every harvest.',
-        body: 'Join our list for fresh-harvest alerts, weekly deals and planting-season offers on farm inputs. New subscribers get 5% off their first order.',
-        photo: 'farm/peppers-wide', successText: 'Use code GOLDEN5 at checkout for 5% off.' },
     ],
   },
 
