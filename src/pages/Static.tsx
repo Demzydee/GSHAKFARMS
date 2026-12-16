@@ -5,6 +5,7 @@ import { CircleCheck, Clock, Droplets, Leaf, Mail, MapPin, MessageCircle, Phone,
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Field } from '../ui';
 import { useContent } from '../api/queries';
+import * as m from 'motion/react-m';
 import type { AboutBlock } from '../content/types';
 import { sendEnquiry, type Enquiry, type EnquiryTopic } from '../api/forms';
 
@@ -12,6 +13,14 @@ const paras = (text: string) => text.split(/\n\s*\n/).filter(Boolean);
 
 type AboutText = Extract<AboutBlock, { kind: 'text' }>;
 const featureIcons = [Sprout, Droplets, Leaf, Wheat];
+const ease = [0.22, 1, 0.36, 1] as const;
+// Fades and lifts a block in once as it scrolls into view (reduced motion is respected app-wide).
+const rise = (delay = 0) => ({
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.6, ease, delay },
+});
 
 // Groups the About blocks for layout: a text block with no heading is the lead,
 // two or more headed text blocks in a row become feature cards, and a headed
@@ -46,8 +55,13 @@ export function About() {
     <div className="about">
       {a.heroImage ? (
         <figure className="about-hero">
-          <img {...srcSet(a.heroImage, [800, 1600])} sizes="(max-width: 1400px) 100vw, 1360px" alt={a.heroAlt} decoding="async" />
-          <figcaption className="about-hero-copy"><h1>{a.title}</h1></figcaption>
+          <m.img {...srcSet(a.heroImage, [800, 1600])} sizes="(max-width: 1400px) 100vw, 1360px" alt={a.heroAlt} decoding="async"
+            initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease }} />
+          <figcaption className="about-hero-copy">
+            <m.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.2 }}>{a.title}</m.h1>
+            <m.span className="about-hero-rule" aria-hidden="true"
+              initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, ease, delay: 0.6 }} />
+          </figcaption>
         </figure>
       ) : (
         <h1 className="page-title">{a.title}</h1>
@@ -55,35 +69,38 @@ export function About() {
       {segments.map((s) => {
         if (s.kind === 'gallery') return (
           <div className="about-grid" key={s.block.id}>
-            {s.block.images.map((img) => (
-              <img key={img.image} {...srcSet(img.image, [600, 1000])} sizes="(max-width: 720px) 100vw, 33vw" alt={img.alt} loading="lazy" decoding="async" />
+            {s.block.images.map((img, i) => (
+              <m.figure className="about-photo" key={img.image} {...rise(i * 0.1)}>
+                <img {...srcSet(img.image, [600, 1000])} sizes="(max-width: 720px) 100vw, 33vw" alt={img.alt} loading="lazy" decoding="async" />
+              </m.figure>
             ))}
           </div>
         );
         if (s.kind === 'lead') return (
-          <div className="about-lead" key={s.block.id}>
+          <m.div className="about-lead" key={s.block.id} {...rise()}>
             {paras(s.block.body).map((t, k) => <p key={k}>{t}</p>)}
-          </div>
+          </m.div>
         );
         if (s.kind === 'band') return (
-          <section className="about-band" key={s.block.id}>
+          <m.section className="about-band" key={s.block.id} {...rise()}>
+            <Wheat className="about-band-mark" aria-hidden="true" />
             <h2>{s.block.heading}</h2>
             <div>{paras(s.block.body).map((t, k) => <p key={k}>{t}</p>)}</div>
-          </section>
+          </m.section>
         );
         return (
           <div className="about-features" key={s.blocks[0].id}>
             {s.blocks.map((b, i) => {
               const Icon = featureIcons[i % featureIcons.length];
               return (
-                <section className="about-feature" key={b.id}>
+                <m.section className="about-feature" key={b.id} {...rise(i * 0.12)}>
                   <div className="about-feature-top">
                     <span className="about-feature-icon" aria-hidden="true"><Icon size={22} /></span>
                     <span className="about-feature-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   </div>
                   <h2>{b.heading}</h2>
                   {paras(b.body).map((t, k) => <p key={k}>{t}</p>)}
-                </section>
+                </m.section>
               );
             })}
           </div>
