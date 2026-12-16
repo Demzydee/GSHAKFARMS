@@ -166,4 +166,10 @@ The storefront builds to a static site, so it can be hosted for free on Netlify 
 2. Pick this repository. Netlify reads `netlify.toml`, so the build command (`npm run build`) and folder (`dist`) are filled in already.
 3. Click **Deploy**. Every push to `main` redeploys the site.
 
+**Sign-ups for updates on Netlify.** The preview has no server, so the "Get slaughtering-day updates" forms post to a
+small Netlify function (`netlify/functions/subscribe.mts`) that keeps them in Netlify Blobs. Nothing needs switching on.
+To see them: Netlify › the project › **Data & Storage › Blobs** › store **subscribers** › download **subscribers.csv**
+(opens in Excel or Google Sheets), or open the `email/` and `phone/` folders. Deploy previews write to
+**subscribers-preview** instead. Check it locally with `npm run build:netlify && npx tsx e2e/netlify-signups.mts`.
+
 `public/_redirects` makes the same setup work on Cloudflare Pages. Both files send every URL to the React app so deep links such as `/shop` work on refresh.
