@@ -332,8 +332,9 @@ await step(page, 'Messages: contact message, mark dealt with, newsletter list do
   await msg.getByText('Dealt with').click();
   await page.waitForTimeout(500);
   expect(await msg.evaluate((el) => el.classList.contains('done')), 'marked done');
-  await page.getByRole('tab', { name: /Newsletter/ }).click();
+  await page.getByRole('tab', { name: /Subscribers/ }).click();
   await page.locator('.ad-table tbody tr td').first().waitFor();
+  expect(await page.locator('.ad-table tbody tr', { hasText: 'Slaughtering days' }).count() > 0, 'phone sign-up listed with its updates');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download list' }).click()]);
   expect(dl.suggestedFilename() === 'goldenshak-subscribers.csv', 'csv download');
 });

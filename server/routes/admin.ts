@@ -133,7 +133,7 @@ adminApi.get('/overview', (c) => {
     paidOrders: n("SELECT COUNT(*) n FROM orders WHERE json_extract(data, '$.payment.status') = 'paid'"),
     revenue: n("SELECT COALESCE(SUM(total), 0) n FROM orders WHERE json_extract(data, '$.payment.status') = 'paid'"),
     newMessages: n('SELECT COUNT(*) n FROM enquiries WHERE handled = 0'),
-    subscribers: n('SELECT COUNT(*) n FROM subscribers'),
+    subscribers: n('SELECT COUNT(*) n FROM subscriptions'),
     activity: db.prepare('SELECT at, who, action, target FROM activity ORDER BY id DESC LIMIT 12').all(),
   });
 });
@@ -376,7 +376,10 @@ adminApi.patch('/enquiries/:id', async (c) => {
   db.prepare('UPDATE enquiries SET handled = ? WHERE id = ?').run((await body(c)).handled ? 1 : 0, c.req.param('id'));
   return c.json({ ok: true });
 });
-adminApi.get('/subscribers', (c) => c.json(db.prepare('SELECT email, created_at FROM subscribers ORDER BY created_at DESC').all()));
+adminApi.get('/subscribers', (c) => c.json(
+  (db.prepare('SELECT id, email, phone, interests, created_at FROM subscriptions ORDER BY created_at DESC').all() as { interests: string }[])
+    .map((r) => ({ ...r, interests: r.interests.split(',').filter(Boolean) })),
+));
 
 /* ---------- Staff accounts (owners only) ---------- */
 

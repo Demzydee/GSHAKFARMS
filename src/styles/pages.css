@@ -338,6 +338,17 @@ details.faq summary:focus-visible { outline-offset: 4px; }
 .cta-done svg { color: var(--color-accent); }
 .cta-done div { display: grid; flex: 1; }
 .cta-done span { font-size: var(--fs-sm); color: rgb(255 255 255 / .8); }
+/* Updates sign-up: email or phone switch, and which updates to get. */
+.sub-via { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: var(--space-3); border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / .1); border: var(--border-width) solid rgb(255 255 255 / .22); }
+.sub-via button { display: inline-flex; align-items: center; gap: var(--space-2); padding: 6px var(--space-4); border: none; border-radius: var(--radius-pill);
+  background: none; color: rgb(255 255 255 / .8); font-size: var(--fs-sm); font-weight: var(--fw-semibold); cursor: pointer; }
+.sub-via button:hover { color: #fff; }
+.sub-via button.on { background: #fff; color: var(--color-deep); }
+.sub-interests { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; padding: 0; border: none;
+  font-size: var(--fs-sm); color: rgb(255 255 255 / .88); }
+.sub-interests label { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; }
+.sub-interests input { width: 16px; height: 16px; accent-color: var(--color-accent); }
 
 /* ---------- Contact & policies ---------- */
 .contact .card h2 { margin-bottom: var(--space-2); }

@@ -1,10 +1,9 @@
 import { CatalogIcon } from '../ui/icons';
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleCheck, Mail } from 'lucide-react';
-import { toast } from 'sonner';
-import { isEmail, subscribe } from '../api/forms';
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { SubscribeForm } from '../components/Subscribe';
 import { useCategories, useContent, useProducts } from '../api/queries';
 import type { HomeSection, SlideStyle } from '../content/types';
 import type { Product } from '../types';
@@ -332,26 +331,9 @@ function FaqPreview({ s }: { s: Section<'faqPreview'> }) {
 }
 
 function Newsletter({ s }: { s: Section<'newsletter'> }) {
-  const [email, setEmail] = useState('');
-  const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle');
-  const [error, setError] = useState('');
   const id = `news-${s.id}`;
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    setError('');
-    if (!isEmail(email)) { setError('Enter a valid email address.'); return; }
-    setState('busy');
-    try {
-      await subscribe(email);
-      setState('done');
-      toast.success('You’re on the list', { description: `Harvest alerts will go to ${email.trim()}.` });
-    } catch (err) {
-      setError((err as Error).message);
-      setState('idle');
-    }
-  };
   return (
-    <section className="section cta-band" aria-labelledby={id}>
+    <section className="section cta-band" id="subscribe" aria-labelledby={id}>
       {s.photo && <img className="cta-photo" {...srcSet(s.photo, [800, 1600])} sizes="(max-width: 1400px) 100vw, 1360px" alt="" loading="lazy" decoding="async" />}
       <div className="cta-inner">
         <div className="cta-copy">
@@ -359,24 +341,7 @@ function Newsletter({ s }: { s: Section<'newsletter'> }) {
           <h2 id={id}>{s.title}</h2>
           {paras(s.body).map((t, k) => <p key={k}>{t}</p>)}
         </div>
-        {state === 'done' ? (
-          <div className="cta-done" role="status">
-            <CircleCheck size={28} />
-            <div><strong>You’re subscribed.</strong>{s.successText && <span>{s.successText}</span>}</div>
-            <Link to="/shop" className="btn btn-inverse">Shop now <ArrowRight size={16} /></Link>
-          </div>
-        ) : (
-          <form className="cta-form" onSubmit={submit} noValidate>
-            <label htmlFor={`${id}-email`} className="sr-only">Email address</label>
-            <div className="cta-field">
-              <Mail size={18} aria-hidden />
-              <input id={`${id}-email`} type="email" inputMode="email" autoComplete="email" placeholder="Your email address" value={email}
-                onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} />
-              <button className="btn btn-primary" disabled={state === 'busy'}>{state === 'busy' ? 'Joining…' : 'Subscribe'}</button>
-            </div>
-            {error ? <p className="cta-error" id={`${id}-error`}>{error}</p> : <p className="cta-note">No spam. Unsubscribe any time. See our <Link to="/policies/privacy">privacy policy</Link>.</p>}
-          </form>
-        )}
+        <SubscribeForm successText={s.successText} />
       </div>
     </section>
   );

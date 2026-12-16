@@ -19,7 +19,7 @@ export function Dashboard() {
   const stats = [
     { label: 'Products', value: data.products, note: `${data.outOfStock} out of stock · ${data.hiddenProducts} hidden`, to: '/admin/products' },
     { label: 'Orders waiting', value: data.pendingOrders, note: `${data.orders} orders in total · ${data.paidOrders} paid (${money(data.revenue)})`, to: '/admin/orders', icon: ReceiptText },
-    { label: 'New messages', value: data.newMessages, note: `${data.subscribers} newsletter subscribers`, to: '/admin/messages', icon: Inbox },
+    { label: 'New messages', value: data.newMessages, note: `${data.subscribers} subscribers for updates`, to: '/admin/messages', icon: Inbox },
     { label: 'Categories', value: data.categories, note: 'Shown in the menu and shop', to: '/admin/categories' },
   ];
   return (

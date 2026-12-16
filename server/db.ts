@@ -35,6 +35,8 @@ CREATE TABLE IF NOT EXISTS customer_sessions (
 CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, status TEXT NOT NULL, total INTEGER NOT NULL, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, handled INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY COLLATE NOCASE, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS subscriptions (
+  id INTEGER PRIMARY KEY, email TEXT UNIQUE COLLATE NOCASE, phone TEXT UNIQUE, interests TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY, at TEXT NOT NULL, who TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS password_resets (
   token_hash TEXT PRIMARY KEY, kind TEXT NOT NULL, user_id INTEGER NOT NULL, expires_at INTEGER NOT NULL);
@@ -47,6 +49,9 @@ const hasColumn = (table: string, col: string) =>
   (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === col);
 if (!hasColumn('orders', 'customer_id')) db.exec('ALTER TABLE orders ADD COLUMN customer_id INTEGER');
 db.exec('CREATE INDEX IF NOT EXISTS orders_customer ON orders(customer_id)');
+// Email-only newsletter sign-ups from before phone sign-ups existed move into subscriptions (once; re-runs add nothing).
+db.exec(`INSERT OR IGNORE INTO subscriptions (email, phone, interests, created_at)
+  SELECT email, NULL, 'newsletter', created_at FROM subscribers`);
 
 export const now = () => new Date().toISOString();
 const parse = <T>(row: unknown) => JSON.parse((row as { data: string }).data) as T;
