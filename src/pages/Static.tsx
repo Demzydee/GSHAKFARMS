@@ -1,37 +1,94 @@
 import { srcSet } from '../utils/img';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, NavLink, useParams, useSearchParams } from 'react-router-dom';
-import { CircleCheck, Clock, Mail, MapPin, MessageCircle, Phone, Wheat } from 'lucide-react';
+import { CircleCheck, Clock, Droplets, Leaf, Mail, MapPin, MessageCircle, Phone, Sprout, Wheat } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Field } from '../ui';
 import { useContent } from '../api/queries';
+import type { AboutBlock } from '../content/types';
 import { sendEnquiry, type Enquiry, type EnquiryTopic } from '../api/forms';
 
 const paras = (text: string) => text.split(/\n\s*\n/).filter(Boolean);
 
+type AboutText = Extract<AboutBlock, { kind: 'text' }>;
+const featureIcons = [Sprout, Droplets, Leaf, Wheat];
+
+// Groups the About blocks for layout: a text block with no heading is the lead,
+// two or more headed text blocks in a row become feature cards, and a headed
+// text block on its own becomes a deep maroon band.
+type Segment =
+  | { kind: 'lead'; block: AboutText }
+  | { kind: 'features'; blocks: AboutText[] }
+  | { kind: 'band'; block: AboutText }
+  | { kind: 'gallery'; block: Extract<AboutBlock, { kind: 'gallery' }> };
+function aboutSegments(blocks: AboutBlock[]): Segment[] {
+  const out: Segment[] = [];
+  let run: AboutText[] = [];
+  const flush = () => {
+    if (run.length === 1) out.push({ kind: 'band', block: run[0] });
+    else if (run.length > 1) out.push({ kind: 'features', blocks: run });
+    run = [];
+  };
+  for (const b of blocks) {
+    if (b.kind === 'gallery') { flush(); out.push({ kind: 'gallery', block: b }); }
+    else if (!b.heading) { flush(); out.push({ kind: 'lead', block: b }); }
+    else run.push(b);
+  }
+  flush();
+  return out;
+}
+
 // Content comes from the admin panel (Content › About page).
 export function About() {
   const a = useContent('about');
+  const segments = aboutSegments(a.blocks.filter((b) => b.enabled));
   return (
     <div className="about">
-      {a.heroImage && (
+      {a.heroImage ? (
         <figure className="about-hero">
           <img {...srcSet(a.heroImage, [800, 1600])} sizes="(max-width: 1400px) 100vw, 1360px" alt={a.heroAlt} decoding="async" />
+          <figcaption className="about-hero-copy"><h1>{a.title}</h1></figcaption>
         </figure>
-      )}
-      <div className="prose"><h1 className="page-title">{a.title}</h1></div>
-      {a.blocks.filter((b) => b.enabled).map((b) => b.kind === 'gallery' ? (
-        <div className="about-grid" key={b.id}>
-          {b.images.map((img) => (
-            <img key={img.image} {...srcSet(img.image, [600, 1000])} sizes="(max-width: 720px) 100vw, 33vw" alt={img.alt} loading="lazy" decoding="async" />
-          ))}
-        </div>
       ) : (
-        <div className="prose" key={b.id}>
-          {b.heading && <h2>{b.heading}</h2>}
-          {paras(b.body).map((t, k) => <p key={k}>{t}</p>)}
-        </div>
-      ))}
+        <h1 className="page-title">{a.title}</h1>
+      )}
+      {segments.map((s) => {
+        if (s.kind === 'gallery') return (
+          <div className="about-grid" key={s.block.id}>
+            {s.block.images.map((img) => (
+              <img key={img.image} {...srcSet(img.image, [600, 1000])} sizes="(max-width: 720px) 100vw, 33vw" alt={img.alt} loading="lazy" decoding="async" />
+            ))}
+          </div>
+        );
+        if (s.kind === 'lead') return (
+          <div className="about-lead" key={s.block.id}>
+            {paras(s.block.body).map((t, k) => <p key={k}>{t}</p>)}
+          </div>
+        );
+        if (s.kind === 'band') return (
+          <section className="about-band" key={s.block.id}>
+            <h2>{s.block.heading}</h2>
+            <div>{paras(s.block.body).map((t, k) => <p key={k}>{t}</p>)}</div>
+          </section>
+        );
+        return (
+          <div className="about-features" key={s.blocks[0].id}>
+            {s.blocks.map((b, i) => {
+              const Icon = featureIcons[i % featureIcons.length];
+              return (
+                <section className="about-feature" key={b.id}>
+                  <div className="about-feature-top">
+                    <span className="about-feature-icon" aria-hidden="true"><Icon size={22} /></span>
+                    <span className="about-feature-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h2>{b.heading}</h2>
+                  {paras(b.body).map((t, k) => <p key={k}>{t}</p>)}
+                </section>
+              );
+            })}
+          </div>
+        );
+      })}
     </div>
   );
 }
