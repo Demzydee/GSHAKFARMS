@@ -129,7 +129,9 @@ export const defaultContent: SiteContent = {
     heroAlt: 'Harvesting bell peppers in the Goldenshak shade-net farm',
     blocks: [
       { id: 'intro', kind: 'text', enabled: true, heading: '',
-        body: 'Goldenshak Farms grows fresh produce, led by bell peppers raised in our own greenhouses and shade-net houses. Alongside what we grow, we supply the seeds, feed, fertilizer and tools other farmers need.\n\nOur online store brings both sides together: households and businesses can order fresh food straight from the farm, and growers can stock up on inputs, all with scheduled delivery.' },
+        body: 'Goldenshak Farms is an agricultural enterprise committed to strengthening Nigeria’s food supply through efficient, sustainable and technology-driven farming. We produce quality, healthy agricultural products using modern farming practices and responsible production systems.' },
+      { id: 'driven', kind: 'text', enabled: true, heading: 'Driven farming',
+        body: 'From our open-field farms to our greenhouses and our livestock production unit, we are committed to producing organic, healthy agricultural products.' },
       { id: 'how', kind: 'text', enabled: true, heading: 'How we grow',
         body: 'Plants are grown on raised, mulched beds with drip lines and trellis strings, under greenhouse film or shade net that protects them from harsh sun and pests. Peppers are picked by hand and packed into crates the same day.' },
       { id: 'gallery', kind: 'gallery', enabled: true, images: [
@@ -137,8 +139,8 @@ export const defaultContent: SiteContent = {
         { image: 'farm/peppers-square', alt: 'Freshly picked bell peppers' },
         { image: 'farm/net-portrait', alt: 'Shade-net pepper farm during harvest' },
       ] },
-      { id: 'values', kind: 'text', enabled: true, heading: 'What we stand for',
-        body: 'Fair prices for buyers and farmers, honest grading of produce, and dependable delivery.' },
+      { id: 'values', kind: 'text', enabled: true, heading: 'Who we work with',
+        body: 'We work with businesses, distributors, retailers, restaurants and other food-sector partners, offering reliable product quality, consistent supply and dependable service.\n\nOur goal is to build lasting partnerships that create value across the food supply chain, while contributing to a more sustainable and food-secure Nigeria.' },
     ],
   },
 
