@@ -66,6 +66,20 @@ All other product photos (`public/images/products/`) come from [Pexels](https://
 | breakfast-hamper | Adil Khan Marwat | https://www.pexels.com/photo/17878238/ |
 | pantry-essentials-box | Sarah Chai | https://www.pexels.com/photo/7262795/ |
 | fresh-fruit-hamper | Mikhail Nilov | https://www.pexels.com/photo/6707512/ |
+| rose-plus-toilet-tissue | Vlada Karpovich | https://www.pexels.com/photo/3958182/ |
+| bathing-soap-assorted | Luis Quintero | https://www.pexels.com/photo/14017563/ |
+| close-up-toothpaste | Karola G | https://www.pexels.com/photo/4202922/ |
+| liquid-laundry-detergent | Ron Lach | https://www.pexels.com/photo/10566515/ |
+| morning-fresh-dishwashing-liquid | cottonbro studio | https://www.pexels.com/photo/5904033/ |
+| hypo-bleach | Anna Shvets | https://www.pexels.com/photo/5217899/ |
+| titus-sardines | Karen Laårk Boshoff | https://www.pexels.com/photo/13499754/ |
+| canned-tuna-chunks | Towfiqu Barbhuiya | https://www.pexels.com/photo/12001951/ |
+| dried-thyme-curry | Mathias Reding | https://www.pexels.com/photo/11911870/ |
+| cabin-biscuits | Karol D | https://www.pexels.com/photo/317969/ |
+| assorted-sweets | Alexander Grey | https://www.pexels.com/photo/1875919/ |
+| kellogg-s-corn-flakes | ric perin | https://www.pexels.com/photo/4390019/ |
+| food-storage-containers-set-of-10 | Meruyert Gonullu | https://www.pexels.com/photo/8289906/ |
+| glass-storage-jars-set-of-6 | RDNE Stock project | https://www.pexels.com/photo/8581021/ |
 
 ## Home-page banners
 
