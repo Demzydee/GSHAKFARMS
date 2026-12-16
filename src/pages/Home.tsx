@@ -100,7 +100,7 @@ function Hero() {
   );
 }
 
-/** The main categories as two big photo cards, each followed by a row of its subcategories. */
+/** The main categories as big photo cards, optionally followed by a row of subcategory buttons for each. */
 function CategoryCards({ s, all }: { s: Section<'categories'>; all: Product[] }) {
   const { data: cats = [] } = useCategories();
   const tops = topLevel(cats);
@@ -127,7 +127,7 @@ function CategoryCards({ s, all }: { s: Section<'categories'>; all: Product[] })
           );
         })}
       </div>
-      {tops.map((t) => {
+      {s.showSubcategories && tops.map((t) => {
         const subs = childrenOf(cats, t.id);
         return subs.length > 0 && (
           <nav key={t.id} className="subcat-row" aria-label={`${t.name} categories`}>

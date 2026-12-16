@@ -65,7 +65,7 @@ export const defaultContent: SiteContent = {
     sections: [
       // Kept simple on purpose: categories, all products, then best sellers and box deals. The other sections are switched off; staff can turn them
       // back on in Admin › Content › Home page.
-      { id: 'categories', kind: 'categories', enabled: true, title: 'Shop by category' },
+      { id: 'categories', kind: 'categories', enabled: true, title: 'Shop by category', showSubcategories: false },
       { id: 'products', kind: 'productGrid', enabled: true, title: 'Our products', count: 12 },
       { id: 'bestsellers', kind: 'collection', enabled: true, title: 'Best Sellers', subtitle: 'What our customers order most.',
         tag: 'bestseller', categories: [], isNew: false, showDeal: false },

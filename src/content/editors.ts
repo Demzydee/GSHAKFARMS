@@ -97,8 +97,10 @@ const homeSchema: Schema = [
   ] },
   { key: 'sections', label: 'Home page sections', type: 'blocks', itemName: 'section',
     hint: 'Sections appear on the home page in this order. Move them up or down, hide them, or add new ones.', kinds: {
-      categories: { label: 'Category cards', description: 'The main categories as big cards, with their subcategories as buttons underneath.', fields: [
+      categories: { label: 'Category cards', description: 'The main categories as big cards, optionally with their subcategories as buttons underneath.', fields: [
         { key: 'title', label: 'Heading', type: 'text', required: true },
+        { key: 'showSubcategories', label: 'Show subcategory buttons under the cards', type: 'boolean',
+          hint: 'Rows of buttons such as Peppers, Fertilizers and Pasta & Noodles. Off keeps the home page simpler.' },
       ] },
       productGrid: { label: 'Product grid', description: 'A simple grid of products with tabs for each main category, and a button to see them all.', fields: [
         { key: 'title', label: 'Heading', type: 'text', required: true },
