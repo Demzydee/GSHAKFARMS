@@ -245,6 +245,50 @@ export function seedIfEmpty() {
       }
       db.exec('PRAGMA user_version = 3');
     }
+    // Version 4 reshaped the subcategories: Frozen Foods under Fresh Farm Produce (fish, meat, poultry and eggs), Farm
+    // Supplies down to seeds, fertilizers and tools, and new Others groups (toiletries, cleaning agents and more).
+    // Once: add the new groups and products, move products out of the retired groups, then remove those groups.
+    if (version < 4) {
+      const NEW_CATS = ['frozen-foods', 'toiletries', 'cleaning-agents', 'condiments-canned', 'spices-ingredients', 'confectioneries', 'cereals', 'household-kitchen'];
+      const RETIRED: Record<string, string> = {
+        'poultry-eggs': 'frozen-foods', 'meat-livestock': 'frozen-foods', fish: 'frozen-foods',
+        feeds: 'farm-supplies', livestock: 'farm-supplies', kits: 'farm-supplies',
+        'oils-spreads': 'spices-ingredients', 'cooking-essentials': 'spices-ingredients', 'drinks-breakfast': 'others',
+      };
+      const BY_SLUG: Record<string, string> = { 'blue-band-spread-for-bread': 'condiments-canned', 'gino-tomato-paste': 'condiments-canned', 'quaker-oats': 'cereals' };
+      const cats = listCategories(true);
+      const has = (id: string) => cats.some((c) => c.id === id);
+      for (const c of seedCategories) if (NEW_CATS.includes(c.id) && !has(c.id) && has(c.parentId ?? '')) saveCategory({ ...c, visible: true });
+      // Renames, only where staff kept the old name.
+      const renames: [string, string, string][] = [['seeds', 'Seeds & Seedlings', 'Seeds & Planting Materials'], ['fertilizers', 'Fertilizers', 'Fertilizers & Agrochemicals']];
+      for (const [id, from, to] of renames) {
+        const c = cats.find((x) => x.id === id);
+        if (c && c.name === from) saveCategory({ ...c, name: to, blurb: seedCategories.find((s) => s.id === id)?.blurb ?? c.blurb });
+      }
+      const afterAdd = new Set(listCategories(true).map((c) => c.id));
+      const haveProducts = listProducts(true);
+      for (const p of haveProducts) {
+        const to = BY_SLUG[p.slug] && RETIRED[p.categoryId] ? BY_SLUG[p.slug] : RETIRED[p.categoryId];
+        if (to && afterAdd.has(to)) saveProduct({ ...p, categoryId: to });
+      }
+      // New products for the new groups (by id or slug, so ones staff already made are left alone).
+      for (const p of seedProducts) {
+        if (!NEW_CATS.includes(p.categoryId) || !afterAdd.has(p.categoryId)) continue;
+        if (haveProducts.some((x) => x.id === p.id || x.slug === p.slug)) continue;
+        saveProduct({ ...p, published: true });
+      }
+      // Remove the retired groups once nothing is left in them (and no staff subcategory hangs under them).
+      for (const id of Object.keys(RETIRED)) {
+        const used = listProducts(true).some((p) => p.categoryId === id) || listCategories(true).some((c) => c.parentId === id);
+        if (!used) db.prepare('DELETE FROM categories WHERE id = ?').run(id);
+      }
+      // Put the new groups in menu order; categories staff added keep their place relative to each other at the end.
+      const order = seedCategories.map((c) => c.id);
+      const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
+      listCategories(true).map((c) => c.id).sort((a, b) => rank(a) - rank(b))
+        .forEach((id, i) => db.prepare('UPDATE categories SET sort = ? WHERE id = ?').run(i, id));
+      db.exec('PRAGMA user_version = 4');
+    }
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');
