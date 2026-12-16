@@ -25,9 +25,10 @@ export interface Subscription { email?: string; phone?: string; interests: Inter
 export const cleanPhone = (v: string) => v.trim().replace(/[\s().-]/g, '');
 export const isPhone = (v: string) => /^\+?\d{10,15}$/.test(cleanPhone(v));
 
-// The Netlify preview has no Goldenshak server, so there sign-ups go to Netlify Forms (form "subscribe", declared in
-// index.html) and show under Netlify › Forms. Set VITE_NETLIFY_FORMS=true only for builds hosted on Netlify.
-const netlifyForms = import.meta.env.VITE_NETLIFY_FORMS === 'true';
+// The Netlify site has no Goldenshak server, so there sign-ups go to a small Netlify function
+// (netlify/functions/subscribe.mts) that keeps them in Netlify Blobs. Set VITE_NETLIFY_SIGNUPS=true only for builds
+// hosted on Netlify (netlify.toml does).
+const netlifySignups = import.meta.env.VITE_NETLIFY_SIGNUPS === 'true';
 
 export async function subscribe(sub: Subscription): Promise<{ ok: true }> {
   const email = sub.email?.trim() || undefined;
@@ -35,16 +36,17 @@ export async function subscribe(sub: Subscription): Promise<{ ok: true }> {
   if (phone ? !isPhone(phone) : !isEmail(email ?? '')) throw new Error(phone ? 'Enter a valid phone number.' : 'Enter a valid email address.');
   const clean = { email, phone, interests: sub.interests };
   if (!useMock) return http('/newsletter', { method: 'POST', body: JSON.stringify(clean) });
-  if (netlifyForms) {
-    const res = await fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        'form-name': 'subscribe', email: email ?? '', phone: phone ?? '',
-        interests: sub.interests.map((i) => INTEREST_LABELS[i]).join(', '),
-      }).toString(),
-    });
-    if (!res.ok) throw new Error('Sorry, we couldn’t save that just now. Please try again, or message us on the Contact page.');
+  if (netlifySignups) {
+    let res: Response | undefined;
+    try {
+      res = await fetch('/.netlify/functions/subscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(clean),
+      });
+    } catch { /* offline: falls through to the message below */ }
+    if (!res?.ok) {
+      const msg = await res?.json().then((b: { error?: string }) => b.error).catch(() => undefined);
+      throw new Error(msg ?? 'Sorry, we couldn’t save that just now. Please try again, or message us on the Contact page.');
+    }
     return { ok: true };
   }
   keep('gshak.newsletter', clean);

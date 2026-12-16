@@ -9,9 +9,9 @@
   # sample data (orders, sign-in and the admin panel need the server). Remove this line once the API is
   # hosted and VITE_API_URL points at it.
   VITE_MOCK = "true"
-  # With no server, updates sign-ups (email or phone) are sent to Netlify Forms and listed under Netlify › Forms › subscribe.
-  # Needs "Form detection" switched on once in Netlify: Site configuration › Forms.
-  VITE_NETLIFY_FORMS = "true"
+  # With no server, updates sign-ups (email or phone) go to netlify/functions/subscribe.mts, which keeps them in
+  # Netlify Blobs: Netlify › Data & Storage › Blobs › subscribers (download subscribers.csv). Nothing to switch on.
+  VITE_NETLIFY_SIGNUPS = "true"
 
 # Send every page URL to the React app so links like /shop or /product/... work on refresh.
 [[redirects]]
