@@ -24,7 +24,7 @@ const rise = (delay = 0) => ({
 });
 
 // Groups the About blocks into one connected flow. A text block without a heading is the lead. Headed text
-// blocks in a row become a group of bordered cards shown beside the lead, with a photo before them on top.
+// blocks in a row become a group of bordered cards shown below the lead's own section, with a photo before them on top.
 // A single headed text block on its own is the deep maroon band.
 type Segment =
   | { kind: 'lead'; block: AboutText }
@@ -112,12 +112,14 @@ export function About() {
           </m.div>
         );
         return (
-          <m.div className={s.lead ? 'about-story' : 'about-story no-lead'} key={s.blocks[0].id} {...rise()}>
+          <m.div className="about-story" key={s.blocks[0].id} {...rise()}>
             {s.photo && panelPhoto(s.photo)}
             {s.lead && (
-              <div className="about-lead">
-                {paras(s.lead.body).map((t, k) => <p key={k}>{t}</p>)}
-              </div>
+              <section className="about-intro">
+                <div className="about-lead">
+                  {paras(s.lead.body).map((t, k) => <p key={k}>{t}</p>)}
+                </div>
+              </section>
             )}
             <div className="about-cards">
               {s.blocks.map((b, i) => {
