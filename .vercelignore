@@ -1,0 +1,4 @@
+# Not needed on Vercel: the Netlify function, browser checks and the Node server's local data.
+netlify
+e2e
+server/data

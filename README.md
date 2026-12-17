@@ -172,4 +172,19 @@ To see them: Netlify › the project › **Data & Storage › Blobs** › store 
 (opens in Excel or Google Sheets), or open the `email/` and `phone/` folders. Deploy previews write to
 **subscribers-preview** instead. Check it locally with `npm run build:netlify && npx tsx e2e/netlify-signups.mts`.
 
+### Vercel
+
+The same preview also runs on Vercel. `vercel.json` sets the build (`npm run build:vercel`, folder `dist`) and sends
+every page URL to the React app; `api/subscribe.ts` is the Vercel twin of the Netlify sign-up function.
+
+1. Sign in at https://vercel.com with GitHub and choose **Add New… → Project**, then **Import** this repository.
+   Leave every setting as it is (they come from `vercel.json`) and click **Deploy**. No environment variables are needed.
+2. Keep sign-ups: in the project open **Storage → Create → Blob**, choose **Private**, create it and **Connect** it to
+   the project (all environments). Then **Deployments → ⋯ → Redeploy** once so the function picks up the store.
+3. Check: open `https://<your-project>.vercel.app/api/subscribe`; it should say `{"ok":true}`.
+
+Sign-ups are in **Storage → the Blob store → Browser → subscribers → subscribers.csv**; preview deployments use
+**subscribers-preview**. Check it locally with `npm run build:vercel && npx tsx e2e/vercel-signups.mts`.
+Every push to `main` redeploys the site.
+
 `public/_redirects` makes the same setup work on Cloudflare Pages. Both files send every URL to the React app so deep links such as `/shop` work on refresh.
