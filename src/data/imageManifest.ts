@@ -87,5 +87,6 @@ export const bundledImages: Record<string, number[]> = {
   'products/yam-tubers': [400, 800],
   'products/yellow-bell-pepper': [400, 800],
   'products/yellow-maize': [400, 800],
+  'stock/pepper-farmer-portrait': [600, 1000],
   'stock/pepper-harvest-wide': [800, 1600],
 };
