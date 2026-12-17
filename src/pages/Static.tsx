@@ -12,6 +12,7 @@ import { sendEnquiry, type Enquiry, type EnquiryTopic } from '../api/forms';
 const paras = (text: string) => text.split(/\n\s*\n/).filter(Boolean);
 
 type AboutText = Extract<AboutBlock, { kind: 'text' }>;
+type AboutPhoto = Extract<AboutBlock, { kind: 'photo' }>;
 const featureIcons = [Sprout, Droplets, Leaf, Wheat];
 const ease = [0.22, 1, 0.36, 1] as const;
 // Fades and lifts a block in once as it scrolls into view (reduced motion is respected app-wide).
@@ -22,12 +23,13 @@ const rise = (delay = 0) => ({
   transition: { duration: 0.6, ease, delay },
 });
 
-// Groups the About blocks for layout: a text block with no heading is the lead,
-// two or more headed text blocks in a row become feature cards, and a headed
-// text block on its own becomes a deep maroon band.
+// Groups the About blocks into one connected flow. A text block without a heading is the lead. Headed text
+// blocks in a row are the feature columns of one panel, and a photo right before them is the panel's top.
+// A single headed text block on its own is the deep maroon band.
 type Segment =
   | { kind: 'lead'; block: AboutText }
-  | { kind: 'features'; blocks: AboutText[] }
+  | { kind: 'panel'; photo?: AboutPhoto; blocks: AboutText[] }
+  | { kind: 'photo'; block: AboutPhoto }
   | { kind: 'band'; block: AboutText }
   | { kind: 'gallery'; block: Extract<AboutBlock, { kind: 'gallery' }> };
 function aboutSegments(blocks: AboutBlock[]): Segment[] {
@@ -35,17 +37,30 @@ function aboutSegments(blocks: AboutBlock[]): Segment[] {
   let run: AboutText[] = [];
   const flush = () => {
     if (run.length === 1) out.push({ kind: 'band', block: run[0] });
-    else if (run.length > 1) out.push({ kind: 'features', blocks: run });
+    else if (run.length > 1) {
+      const prev = out[out.length - 1];
+      const photo = prev?.kind === 'photo' ? prev.block : undefined;
+      if (photo) out.pop();
+      out.push({ kind: 'panel', photo, blocks: run });
+    }
     run = [];
   };
   for (const b of blocks) {
-    if (b.kind === 'gallery') { flush(); out.push({ kind: 'gallery', block: b }); }
-    else if (!b.heading) { flush(); out.push({ kind: 'lead', block: b }); }
-    else run.push(b);
+    if (b.kind === 'text' && b.heading) { run.push(b); continue; }
+    flush();
+    if (b.kind === 'gallery') out.push({ kind: 'gallery', block: b });
+    else if (b.kind === 'photo') out.push({ kind: 'photo', block: b });
+    else out.push({ kind: 'lead', block: b });
   }
   flush();
   return out;
 }
+
+const panelPhoto = (p: AboutPhoto) => (
+  <figure className="about-panel-photo">
+    <img {...srcSet(p.image, [800, 1600])} sizes="(max-width: 1400px) 100vw, 1360px" alt={p.alt} loading="lazy" decoding="async" />
+  </figure>
+);
 
 // Content comes from the admin panel (Content › About page).
 export function About() {
@@ -88,22 +103,27 @@ export function About() {
             <div>{paras(s.block.body).map((t, k) => <p key={k}>{t}</p>)}</div>
           </m.section>
         );
+        if (s.kind === 'photo') return (
+          <m.div className="about-panel" key={s.block.id} {...rise()}>
+            {panelPhoto(s.block)}
+          </m.div>
+        );
         return (
-          <div className="about-features" key={s.blocks[0].id}>
-            {s.blocks.map((b, i) => {
-              const Icon = featureIcons[i % featureIcons.length];
-              return (
-                <m.section className="about-feature" key={b.id} {...rise(i * 0.12)}>
-                  <div className="about-feature-top">
+          <m.div className="about-panel" key={s.blocks[0].id} {...rise()}>
+            {s.photo && panelPhoto(s.photo)}
+            <div className="about-panel-cols">
+              {s.blocks.map((b, i) => {
+                const Icon = featureIcons[i % featureIcons.length];
+                return (
+                  <section className="about-feature" key={b.id}>
                     <span className="about-feature-icon" aria-hidden="true"><Icon size={22} /></span>
-                    <span className="about-feature-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  </div>
-                  <h2>{b.heading}</h2>
-                  {paras(b.body).map((t, k) => <p key={k}>{t}</p>)}
-                </m.section>
-              );
-            })}
-          </div>
+                    <h2>{b.heading}</h2>
+                    {paras(b.body).map((t, k) => <p key={k}>{t}</p>)}
+                  </section>
+                );
+              })}
+            </div>
+          </m.div>
         );
       })}
     </div>

@@ -130,6 +130,8 @@ export const defaultContent: SiteContent = {
     blocks: [
       { id: 'intro', kind: 'text', enabled: true, heading: '',
         body: 'Goldenshak Farms is an agricultural enterprise committed to strengthening Nigeria’s food supply through efficient, sustainable and technology-driven farming. We produce quality, healthy agricultural products using modern farming practices and responsible production systems.' },
+      { id: 'open-fields', kind: 'photo', enabled: true, image: 'farm/open-fields-livestock',
+        alt: 'Aerial view of green open fields with grazing cattle and a farm' },
       { id: 'driven', kind: 'text', enabled: true, heading: 'Driven farming',
         body: 'From our open-field farms to our greenhouses and our livestock production unit, we are committed to producing organic, healthy agricultural products.' },
       { id: 'how', kind: 'text', enabled: true, heading: 'How we grow',
