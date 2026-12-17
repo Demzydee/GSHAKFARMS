@@ -23,8 +23,8 @@ const rise = (delay = 0) => ({
   transition: { duration: 0.6, ease, delay },
 });
 
-// Groups the About blocks into one connected flow. A text block without a heading is the lead. Headed text
-// blocks in a row become a group of bordered cards shown below the lead's own section, with a photo before them on top.
+// Groups the About blocks into one connected flow. A text block without a heading is the lead, shown in a bordered
+// section of its own. Headed text blocks in a row become a group of bordered cards shown below the lead's own section, with a photo before them on top.
 // A single headed text block on its own is the deep maroon band.
 type Segment =
   | { kind: 'lead'; block: AboutText }
@@ -95,9 +95,11 @@ export function About() {
           </div>
         );
         if (s.kind === 'lead') return (
-          <m.div className="about-lead" key={s.block.id} {...rise()}>
-            {paras(s.block.body).map((t, k) => <p key={k}>{t}</p>)}
-          </m.div>
+          <m.section className="about-intro about-intro-solo" key={s.block.id} {...rise()}>
+            <div className="about-lead">
+              {paras(s.block.body).map((t, k) => <p key={k}>{t}</p>)}
+            </div>
+          </m.section>
         );
         if (s.kind === 'band') return (
           <m.section className="about-band" key={s.block.id} {...rise()}>
