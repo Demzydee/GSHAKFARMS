@@ -174,12 +174,11 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
 .about-panel { margin: 0 0 var(--space-8); overflow: hidden; background: var(--color-surface); border: var(--border); border-radius: var(--radius-xl); }
 .about-panel-photo { margin: 0; aspect-ratio: 21 / 9; overflow: hidden; border-bottom: var(--border); background: var(--color-surface-muted); }
 .about-panel-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
-.about-panel-lead { padding: var(--space-8) var(--space-8) var(--space-6); border-bottom: var(--border); }
+.about-panel-lead { padding: var(--space-8) var(--space-8) var(--space-6); }
 .about-panel-lead p { font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1.45; font-weight: var(--fw-medium); color: var(--color-text); }
 .about-panel-lead p + p { margin-top: var(--space-4); }
 .about-panel-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .about-feature { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8); transition: background var(--dur-base) var(--ease-out); }
-.about-feature + .about-feature { border-left: var(--border); }
 /* On hover a red line draws across the top of the column and its icon fills red. */
 .about-feature::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--color-primary); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-draw) var(--ease-in-out); }
 .about-feature:hover { background: var(--color-primary-soft); }
@@ -298,7 +297,6 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
   .about-panel-lead { padding: var(--space-5); }
   .about-panel-lead p { font-size: var(--fs-lg); }
   .about-feature { padding: var(--space-6); }
-  .about-feature + .about-feature { border-left: none; border-top: var(--border); }
   .about-band { grid-template-columns: 1fr; gap: var(--space-5); padding: var(--space-8) var(--space-5); }
   .about-band h2 { font-size: var(--fs-2xl); }
   .about-band p { font-size: var(--fs-md); }
