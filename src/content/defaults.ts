@@ -125,8 +125,8 @@ export const defaultContent: SiteContent = {
 
   about: {
     title: 'About Goldenshak Farms',
-    heroImage: 'farm/net-wide',
-    heroAlt: 'Harvesting bell peppers in the Goldenshak shade-net farm',
+    heroImage: 'stock/pepper-harvest-wide',
+    heroAlt: 'A farmer harvesting yellow bell peppers between tall rows of pepper plants in a greenhouse',
     blocks: [
       { id: 'intro', kind: 'text', enabled: true, heading: '',
         body: 'Goldenshak Farms is an agricultural enterprise committed to strengthening Nigeria’s food supply through efficient, sustainable and technology-driven farming. We produce quality, healthy agricultural products using modern farming practices and responsible production systems. From our open-field farms to our greenhouses and our livestock production unit, we are committed to producing organic, healthy agricultural products. Plants are grown on raised, mulched beds with drip lines and trellis strings, under greenhouse film or shade net that protects them from harsh sun and pests. Peppers are picked by hand and packed into crates the same day.' },

@@ -162,7 +162,7 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
 /* About page: a photo hero with the title on it, then one connected story: the lead, a panel with a photo and two
    columns, a photo row and a deep band. Spacing is kept tight so the sections read as one page. */
 .about-hero { position: relative; margin: 0 0 var(--space-10); aspect-ratio: 16 / 7; overflow: hidden; border: var(--border); border-radius: var(--radius-xl); background: var(--color-deep); }
-.about-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
 .about-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(30 6 7 / 0) 35%, rgb(30 6 7 / .78) 100%); }
 .about-hero-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: var(--space-10); color: var(--color-on-deep); }
 .about-hero-copy h1 { font-size: var(--fs-display); line-height: 1.05; font-weight: var(--fw-heavy); max-width: 16ch; text-shadow: 0 2px 18px rgb(0 0 0 / .25); }
