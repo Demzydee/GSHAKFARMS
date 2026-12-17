@@ -178,14 +178,9 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
 .about-panel-lead p { font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1.45; font-weight: var(--fw-medium); color: var(--color-text); }
 .about-panel-lead p + p { margin-top: var(--space-4); }
 .about-panel-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.about-feature { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8); transition: background var(--dur-base) var(--ease-out); }
-/* On hover a red line draws across the top of the column and its icon fills red. */
-.about-feature::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--color-primary); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-draw) var(--ease-in-out); }
-.about-feature:hover { background: var(--color-primary-soft); }
-.about-feature:hover::before { transform: scaleX(1); }
+.about-feature { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8); }
 .about-feature-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-pill); background: var(--color-primary-soft); border: var(--border-width) solid var(--color-primary-line); color: var(--color-primary);
   transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
-.about-feature:hover .about-feature-icon { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-deep); transform: rotate(-8deg) scale(1.06); }
 .about-feature h2 { font-size: var(--fs-xl); }
 .about-feature p { color: var(--color-text-muted); }
 .about-band { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-8); align-items: start; margin: 0 0 var(--space-4); padding: var(--space-12) var(--space-10);
