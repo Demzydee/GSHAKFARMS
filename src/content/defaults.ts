@@ -129,11 +129,7 @@ export const defaultContent: SiteContent = {
     heroAlt: 'Harvesting bell peppers in the Goldenshak shade-net farm',
     blocks: [
       { id: 'intro', kind: 'text', enabled: true, heading: '',
-        body: 'Goldenshak Farms is an agricultural enterprise committed to strengthening Nigeria’s food supply through efficient, sustainable and technology-driven farming. We produce quality, healthy agricultural products using modern farming practices and responsible production systems.' },
-      { id: 'driven', kind: 'text', enabled: true, heading: 'Driven farming',
-        body: 'From our open-field farms to our greenhouses and our livestock production unit, we are committed to producing organic, healthy agricultural products.' },
-      { id: 'how', kind: 'text', enabled: true, heading: 'How we grow',
-        body: 'Plants are grown on raised, mulched beds with drip lines and trellis strings, under greenhouse film or shade net that protects them from harsh sun and pests. Peppers are picked by hand and packed into crates the same day.' },
+        body: 'Goldenshak Farms is an agricultural enterprise committed to strengthening Nigeria’s food supply through efficient, sustainable and technology-driven farming. We produce quality, healthy agricultural products using modern farming practices and responsible production systems. From our open-field farms to our greenhouses and our livestock production unit, we are committed to producing organic, healthy agricultural products. Plants are grown on raised, mulched beds with drip lines and trellis strings, under greenhouse film or shade net that protects them from harsh sun and pests. Peppers are picked by hand and packed into crates the same day.' },
       { id: 'gallery', kind: 'gallery', enabled: true, images: [
         { image: 'farm/tunnel-portrait', alt: 'Inside a Goldenshak greenhouse' },
         { image: 'farm/peppers-square', alt: 'Freshly picked bell peppers' },
