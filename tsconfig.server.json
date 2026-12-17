@@ -15,5 +15,5 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["server", "netlify"]
+  "include": ["server", "netlify", "api"]
 }

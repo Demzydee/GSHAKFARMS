@@ -25,10 +25,10 @@ export interface Subscription { email?: string; phone?: string; interests: Inter
 export const cleanPhone = (v: string) => v.trim().replace(/[\s().-]/g, '');
 export const isPhone = (v: string) => /^\+?\d{10,15}$/.test(cleanPhone(v));
 
-// The Netlify site has no Goldenshak server, so there sign-ups go to a small Netlify function
-// (netlify/functions/subscribe.mts) that keeps them in Netlify Blobs. Set VITE_NETLIFY_SIGNUPS=true only for builds
-// hosted on Netlify (netlify.toml does).
-const netlifySignups = import.meta.env.VITE_NETLIFY_SIGNUPS === 'true';
+// The Netlify and Vercel sites have no Goldenshak server, so there sign-ups go to a small function that stores them:
+// netlify/functions/subscribe.mts (Netlify Blobs) or api/subscribe.ts (Vercel Blob). VITE_SIGNUPS_URL names the
+// function (`npm run build:vercel` sets /api/subscribe); VITE_NETLIFY_SIGNUPS=true is the Netlify shorthand (netlify.toml).
+const signupsUrl = import.meta.env.VITE_SIGNUPS_URL || (import.meta.env.VITE_NETLIFY_SIGNUPS === 'true' ? '/.netlify/functions/subscribe' : '');
 
 export async function subscribe(sub: Subscription): Promise<{ ok: true }> {
   const email = sub.email?.trim() || undefined;
@@ -36,10 +36,10 @@ export async function subscribe(sub: Subscription): Promise<{ ok: true }> {
   if (phone ? !isPhone(phone) : !isEmail(email ?? '')) throw new Error(phone ? 'Enter a valid phone number.' : 'Enter a valid email address.');
   const clean = { email, phone, interests: sub.interests };
   if (!useMock) return http('/newsletter', { method: 'POST', body: JSON.stringify(clean) });
-  if (netlifySignups) {
+  if (signupsUrl) {
     let res: Response | undefined;
     try {
-      res = await fetch('/.netlify/functions/subscribe', {
+      res = await fetch(signupsUrl, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(clean),
       });
     } catch { /* offline: falls through to the message below */ }
