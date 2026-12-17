@@ -174,15 +174,18 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
 .about-panel { margin: 0 0 var(--space-8); overflow: hidden; background: var(--color-surface); border: var(--border); border-radius: var(--radius-xl); }
 .about-panel-photo { margin: 0; aspect-ratio: 21 / 9; overflow: hidden; border-bottom: var(--border); background: var(--color-surface-muted); }
 .about-panel-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
-.about-panel-lead { padding: var(--space-8) var(--space-8) var(--space-6); }
-.about-panel-lead p { font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1.45; font-weight: var(--fw-medium); color: var(--color-text); }
-.about-panel-lead p + p { margin-top: var(--space-4); }
-.about-panel-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.about-feature { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8); }
+/* The intro on the left and, beside it, its own group of tall bordered cards (Driven farming, How we grow). */
+.about-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: start; margin: 0 0 var(--space-8); }
+.about-story.no-lead { grid-template-columns: minmax(0, 1fr); }
+.about-story > .about-panel-photo { grid-column: 1 / -1; border: var(--border); border-radius: var(--radius-xl); }
+.about-story .about-lead { margin: 0; max-width: none; }
+.about-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: stretch; }
+.about-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); background: var(--color-surface); border: var(--border); border-radius: var(--radius-lg); }
 .about-feature-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-pill); background: var(--color-primary-soft); border: var(--border-width) solid var(--color-primary-line); color: var(--color-primary);
   transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
-.about-feature h2 { font-size: var(--fs-xl); }
-.about-feature p { color: var(--color-text-muted); }
+.about-card h2 { font-size: var(--fs-xl); }
+.about-card p { color: var(--color-text-muted); }
+@media (max-width: 1024px) { .about-story { grid-template-columns: 1fr; gap: var(--space-6); } }
 .about-band { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-8); align-items: start; margin: 0 0 var(--space-4); padding: var(--space-12) var(--space-10);
   background: var(--color-deep); color: var(--color-on-deep); border: var(--border-width) solid var(--color-deep); border-radius: var(--radius-xl); }
 .about-band > :not(.about-band-mark) { position: relative; z-index: 1; }
@@ -288,10 +291,8 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
   .about-lead p { font-size: var(--fs-lg); }
   .about-panel { margin-bottom: var(--space-6); }
   .about-panel-photo { aspect-ratio: 16 / 10; }
-  .about-panel-cols { grid-template-columns: 1fr; }
-  .about-panel-lead { padding: var(--space-5); }
-  .about-panel-lead p { font-size: var(--fs-lg); }
-  .about-feature { padding: var(--space-6); }
+  .about-cards { grid-template-columns: 1fr; gap: var(--space-3); }
+  .about-card { padding: var(--space-5); }
   .about-band { grid-template-columns: 1fr; gap: var(--space-5); padding: var(--space-8) var(--space-5); }
   .about-band h2 { font-size: var(--fs-2xl); }
   .about-band p { font-size: var(--fs-md); }
@@ -459,8 +460,8 @@ details.faq summary:focus-visible { outline-offset: 4px; }
 .bank-box dd { margin: 0; font-weight: var(--fw-semibold); }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-feature::before, .about-feature-icon, .about-photo img { transition: none; }
-  .about-feature:hover .about-feature-icon, .about-photo:hover img { transform: none; }
+  .about-feature-icon, .about-photo img { transition: none; }
+  .about-photo:hover img { transform: none; }
 }
 
 /* ---------- Motion touches across the site (all switched off for reduced motion below) ---------- */
