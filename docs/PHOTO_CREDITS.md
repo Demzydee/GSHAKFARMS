@@ -90,3 +90,7 @@ cassava, yam, poultry feed). The same Pexels credits apply. Re-run the script af
 `groceries-wide` (the Others category card) and `hampers-wide` (the Box Deals & Hampers card) are built the same way from the grocery and hamper photos.
 
 The grocery photos show the kind of product, not the brand's own packaging. Replace them with photos of the real packs when you have them (Admin › Products › photo).
+
+## About page photo (stock, not a Goldenshak farm photo)
+
+`public/images/farm/open-fields-livestock-*.webp` is an aerial photo of green open fields with grazing cattle, by **Matt Baker** ([@himattbaker](https://unsplash.com/@himattbaker)) on Unsplash: https://unsplash.com/photos/farm-with-grazing-cows-in-hills-kIYhzm7QY5I . It is used under the [Unsplash License](https://unsplash.com/license), which allows free use and does not require credit; we credit the photographer anyway. It shows a farm in the UK, not Goldenshak Farms, so swap it for a photo of the Goldenshak open fields or livestock unit when you have one (the About page's "photo" block).

@@ -253,6 +253,10 @@ const aboutSchema: Schema = [
       { key: 'body', label: 'Text', type: 'textarea', rows: 5, hint: 'Leave an empty line between paragraphs.' },
     ] },
     gallery: { label: 'Photo row', fields: [images('images', 'Photos')] },
+    photo: { label: 'Wide photo', fields: [
+      { key: 'image', label: 'Photo', type: 'image', required: true },
+      { key: 'alt', label: 'Describe the photo', type: 'text', hint: 'Read aloud to blind visitors and shown if the photo fails to load.' },
+    ] },
   } },
 ];
 

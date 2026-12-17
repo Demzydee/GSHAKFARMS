@@ -74,7 +74,8 @@ export interface FaqContent { items: { q: string; a: string }[] }
 
 export type AboutBlock =
   | (Block<'text'> & { heading: string; body: string })
-  | (Block<'gallery'> & { images: { image: string; alt: string }[] });
+  | (Block<'gallery'> & { images: { image: string; alt: string }[] })
+  | (Block<'photo'> & { image: string; alt: string });
 export interface AboutContent { title: string; heroImage: string; heroAlt: string; blocks: AboutBlock[] }
 
 export interface ContactContent { title: string; formTitle: string; sideTitle: string; replyNote: string }
