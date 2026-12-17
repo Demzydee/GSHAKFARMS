@@ -28,7 +28,7 @@ const rise = (delay = 0) => ({
 // A single headed text block on its own is the deep maroon band.
 type Segment =
   | { kind: 'lead'; block: AboutText }
-  | { kind: 'panel'; photo?: AboutPhoto; blocks: AboutText[] }
+  | { kind: 'panel'; lead?: AboutText; photo?: AboutPhoto; blocks: AboutText[] }
   | { kind: 'photo'; block: AboutPhoto }
   | { kind: 'band'; block: AboutText }
   | { kind: 'gallery'; block: Extract<AboutBlock, { kind: 'gallery' }> };
@@ -38,10 +38,13 @@ function aboutSegments(blocks: AboutBlock[]): Segment[] {
   const flush = () => {
     if (run.length === 1) out.push({ kind: 'band', block: run[0] });
     else if (run.length > 1) {
-      const prev = out[out.length - 1];
-      const photo = prev?.kind === 'photo' ? prev.block : undefined;
-      if (photo) out.pop();
-      out.push({ kind: 'panel', photo, blocks: run });
+      // The intro and a photo just before the feature columns become the top of the same panel.
+      let photo: AboutPhoto | undefined;
+      let lead: AboutText | undefined;
+      let last = out[out.length - 1];
+      if (last?.kind === 'photo') { photo = last.block; out.pop(); last = out[out.length - 1]; }
+      if (last?.kind === 'lead') { lead = last.block; out.pop(); }
+      out.push({ kind: 'panel', lead, photo, blocks: run });
     }
     run = [];
   };
@@ -111,6 +114,11 @@ export function About() {
         return (
           <m.div className="about-panel" key={s.blocks[0].id} {...rise()}>
             {s.photo && panelPhoto(s.photo)}
+            {s.lead && (
+              <div className="about-panel-lead">
+                {paras(s.lead.body).map((t, k) => <p key={k}>{t}</p>)}
+              </div>
+            )}
             <div className="about-panel-cols">
               {s.blocks.map((b, i) => {
                 const Icon = featureIcons[i % featureIcons.length];
