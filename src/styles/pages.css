@@ -174,7 +174,7 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
 .about-feature { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8); background: var(--color-surface); border: var(--border); border-radius: var(--radius-xl);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
 /* A red line sweeps across the top and the icon fills red when a card is hovered. */
-.about-feature::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--color-primary); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-slow) var(--ease-out); }
+.about-feature::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--color-primary); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-draw) var(--ease-in-out); }
 .about-feature:hover { box-shadow: var(--shadow-sm); border-color: var(--color-primary-line); }
 .about-feature:hover::before { transform: scaleX(1); }
 .about-feature:hover .about-feature-icon { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-deep); transform: rotate(-8deg) scale(1.06); }
