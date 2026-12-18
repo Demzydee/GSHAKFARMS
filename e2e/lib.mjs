@@ -2,11 +2,16 @@
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { readFileSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+// Scratch folder: /tmp on Mac and Linux (as in e2e/README.md), the user's temp folder on Windows.
+export const TMP = process.platform === 'win32' ? tmpdir() : '/tmp';
 
 export const BASE = process.env.BASE ?? 'http://localhost:5173';
 // The server's log file: password-reset links are read from it (emails are printed there while SMTP is off).
-export const LOG = process.env.SERVER_LOG ?? '/tmp/goldenshak-server.log';
-const SHOTS = process.env.SHOTS ?? '/tmp/goldenshak-e2e-shots';
+export const LOG = process.env.SERVER_LOG ?? join(TMP, 'goldenshak-server.log');
+const SHOTS = process.env.SHOTS ?? join(TMP, 'goldenshak-e2e-shots');
 mkdirSync(SHOTS, { recursive: true });
 
 export const results = [];

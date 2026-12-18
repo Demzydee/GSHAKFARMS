@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { handle, folderName, type Signup, type Store } from '../api/subscribe.ts';
 
 let failed = 0;
@@ -65,7 +66,7 @@ const prev = (await preview.read<{ list: Signup[] }>('list.json'))?.data.list;
 ok(prev?.length === 1 && !(await list()).some((s) => s.contact === 'preview@example.com'), 'previews use their own folder');
 
 // The Vercel build in a browser, with the function at /api/subscribe and every other URL sent to the app.
-const dist = new URL('../dist/', import.meta.url).pathname;
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2' };
 const site = createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://x');

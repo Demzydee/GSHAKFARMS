@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname } from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { BlobsServer } from '@netlify/blobs/server';
 import { getStore } from '@netlify/blobs';
 import handler, { type Signup } from '../netlify/functions/subscribe.mts';
@@ -51,7 +52,7 @@ const preview = (await getStore('subscribers-preview').get('list.json', { type: 
 ok(preview?.length === 1 && !(await list()).some((s) => s.contact === 'preview@example.com'), 'previews use their own list');
 
 // The Netlify build in a browser, with the function at /.netlify/functions/subscribe.
-const dist = new URL('../dist/', import.meta.url).pathname;
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2' };
 const site = createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://x');

@@ -1,8 +1,9 @@
 import { createRequire } from 'node:module';
-import { BASE, expect, lastLink, launch, newPage, step, summary, toast } from './lib.mjs';
+import { join } from 'node:path';
+import { BASE, TMP, expect, lastLink, launch, newPage, step, summary, toast } from './lib.mjs';
 
 // A test photo to upload (made here so the repo doesn't need to carry one).
-const PHOTO = '/tmp/goldenshak-e2e-photo.jpg';
+const PHOTO = join(TMP, 'goldenshak-e2e-photo.jpg');
 await createRequire(import.meta.url)('sharp')({ create: { width: 1200, height: 800, channels: 3, background: { r: 200, g: 120, b: 40 } } }).jpeg().toFile(PHOTO);
 
 const browser = await launch();
