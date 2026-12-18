@@ -1,0 +1,19 @@
+# Keep line endings the same on Windows and Mac: text files are stored with LF and checked out with LF everywhere,
+# so switching computers never shows every line as changed.
+* text=auto eol=lf
+
+# Windows-only scripts need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Never touch binary files.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.zip binary

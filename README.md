@@ -18,6 +18,40 @@ npm run paystack:mock  # fake Paystack for trying card payments locally (see Pay
 The first time you open http://localhost:5173/admin you create the owner account. See
 [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md) for what staff can edit and how to put the site online.
 
+## Working from Windows and Mac
+
+The same steps work on both. The repo keeps line endings as LF on every computer (`.gitattributes`), and the npm
+scripts use `cross-env`, so nothing in them is Mac-only.
+
+**First time on a computer**
+
+1. Install [Node.js 22 LTS](https://nodejs.org) and [Git](https://git-scm.com/downloads) (on Windows, Git for Windows;
+   keep its default options). On Windows, run the commands below in PowerShell or Git Bash.
+2. Get the code and install it:
+   ```bash
+   git clone https://github.com/Demzydee/GSHAKFARMS.git
+   cd GSHAKFARMS
+   npm install
+   ```
+   While the repo is private, Git opens a GitHub sign-in window the first time; sign in once and it remembers you.
+3. Copy the settings file: `cp .env.example .env` (PowerShell: `Copy-Item .env.example .env`). `.env` is never
+   committed, so copy your real keys onto each computer yourself.
+4. `npm run dev`, then open http://localhost:5173.
+
+**Every time you switch computers**
+
+```bash
+git pull            # before you start: bring in what you did on the other computer
+npm install         # only if package.json changed
+# ...work...
+git add -A
+git commit -m "What you changed"
+git push            # before you stop: so the other computer can pull it
+```
+
+Pushing to `main` redeploys the live site on Netlify and Vercel. The local database and uploaded photos
+(`server/data`) stay on the computer that made them; they are not in git.
+
 ## Settings and keys (.env)
 
 All secrets and server settings live in a `.env` file in the project folder, which git never commits.

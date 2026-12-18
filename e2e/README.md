@@ -23,5 +23,10 @@ BASE=http://localhost:8787 node e2e/storefront.mjs
 BASE=http://localhost:8787 node e2e/admin.mjs
 ```
 
+On Windows, use Git Bash for the commands above, or in PowerShell start each server in its own window and set
+`$env:BASE='http://localhost:8787'` before `node e2e/storefront.mjs`. The log, screenshots and test photo go in the
+system temp folder (`/tmp` on Mac and Linux, `%TEMP%` on Windows); point `SERVER_LOG` at the server's log if you saved
+it elsewhere.
+
 Against `npm run dev` use `BASE=http://localhost:5173` (the default) and send the dev output to the log file instead.
 Each step prints PASS, WARN (it worked but the browser logged an error) or FAIL with a screenshot path.
