@@ -294,6 +294,21 @@ export function seedIfEmpty() {
         .forEach((id, i) => db.prepare('UPDATE categories SET sort = ? WHERE id = ?').run(i, id));
       db.exec('PRAGMA user_version = 4');
     }
+    // Version 5 moved the updates sign-up (newsletter) to the bottom of the home page, just above the footer. Once: move
+    // it to the end if it still sits right after the category cards, where it used to be. A sign-up staff moved stays put.
+    if (version < 5) {
+      const homeRow = db.prepare("SELECT data FROM content WHERE key = 'home'").get() as { data: string } | undefined;
+      if (homeRow) {
+        const h = JSON.parse(homeRow.data) as SiteContent['home'];
+        const ni = h.sections.findIndex((s) => s.kind === 'newsletter');
+        if (ni > 0 && h.sections[ni - 1].kind === 'categories') {
+          const [news] = h.sections.splice(ni, 1);
+          h.sections.push(news);
+          db.prepare("UPDATE content SET data = ? WHERE key = 'home'").run(JSON.stringify(h));
+        }
+      }
+      db.exec('PRAGMA user_version = 5');
+    }
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');
