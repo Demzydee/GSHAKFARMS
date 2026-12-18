@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "concurrently -k -n api,web -c yellow,cyan \"npm:dev:api\" \"npm:dev:web\"",
     "dev:web": "vite",
-    "dev:api": "tsx watch --clear-screen=false server/index.ts",
+    "dev:api": "node --watch --watch-preserve-output --import tsx server/index.ts",
     "dev:mock": "cross-env VITE_MOCK=true vite",
     "build": "tsc -b && vite build",
     "build:netlify": "cross-env VITE_MOCK=true VITE_NETLIFY_SIGNUPS=true npm run build",
