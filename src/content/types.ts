@@ -36,6 +36,8 @@ export interface FooterContent {
   columns: { title: string; links: NavLink[] }[];
   copyright: string;
   tagline: string;
+  instagramUrl?: string;
+  facebookUrl?: string;
 }
 
 export type SlideStyle = 'maroon' | 'maroon-coral' | 'coral' | 'red' | 'green';

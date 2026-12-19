@@ -234,6 +234,8 @@ const footerSchema: Schema = [
   ] },
   { key: 'copyright', label: 'Copyright line', type: 'text', hint: '{year} is replaced with the current year.' },
   { key: 'tagline', label: 'Tagline', type: 'text' },
+  { key: 'instagramUrl', label: 'Instagram link', type: 'text', placeholder: 'https://www.instagram.com/…', hint: 'Leave empty to hide the Instagram icon.' },
+  { key: 'facebookUrl', label: 'Facebook link', type: 'text', placeholder: 'https://www.facebook.com/…', hint: 'Leave empty to hide the Facebook icon.' },
 ];
 
 const faqSchema: Schema = [
