@@ -51,6 +51,8 @@ export const defaultContent: SiteContent = {
     ],
     copyright: '© {year} Goldenshak Farms. All rights reserved.',
     tagline: 'Proudly grown in Nigeria 🇳🇬',
+    instagramUrl: 'https://www.instagram.com/goldenshak.farm',
+    facebookUrl: 'https://www.facebook.com/share/1HR6KcW6wi/',
   },
 
   home: {
