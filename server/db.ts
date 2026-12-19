@@ -342,6 +342,39 @@ export function seedIfEmpty() {
       }
       db.exec('PRAGMA user_version = 6');
     }
+    // Version 7 brought back Poultry & Eggs, Meat and Fish (under Fresh Farm Produce) in place of Frozen Foods, as they
+    // were before version 4. Once: add the three, move the starting products back into them (only where they still sit
+    // in Frozen Foods), move any other Frozen Foods products up to Fresh Farm Produce, and remove Frozen Foods once empty.
+    if (version < 7) {
+      const NEW_CATS = ['poultry-eggs', 'meat-livestock', 'fish'];
+      const OLD = ['frozen-foods', 'poultry-eggs', 'meat-livestock', 'fish'];
+      const BY_SLUG: Record<string, string> = {
+        'farm-eggs': 'poultry-eggs', 'broiler-chicken-dressed': 'poultry-eggs', 'goat-meat': 'meat-livestock', 'beef-boneless': 'meat-livestock',
+        'smoked-catfish': 'fish', 'fresh-tilapia': 'fish',
+      };
+      const cats = listCategories(true);
+      if (cats.some((c) => c.id === 'fresh-produce')) {
+        for (const id of NEW_CATS) {
+          const seed = seedCategories.find((c) => c.id === id)!;
+          const cur = cats.find((c) => c.id === id);
+          saveCategory(cur ? { ...cur, name: seed.name, blurb: seed.blurb, icon: seed.icon, tint: seed.tint, image: seed.image, parentId: seed.parentId } : { ...seed, visible: true });
+        }
+        const fp = cats.find((c) => c.id === 'fresh-produce')!;
+        if (fp.blurb === 'grains, peppers, vegetables, fruits, frozen foods…') saveCategory({ ...fp, blurb: seedCategories.find((c) => c.id === 'fresh-produce')!.blurb });
+        for (const p of listProducts(true)) {
+          const to = BY_SLUG[p.slug];
+          if (to && OLD.includes(p.categoryId) && p.categoryId !== to) saveProduct({ ...p, categoryId: to });
+          else if (!to && p.categoryId === 'frozen-foods') saveProduct({ ...p, categoryId: 'fresh-produce' });
+        }
+        const used = listProducts(true).some((p) => p.categoryId === 'frozen-foods') || listCategories(true).some((c) => c.parentId === 'frozen-foods');
+        if (!used) db.prepare('DELETE FROM categories WHERE id = ?').run('frozen-foods');
+        const order = seedCategories.map((c) => c.id);
+        const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
+        listCategories(true).map((c) => c.id).sort((a, b) => rank(a) - rank(b))
+          .forEach((id, i) => db.prepare('UPDATE categories SET sort = ? WHERE id = ?').run(i, id));
+      }
+      db.exec('PRAGMA user_version = 7');
+    }
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');
