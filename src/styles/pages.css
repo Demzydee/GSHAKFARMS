@@ -205,6 +205,8 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
 /* ---------- Simple home: category cards, subcategory chips, product grid ---------- */
 .section-title { font-size: var(--fs-2xl); font-weight: var(--fw-bold); margin-bottom: var(--space-4); }
 .group-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+.group-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.group-card:last-child:nth-child(odd) .group-photo { aspect-ratio: 32 / 7; }
 .group-card { display: flex; flex-direction: column; overflow: hidden; border: var(--border-width) solid; border-radius: var(--radius-xl); color: var(--color-text);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
 .group-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
@@ -261,6 +263,7 @@ details.faq p { margin-top: var(--space-2); color: var(--color-text-muted); }
   .section-title { font-size: var(--fs-xl); }
   .group-cards { gap: var(--space-3); }
   .group-photo { aspect-ratio: 4 / 3; }
+  .group-card:last-child:nth-child(odd) .group-photo { aspect-ratio: 8 / 3; }
   .group-name { padding: var(--space-3); font-size: var(--fs-md); }
   .group-name small { font-size: var(--fs-xs); }
   .group-go { width: 28px; height: 28px; }

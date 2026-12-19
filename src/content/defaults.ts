@@ -25,6 +25,7 @@ export const defaultContent: SiteContent = {
       { label: 'Fresh Farm Produce', to: '/shop?category=fresh-produce', icon: 'greens', badge: '' },
       { label: 'Farm Supplies', to: '/shop?category=farm-supplies', icon: 'sprout', badge: '' },
       { label: 'Box Deals & Hampers', to: '/shop?category=hampers', icon: 'gift', badge: 'New' },
+      { label: 'Partner Brands', to: '/shop?category=partner-brands', icon: 'tag', badge: '' },
       { label: 'Others', to: '/shop?category=others', icon: 'store', badge: '' },
     ],
   },
@@ -32,7 +33,7 @@ export const defaultContent: SiteContent = {
   footer: {
     blurb: 'From our greenhouses to your table. Goldenshak Farms grows and hand-picks fresh produce, curates trusted pantry brands and gift hampers, and supplies quality inputs to growers across Nigeria.',
     shopColumnTitle: 'Shop',
-    shopColumnCount: 4,
+    shopColumnCount: 5,
     columns: [
       { title: 'Company', links: [
         { label: 'Our story', to: '/about' }, { label: 'Wholesale & bulk supply', to: '/contact?topic=wholesale' },

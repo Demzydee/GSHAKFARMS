@@ -309,6 +309,39 @@ export function seedIfEmpty() {
       }
       db.exec('PRAGMA user_version = 5');
     }
+    // Version 6 added Partner Brands, a main category for branded food and drink, next to Others (now toiletries,
+    // cleaning and kitchen items). Once: add it and Beverages & Dairy, move the food groups under it where they still
+    // sit under Others, move milk, Milo and tea into Beverages & Dairy, and add the header link.
+    if (version < 6) {
+      const FOOD = ['pasta-noodles', 'condiments-canned', 'spices-ingredients', 'confectioneries', 'cereals'];
+      const BEVERAGES = ['peak-full-cream-milk-powder', 'milo-chocolate-malt-drink', 'lipton-yellow-label-tea'];
+      const cats = listCategories(true);
+      if (cats.some((c) => c.id === 'others') && !cats.some((c) => c.id === 'partner-brands')) {
+        const seed = (id: string) => seedCategories.find((c) => c.id === id)!;
+        saveCategory({ ...seed('partner-brands'), visible: true });
+        saveCategory({ ...seed('beverages-dairy'), visible: true });
+        for (const c of cats) if (FOOD.includes(c.id) && c.parentId === 'others') saveCategory({ ...c, parentId: 'partner-brands' });
+        const others = cats.find((c) => c.id === 'others')!;
+        if (others.blurb === 'groceries, toiletries, cleaning and kitchen items…') saveCategory({ ...others, blurb: seed('others').blurb });
+        for (const p of listProducts(true)) if (BEVERAGES.includes(p.slug) && p.categoryId === 'others') saveProduct({ ...p, categoryId: 'beverages-dairy' });
+        // Partner Brands sits just before Others; Beverages & Dairy after Pasta & Noodles.
+        const order = seedCategories.map((c) => c.id);
+        const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
+        listCategories(true).map((c) => c.id).sort((a, b) => rank(a) - rank(b))
+          .forEach((id, i) => db.prepare('UPDATE categories SET sort = ? WHERE id = ?').run(i, id));
+      }
+      const headerRow = db.prepare("SELECT data FROM content WHERE key = 'header'").get() as { data: string } | undefined;
+      if (headerRow) {
+        const hd = JSON.parse(headerRow.data) as SiteContent['header'];
+        const link = defaultContent.header.links.find((l) => l.to === '/shop?category=partner-brands')!;
+        if (!hd.links.some((l) => l.to === link.to)) {
+          const oi = hd.links.findIndex((l) => l.to === '/shop?category=others');
+          hd.links.splice(oi >= 0 ? oi : hd.links.length, 0, link);
+          db.prepare("UPDATE content SET data = ? WHERE key = 'header'").run(JSON.stringify(hd));
+        }
+      }
+      db.exec('PRAGMA user_version = 6');
+    }
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');
