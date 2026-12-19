@@ -17,15 +17,18 @@ export const categories: Category[] = [
   { id: 'tools', name: 'Tools & Equipment', blurb: 'cutlasses, sprayers, hoes…', icon: 'shovel', tint: 'slate', parentId: 'farm-supplies' },
   // Gift hampers and money-saving boxes.
   { id: 'hampers', name: 'Box Deals & Hampers', blurb: 'gift hampers and food boxes that save you money', icon: 'gift', tint: 'rose' },
-  // Branded groceries and household items from other companies that we resell.
-  { id: 'others', name: 'Others', blurb: 'groceries, toiletries, cleaning and kitchen items…', icon: 'store', tint: 'blue' },
-  { id: 'pasta-noodles', name: 'Pasta & Noodles', blurb: 'spaghetti, macaroni, noodles…', icon: 'wheat', tint: 'orange', parentId: 'others' },
+  // Branded food and drink from other companies that we resell.
+  { id: 'partner-brands', name: 'Partner Brands', blurb: 'pasta, noodles, drinks, canned foods, cereals…', icon: 'tag', tint: 'coral' },
+  { id: 'pasta-noodles', name: 'Pasta & Noodles', blurb: 'spaghetti, macaroni, noodles…', icon: 'wheat', tint: 'orange', parentId: 'partner-brands' },
+  { id: 'beverages-dairy', name: 'Beverages & Dairy', blurb: 'milk powder, Milo, tea…', icon: 'package', tint: 'teal', parentId: 'partner-brands' },
+  { id: 'condiments-canned', name: 'Condiments & Canned Foods', blurb: 'tomato paste, sardines, tuna, spreads…', icon: 'cherry', tint: 'coral', parentId: 'partner-brands' },
+  { id: 'spices-ingredients', name: 'Spices & Ingredients', blurb: 'seasoning, oil, sugar, thyme, curry…', icon: 'flame', tint: 'rose', parentId: 'partner-brands' },
+  { id: 'confectioneries', name: 'Confectioneries', blurb: 'biscuits, sweets…', icon: 'gift', tint: 'lilac', parentId: 'partner-brands' },
+  { id: 'cereals', name: 'Cereals', blurb: 'corn flakes, oats…', icon: 'sun', tint: 'orange', parentId: 'partner-brands' },
+  // Household items: toiletries, cleaning and kitchen.
+  { id: 'others', name: 'Others', blurb: 'toiletries, cleaning and kitchen items…', icon: 'store', tint: 'blue' },
   { id: 'toiletries', name: 'Toiletries', blurb: 'tissue, soap, toothpaste…', icon: 'droplets', tint: 'teal', parentId: 'others' },
   { id: 'cleaning-agents', name: 'Cleaning Agents', blurb: 'detergent, dish soap, bleach…', icon: 'recycle', tint: 'blue', parentId: 'others' },
-  { id: 'condiments-canned', name: 'Condiments & Canned Foods', blurb: 'tomato paste, sardines, tuna, spreads…', icon: 'cherry', tint: 'coral', parentId: 'others' },
-  { id: 'spices-ingredients', name: 'Spices & Ingredients', blurb: 'seasoning, oil, sugar, thyme, curry…', icon: 'flame', tint: 'rose', parentId: 'others' },
-  { id: 'confectioneries', name: 'Confectioneries', blurb: 'biscuits, sweets…', icon: 'gift', tint: 'lilac', parentId: 'others' },
-  { id: 'cereals', name: 'Cereals', blurb: 'corn flakes, oats…', icon: 'sun', tint: 'orange', parentId: 'others' },
   { id: 'household-kitchen', name: 'Household & Kitchen Items', blurb: 'storage containers, jars…', icon: 'basket', tint: 'slate', parentId: 'others' },
 ];
 
@@ -105,16 +108,16 @@ const seeds: Seed[] = [
   // Added for the two-level catalogue: more peppers from the Goldenshak greenhouses.
   ['Red Bell Pepper (Tatashe)', 'peppers', 'flame', [['1 kg', 4800], ['5 kg', 22500], ['Crate (~15 kg)', 62000]], ['fresh'], 'In Season'],
   ['Yellow Bell Pepper', 'peppers', 'flame', [['1 kg', 5000], ['5 kg', 23500]], ['fresh'], 'New'],
-  // Others: branded groceries from other food companies.
+  // Partner Brands: branded groceries from other food companies.
   ['Golden Penny Spaghetti', 'pasta-noodles', 'wheat', [['500 g pack', 1300], ['Carton (20 packs)', 25000]], ['grocery', 'bestseller'], 'Bestseller'],
   ['Dangote Spaghetti', 'pasta-noodles', 'wheat', [['500 g pack', 1150], ['Carton (20 packs)', 22000]], ['grocery']],
   ['Golden Penny Macaroni', 'pasta-noodles', 'wheat', [['500 g pack', 1300], ['Carton (20 packs)', 25000]], ['grocery']],
   ['Indomie Instant Noodles (Chicken)', 'pasta-noodles', 'package', [['Pack of 10 (70 g)', 3200], ['Carton (40 packs)', 12000]], ['grocery']],
   ['Kings Vegetable Oil', 'spices-ingredients', 'droplets', [['1 litre', 3800], ['3 litres', 10500], ['5 litres', 17000]], ['grocery', 'bestseller'], 'Bestseller'],
   ['Blue Band Spread for Bread', 'condiments-canned', 'package', [['250 g', 1800], ['450 g', 3200], ['900 g', 6000]], ['grocery', 'bestseller'], 'Bestseller'],
-  ['Peak Full Cream Milk Powder', 'others', 'package', [['400 g refill', 4500], ['900 g tin', 11000]], ['grocery']],
-  ['Milo Chocolate Malt Drink', 'others', 'package', [['400 g refill', 4200], ['800 g refill', 8000]], ['grocery']],
-  ['Lipton Yellow Label Tea', 'others', 'leaf', [['25 tea bags', 1500], ['100 tea bags', 5000]], ['grocery']],
+  ['Peak Full Cream Milk Powder', 'beverages-dairy', 'package', [['400 g refill', 4500], ['900 g tin', 11000]], ['grocery']],
+  ['Milo Chocolate Malt Drink', 'beverages-dairy', 'package', [['400 g refill', 4200], ['800 g refill', 8000]], ['grocery']],
+  ['Lipton Yellow Label Tea', 'beverages-dairy', 'leaf', [['25 tea bags', 1500], ['100 tea bags', 5000]], ['grocery']],
   ['Quaker Oats', 'cereals', 'wheat', [['500 g', 3500], ['1 kg', 6500]], ['grocery'], 'New'],
   ['Maggi Star Seasoning Cubes', 'spices-ingredients', 'package', [['50 cubes', 1200], ['100 cubes', 2300]], ['grocery']],
   ['Gino Tomato Paste', 'condiments-canned', 'cherry', [['210 g tin', 900], ['Pack of 12 tins', 10200]], ['grocery']],
@@ -222,8 +225,8 @@ const categoryPhotos: Record<string, string> = {
   vegetables: 'products/ugwu-fluted-pumpkin-leaves', fruits: 'products/pineapple', 'grains-tubers': 'products/local-rice-parboiled',
   'frozen-foods': 'products/fresh-tilapia',
   seeds: 'products/pepper-seedlings-tray', fertilizers: 'products/npk-15-15-15-fertilizer', tools: 'products/garden-hoe',
-  others: 'banners/groceries-wide', hampers: 'banners/hampers-wide',
-  'pasta-noodles': 'products/golden-penny-spaghetti', toiletries: 'products/rose-plus-toilet-tissue',
+  'partner-brands': 'banners/groceries-wide', others: 'banners/household-wide', hampers: 'banners/hampers-wide',
+  'pasta-noodles': 'products/golden-penny-spaghetti', 'beverages-dairy': 'products/milo-chocolate-malt-drink', toiletries: 'products/rose-plus-toilet-tissue',
   'cleaning-agents': 'products/liquid-laundry-detergent', 'condiments-canned': 'products/titus-sardines',
   'spices-ingredients': 'products/dried-thyme-curry', confectioneries: 'products/cabin-biscuits',
   cereals: 'products/kellogg-s-corn-flakes', 'household-kitchen': 'products/glass-storage-jars-set-of-6',
