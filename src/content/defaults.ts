@@ -31,7 +31,7 @@ export const defaultContent: SiteContent = {
   },
 
   footer: {
-    blurb: 'From our greenhouses to your table. Goldenshak Farms grows and hand-picks fresh produce, curates trusted pantry brands and gift hampers, and supplies quality inputs to growers across Nigeria.',
+    blurb: '',
     shopColumnTitle: 'Shop',
     shopColumnCount: 5,
     columns: [
