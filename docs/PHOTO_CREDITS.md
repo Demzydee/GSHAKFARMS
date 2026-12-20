@@ -4,7 +4,7 @@ The farm photos (`public/images/farm/`), the bell pepper product photo, and the 
 
 The About page banner (`public/images/stock/pepper-harvest-wide-*.webp`) shows a farmer harvesting bell peppers in a greenhouse. It is by **Jonathan Borba** on Pexels (https://www.pexels.com/photo/15876334/) and is used under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use without attribution; we credit the photographer anyway. It is not a photo of Goldenshak Farms, so swap it for one of your own greenhouse photos whenever you like (Content › About page › banner image).
 
-The third photo in the About page photo row (`public/images/stock/pepper-farmer-portrait-*.webp`) shows a smiling farmer holding fresh bell peppers in a greenhouse. It is also by **Jonathan Borba** on Pexels (https://www.pexels.com/photo/15876335/), under the same Pexels License. Swap it for your own photo whenever you like (Content › About page › photo row).
+The third photo in the About page photo row (`public/images/stock/poultry-unit-portrait-*.webp`) shows long rows of laying hens with feed and water lines inside an open-sided poultry house, to speak for the livestock production unit. It is by **Ayudia** on Pexels (https://www.pexels.com/photo/29863325/), under the Pexels License (free to use, no attribution required). Swap it for a photo of your own poultry unit whenever you like (Content › About page › photo row).
 
 All other product photos (`public/images/products/`) come from [Pexels](https://www.pexels.com) and are used under the [Pexels License](https://www.pexels.com/license/). That license allows free commercial use without attribution, but we credit the photographers anyway. Swap any of them for your own farm photos whenever you can.
 
