@@ -136,7 +136,7 @@ export const defaultContent: SiteContent = {
       { id: 'gallery', kind: 'gallery', enabled: true, images: [
         { image: 'farm/tunnel-portrait', alt: 'Inside a Goldenshak greenhouse' },
         { image: 'farm/peppers-square', alt: 'Freshly picked bell peppers' },
-        { image: 'stock/pepper-farmer-portrait', alt: 'A smiling farmer holding freshly picked yellow and red bell peppers in a greenhouse' },
+        { image: 'stock/poultry-unit-portrait', alt: 'Long rows of laying hens with feed and water lines inside an open-sided poultry house' },
       ] },
       { id: 'values', kind: 'text', enabled: true, heading: 'Who we work with',
         body: 'We work with businesses, distributors, retailers, restaurants and other food-sector partners, offering reliable product quality, consistent supply and dependable service.\n\nOur goal is to build lasting partnerships that create value across the food supply chain, while contributing to a more sustainable and food-secure Nigeria.' },
