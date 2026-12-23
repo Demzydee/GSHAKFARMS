@@ -19,19 +19,19 @@ export const categories: Category[] = [
   { id: 'tools', name: 'Tools & Equipment', blurb: 'cutlasses, sprayers, hoes…', icon: 'shovel', tint: 'slate', parentId: 'farm-supplies' },
   // Gift hampers and money-saving boxes.
   { id: 'hampers', name: 'Box Deals & Hampers', blurb: 'gift hampers and food boxes that save you money', icon: 'gift', tint: 'rose' },
-  // Branded food and drink from other companies that we resell.
-  { id: 'partner-brands', name: 'Partner Brands', blurb: 'pasta, noodles, drinks, canned foods, cereals…', icon: 'tag', tint: 'coral' },
-  { id: 'pasta-noodles', name: 'Pasta & Noodles', blurb: 'spaghetti, macaroni, noodles…', icon: 'wheat', tint: 'orange', parentId: 'partner-brands' },
-  { id: 'beverages-dairy', name: 'Beverages & Dairy', blurb: 'milk powder, Milo, tea…', icon: 'package', tint: 'teal', parentId: 'partner-brands' },
-  { id: 'condiments-canned', name: 'Condiments & Canned Foods', blurb: 'tomato paste, sardines, tuna, spreads…', icon: 'cherry', tint: 'coral', parentId: 'partner-brands' },
-  { id: 'spices-ingredients', name: 'Spices & Ingredients', blurb: 'seasoning, oil, sugar, thyme, curry…', icon: 'flame', tint: 'rose', parentId: 'partner-brands' },
-  { id: 'confectioneries', name: 'Confectioneries', blurb: 'biscuits, sweets…', icon: 'gift', tint: 'lilac', parentId: 'partner-brands' },
-  { id: 'cereals', name: 'Cereals', blurb: 'corn flakes, oats…', icon: 'sun', tint: 'orange', parentId: 'partner-brands' },
-  // Household items: toiletries, cleaning and kitchen.
-  { id: 'others', name: 'Others', blurb: 'toiletries, cleaning and kitchen items…', icon: 'store', tint: 'blue' },
+  // Products from the brands we work with. No subcategories: groceries and drinks sit under Others.
+  { id: 'partner-brands', name: 'Partner Brands', blurb: 'products from the brands we work with…', icon: 'tag', tint: 'coral' },
+  // Household items (toiletries, cleaning and kitchen), then packaged food and drink.
+  { id: 'others', name: 'Others', blurb: 'toiletries, cleaning, pasta, drinks, canned foods, cereals…', icon: 'store', tint: 'blue' },
   { id: 'toiletries', name: 'Toiletries', blurb: 'tissue, soap, toothpaste…', icon: 'droplets', tint: 'teal', parentId: 'others' },
   { id: 'cleaning-agents', name: 'Cleaning Agents', blurb: 'detergent, dish soap, bleach…', icon: 'recycle', tint: 'blue', parentId: 'others' },
   { id: 'household-kitchen', name: 'Household & Kitchen Items', blurb: 'storage containers, jars…', icon: 'basket', tint: 'slate', parentId: 'others' },
+  { id: 'pasta-noodles', name: 'Pasta & Noodles', blurb: 'spaghetti, macaroni, noodles…', icon: 'wheat', tint: 'orange', parentId: 'others' },
+  { id: 'beverages-dairy', name: 'Beverages & Dairy', blurb: 'milk powder, Milo, tea…', icon: 'package', tint: 'teal', parentId: 'others' },
+  { id: 'condiments-canned', name: 'Condiments & Canned Foods', blurb: 'tomato paste, sardines, tuna, spreads…', icon: 'cherry', tint: 'coral', parentId: 'others' },
+  { id: 'spices-ingredients', name: 'Spices & Ingredients', blurb: 'seasoning, oil, sugar, thyme, curry…', icon: 'flame', tint: 'rose', parentId: 'others' },
+  { id: 'confectioneries', name: 'Confectioneries', blurb: 'biscuits, sweets…', icon: 'gift', tint: 'lilac', parentId: 'others' },
+  { id: 'cereals', name: 'Cereals', blurb: 'corn flakes, oats…', icon: 'sun', tint: 'orange', parentId: 'others' },
 ];
 
 const names = ['Adaeze O.', 'Tunde A.', 'Halima B.', 'Chinedu E.', 'Folake M.', 'Ibrahim S.'];
@@ -110,7 +110,7 @@ const seeds: Seed[] = [
   // Added for the two-level catalogue: more peppers from the Goldenshak greenhouses.
   ['Red Bell Pepper (Tatashe)', 'peppers', 'flame', [['1 kg', 4800], ['5 kg', 22500], ['Crate (~15 kg)', 62000]], ['fresh'], 'In Season'],
   ['Yellow Bell Pepper', 'peppers', 'flame', [['1 kg', 5000], ['5 kg', 23500]], ['fresh'], 'New'],
-  // Partner Brands: branded groceries from other food companies.
+  // Branded groceries from other food companies (under Others).
   ['Golden Penny Spaghetti', 'pasta-noodles', 'wheat', [['500 g pack', 1300], ['Carton (20 packs)', 25000]], ['grocery', 'bestseller'], 'Bestseller'],
   ['Dangote Spaghetti', 'pasta-noodles', 'wheat', [['500 g pack', 1150], ['Carton (20 packs)', 22000]], ['grocery']],
   ['Golden Penny Macaroni', 'pasta-noodles', 'wheat', [['500 g pack', 1300], ['Carton (20 packs)', 25000]], ['grocery']],

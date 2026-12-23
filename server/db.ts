@@ -375,6 +375,26 @@ export function seedIfEmpty() {
       }
       db.exec('PRAGMA user_version = 7');
     }
+    // Version 8 moved the food and drink groups from Partner Brands to Others; Partner Brands stays as a main category
+    // with no subcategories. Once: move the ones still under Partner Brands, and list them after the Others groups.
+    if (version < 8) {
+      const MOVED = ['pasta-noodles', 'beverages-dairy', 'condiments-canned', 'spices-ingredients', 'confectioneries', 'cereals'];
+      const cats = listCategories(true);
+      const move = cats.filter((c) => MOVED.includes(c.id) && c.parentId === 'partner-brands');
+      if (move.length && cats.some((c) => c.id === 'others' && !c.parentId)) {
+        for (const c of move) saveCategory({ ...c, parentId: 'others' });
+        // New short descriptions, only where staff kept the old ones.
+        const OLD_BLURBS: Record<string, string> = {
+          'partner-brands': 'pasta, noodles, drinks, canned foods, cereals…', others: 'toiletries, cleaning and kitchen items…',
+        };
+        for (const c of cats) if (OLD_BLURBS[c.id] === c.blurb) saveCategory({ ...c, blurb: seedCategories.find((s) => s.id === c.id)!.blurb });
+        const ids = listCategories(true).map((c) => c.id);
+        const moved = MOVED.filter((id) => move.some((c) => c.id === id));
+        [...ids.filter((id) => !moved.includes(id)), ...moved]
+          .forEach((id, i) => db.prepare('UPDATE categories SET sort = ? WHERE id = ?').run(i, id));
+      }
+      db.exec('PRAGMA user_version = 8');
+    }
     db.exec('COMMIT');
   } catch (e) {
     db.exec('ROLLBACK');
