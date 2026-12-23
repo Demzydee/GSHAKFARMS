@@ -178,8 +178,18 @@ export function Shop() {
           ) : !list.length ? (
             <div className="empty">
               <div className="empty-icon"><SearchX size={34} strokeWidth={1.6} /></div>
-              <h3>No products match</h3>
-              <p>Try removing a filter or searching for something else.</p>
+              {/* A category with nothing in it yet, rather than filters that rule everything out. */}
+              {cat && !q && !tag && !data.length ? (
+                <>
+                  <h3>No products here yet</h3>
+                  <p>We are still adding products to {cat.name}. Please check back soon.</p>
+                </>
+              ) : (
+                <>
+                  <h3>No products match</h3>
+                  <p>Try removing a filter or searching for something else.</p>
+                </>
+              )}
               <Link to="/shop" className="btn btn-outline mt-4">See all products</Link>
             </div>
           ) : (
